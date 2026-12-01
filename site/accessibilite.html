@@ -15,9 +15,10 @@
   <meta property="og:description" content="Ce que nous faisons pour que ce site soit utilisable par tous, et comment nous signaler un problème.">
   <meta property="og:url" content="https://meranto-studio.com/accessibilite.html">
   <meta property="og:image" content="https://meranto-studio.com/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo Meranto Studio">
+  <meta property="og:image:alt" content="Meranto Studio : création et refonte de sites web">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -28,10 +29,10 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=2a4e9900">
-  <link rel="stylesheet" href="assets/css/styles.css?v=b16e6d13">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=e5add9c1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=d407ad68">
   <script src="assets/js/preferences.js?v=f157ef80"></script>
-  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Accessibilité","item":"https://meranto-studio.com/accessibilite.html"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -69,7 +70,7 @@
             <legend>Taille du texte</legend>
             <div class="button-row">
               <button type="button" class="small-control" id="decreaseText" aria-label="Diminuer la taille du texte">A−</button>
-              <output id="textSizeValue" aria-live="polite">100 %</output>
+              <output id="textSizeValue" aria-live="polite">100 %</output>
               <button type="button" class="small-control" id="increaseText" aria-label="Augmenter la taille du texte">A+</button>
             </div>
           </fieldset>
@@ -86,7 +87,8 @@
   <main id="contenu">
 <section class="page-tete container" aria-labelledby="titrePage">
       <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Accessibilité</p>
-      <h1 id="titrePage">Un site utilisable par tous.</h1>
+      <h1 id="titrePage">Accessibilité</h1>
+      <p class="hero-lead">Un site utilisable par tous : ce que nous avons prévu, et comment nous signaler un problème.</p>
     </section>
     <section class="section container prose">
       <p class="a-valider">Ce site n'a pas encore fait l'objet d'un audit d'accessibilité complet. État de conformité à préciser après audit (À VALIDER PAR UN PROFESSIONNEL).</p>
@@ -95,7 +97,7 @@
         <li>Navigation complète au clavier, avec un repère visible sur l'élément actif.</li>
         <li>Lien « Aller au contenu principal » en haut de chaque page.</li>
         <li>Couleurs choisies pour des contrastes suffisants, en thème clair comme en thème sombre.</li>
-        <li>Panneau « Accessibilité » : texte jusqu'à 200 %, contraste renforcé, espacement du texte, animations réduites.</li>
+        <li>Panneau « Accessibilité » : texte jusqu'à 200 %, contraste renforcé, espacement du texte, animations réduites.</li>
         <li>Images décrites, titres hiérarchisés, formulaire avec des messages d'erreur explicites.</li>
         <li>Respect du réglage « réduire les animations » de votre appareil.</li>
       </ul>

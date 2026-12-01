@@ -1,4 +1,4 @@
-// Étoile 3D du logo : l'étoile tourne lentement sur elle-même, au-dessus du « M » (image plate, nette).
+// Étoile 3D du logo (accueil et page 404) : l'étoile tourne sur elle-même, s'attarde de face puis se retourne.
 // WebGL écrit à la main, sans bibliothèque.
 // - « Réduire les animations » (système ou panneau Accessibilité) : étoile immobile.
 // - Pas de WebGL, ou erreur : l'étoile plate (dessin SVG dans la page) reste affichée.
@@ -136,7 +136,9 @@
     const x = anime ? Math.min(1, Math.max(0, (t - .35) / .7)) : 1;
     const apparition = 1 - Math.pow(1 - x, 3);
     const echelle = .72 + .28 * apparition;
-    const angle = anime ? t * .8 : .35;
+    // Rotation : l'étoile s'attarde de face, puis se retourne d'un geste vif (on la voit peu par la tranche).
+    const u = t * .55;
+    const angle = anime ? u - .36 * Math.sin(2 * u) : .35;
     const clair = root.dataset.theme === "light" && root.dataset.contrast !== "high";
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

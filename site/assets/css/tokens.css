@@ -58,6 +58,8 @@
   --focus: #8CE6FF;
   --halo: rgb(63 195 242 / 18%);
   --shadow: 0 30px 70px -24px rgb(1 6 20 / 70%);
+  /* Coche des listes (trait foncé sur pastille claire) */
+  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23061230' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --user-scale: 1;
   --user-leading: 1.65;
   --user-letter-spacing: 0;
@@ -84,6 +86,7 @@
   --focus: #2159E6;
   --halo: rgb(36 96 234 / 12%);
   --shadow: 0 30px 70px -28px rgb(10 26 63 / 35%);
+  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 :root[data-contrast="high"] {

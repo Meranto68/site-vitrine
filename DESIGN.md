@@ -6,7 +6,7 @@ Système visuel du site vitrine. Chaque page l'applique via les variables de `si
 - **Pour qui** : dirigeants de petites entreprises et de cliniques vétérinaires, peu techniciens, qui veulent un site à jour sans y passer de temps.
 - **Ce que le site doit faire** : rassurer (méthode claire, réalisation réelle) et mener à la demande de devis.
 - **Sensation** : un studio moderne et précis, pas une start-up tape-à-l'œil. Sérieux dans le texte, une seule audace visuelle : l'étoile 3D du logo.
-- **Élément signature** : dans l'en-tête de l'accueil, le « M » du logo reste plat et net ; seule son étoile tourne lentement en 3D (WebGL, sans bibliothèque). Le dégradé du ruban sert de fil conducteur fin (frise des étapes). Il n'est jamais utilisé derrière du texte.
+- **Élément signature** : dans l'en-tête de l'accueil, le « M » du logo reste plat et net ; seule son étoile tourne en 3D (WebGL, sans bibliothèque) : elle s'attarde de face, puis se retourne d'un geste vif. On la retrouve seule sur la page 404. Le dégradé du ruban sert de fil conducteur fin (frise des étapes de l'accueil, phases de la page Méthode). Il n'est jamais utilisé derrière du texte.
 
 ## Couleurs
 Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC`, étoile `#EEF2F8`.
@@ -31,7 +31,7 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 ## Typographie
 - **Titres** : Bricolage Grotesque (variable 200–800), graisse 700, interlettrage serré. Caractère éditorial, sans rien de « par défaut ».
 - **Texte** : Figtree (variable 300–900), 400 / 600, proche des formes rondes du mot « Studio » du logo.
-- Échelle (rem) : 0,875 · 1 · 1,0625 (texte) · 1,25 · 1,5 · 2 · 2,75 · titre d'accueil `clamp(2.9rem, 6.6vw, 5.6rem)`.
+- Échelle (rem) : 0,875 · 1 · 1,0625 (texte) · 1,25 · 1,5 · 2 · 3 · titre d'accueil `clamp(2.7rem, 5.1vw, 4.5rem)`.
 - Lignes de 60 à 70 caractères ; titres en casse de phrase, sans capitales décoratives ni mot isolé en couleur.
 
 ## Espacements et formes
@@ -41,16 +41,22 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 
 ## Composants
 - Boutons : principal (plein), secondaire (contour), discret (lien souligné). Survol, focus visible 3 px, désactivé. Pas de flèche ajoutée au texte.
-- Frise des étapes : vraie séquence, donc numérotée ; reliée par le fil dégradé.
-- Scène 3D d'appareils (ordinateur + téléphone, qui ne se chevauchent pas) : CSS 3D, s'incline au survol, l'écran défile avec la page ; bascule Avant / Après.
+- Frise des étapes (accueil) et phases (Méthode) : vraies séquences, donc numérotées ; reliées par le fil dégradé, mêmes pastilles numérotées.
+- Cartes des formules (accueil et Offres) : un seul composant. La pile de feuilles en 3D (CSS) donne le nombre de pages d'un coup d'œil : 5 feuilles pour la A, 10 pour la B ; la feuille du dessus est une page de site en miniature. Au survol, la pile s'évase.
+- Tableau des formules : sur téléphone, chaque ligne devient une fiche (A et B côte à côte), sans défilement horizontal.
+- Coches des listes : une seule pastille (`--coche`), déclinée pour chaque thème.
+- Questions fréquentes : sommaire des thèmes à côté des questions (en pastilles sur téléphone).
+- Scène 3D d'appareils (ordinateur + téléphone, qui ne se chevauchent pas) : CSS 3D, caméra et léger reflet sur les écrans, s'incline au survol, l'écran défile avec la page ; bascule Avant / Après en fondu (l'ancien site n'est chargé qu'au premier clic).
 - Comparateur avant / après : poignée à glisser (réglette au clavier), défilement de haut en bas dans l'écran ; en mode téléphone, un vrai cadre de téléphone.
 - Tableau des changements (page Réalisation) : Sujet · Avant · Maintenant.
 
 ## Mouvement
-- Un seul moment orchestré : le logo apparaît (≈ 0,9 s), l'étoile grandit puis tourne lentement sur elle-même.
+- Un seul moment orchestré : le logo apparaît (≈ 0,9 s), l'étoile grandit puis tourne sur elle-même.
+- Le fil des phases (Méthode) se dessine au défilement, là où le navigateur le permet ; sinon il est simplement affiché.
 - Le reste ne bouge qu'en réponse au visiteur (survol, défilement, clic), en `ease-out`, 150 à 250 ms.
 - « Réduire les animations » (système ou panneau) : étoile figée, aucune inclinaison ni défilement automatique.
 
 ## Images
 - Captures réelles de réalisations, publiées avec l'accord du client, visages flous.
+- Images de partage (1200 × 630) : `og-image.png` par défaut, `og-realisation.png` pour la page Réalisation ; mêmes couleurs et polices que le site.
 - Icônes : trait 1,8 px, coins arrondis, même jeu partout. Pas d'émoji.

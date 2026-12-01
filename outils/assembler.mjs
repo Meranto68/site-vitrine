@@ -1,5 +1,6 @@
 // Assemble les pages du site : src/pages/*.html + gabarit commun (en-tête, pied de page) → site/*.html.
 // Aucune dépendance : « node outils/assembler.mjs » (ou « npm run construire »). Le dossier site/ est ce qu'on envoie chez l'hébergeur.
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -13,6 +14,10 @@ const entete = lire("src/partials/entete.html");
 const pied = lire("src/partials/pied.html");
 
 const URL_LOGO = `${URL_SITE}/assets/logos/icone-512.png`;
+const ID_ORGANISATION = `${URL_SITE}/#organisation`;
+// Image de partage par défaut (réseaux sociaux, messageries). Une page peut avoir la sienne : "image" et "imageAlt" dans son bloc meta.
+const IMAGE_DEFAUT = "assets/img/og-image.png";
+const IMAGE_DEFAUT_ALT = "Meranto Studio : création et refonte de sites web";
 
 /** Ajoute « ?v=empreinte » aux feuilles de style et scripts : après une mise à jour, les navigateurs
  *  rechargent les fichiers modifiés au lieu de garder l'ancienne version en cache (7 jours chez l'hébergeur). */
@@ -26,13 +31,30 @@ function versionner(html) {
   });
 }
 
+/** Date de dernière modification d'une page (pour le plan du site) : celle du dernier commit qui l'a touchée,
+ *  ou aujourd'hui si elle a des modifications pas encore enregistrées. Sans Git, pas de date. */
+function derniereModification(chemin) {
+  try {
+    const options = { cwd: racine, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] };
+    const enCours = execFileSync("git", ["status", "--porcelain", "--", chemin], options).trim();
+    if (enCours) return new Date().toISOString().slice(0, 10);
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", chemin], options).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+const texte = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const echapper = (valeur) => valeur.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
 /** Données structurées (lues par les moteurs de recherche), au format JSON-LD. */
-function donneesStructurees(meta, contenu) {
+function donneesStructurees(meta, contenu, chemin) {
   const blocs = [];
   if (meta.nav === "accueil") {
     blocs.push({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": ID_ORGANISATION,
       name: "Meranto Studio",
       url: `${URL_SITE}/`,
       logo: URL_LOGO,
@@ -40,10 +62,30 @@ function donneesStructurees(meta, contenu) {
       description: meta.description,
       contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: "contact@meranto-studio.com", availableLanguage: "French" },
     });
+    blocs.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Meranto Studio",
+      url: `${URL_SITE}/`,
+      inLanguage: "fr-FR",
+      publisher: { "@id": ID_ORGANISATION },
+    });
+  }
+  // Fil d'Ariane : repris du fil affiché en haut de la page (Accueil / Nom de la page).
+  const fil = contenu.match(/<p class="fil"><a href="\.\/">Accueil<\/a>([\s\S]*?)<\/p>/);
+  if (fil && meta.indexer !== false) {
+    const nom = texte(fil[1]).replace(/^\/\s*/, "");
+    blocs.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${URL_SITE}/` },
+        { "@type": "ListItem", position: 2, name: nom, item: `${URL_SITE}/${chemin}` },
+      ],
+    });
   }
   if (meta.nav === "faq") {
     // Questions et réponses tirées de la page elle-même : toujours identiques à ce qui est affiché.
-    const texte = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const questions = [...contenu.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>/g)].map((m) => ({
       "@type": "Question",
       name: texte(m[1]),
@@ -65,25 +107,33 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
   // Lien de la page courante dans le menu : aria-current="page".
   const enteteActif = entete.replace(new RegExp(`data-nav="${meta.nav ?? "aucun"}"`, "g"), `data-nav="${meta.nav}" aria-current="page"`);
   const chemin = fichier === "index.html" ? "" : fichier;
+  const indexable = meta.indexer !== false;
+  const adresse = `${URL_SITE}/${chemin}`;
   const html = gabarit
     .replaceAll("{{titre}}", meta.titre)
     .replaceAll("{{description}}", meta.description)
-    .replaceAll("{{canonique}}", `${URL_SITE}/${chemin}`)
-    .replace("{{donnees}}", donneesStructurees(meta, contenu))
+    // Une page exclue des moteurs (404) n'annonce pas d'adresse officielle.
+    .replace("{{canonique}}", indexable ? `<link rel="canonical" href="${adresse}">` : "")
+    .replace("{{ogurl}}", indexable ? `<meta property="og:url" content="${adresse}">` : "")
+    .replace("{{image}}", `${URL_SITE}/${meta.image ?? IMAGE_DEFAUT}`)
+    .replace("{{imagealt}}", echapper(meta.imageAlt ?? IMAGE_DEFAUT_ALT))
+    .replace("{{donnees}}", donneesStructurees(meta, contenu, chemin))
     .replace("{{base}}", meta.base ? `<base href="${meta.base}">` : "")
-    .replaceAll("{{robots}}", meta.indexer === false ? "noindex, follow" : "index, follow")
+    .replaceAll("{{robots}}", indexable ? "index, follow" : "noindex, follow")
     .replace("{{entete}}", enteteActif)
     .replace("{{pied}}", pied)
     .replace("{{contenu}}", contenu)
     .replace("{{scripts}}", (meta.scripts ?? []).map((s) => `<script src="assets/js/${s}" defer></script>`).join("\n  "));
   if (/\{\{[a-z]+\}\}/.test(html)) throw new Error(`${fichier} : variable du gabarit non remplacée`);
   writeFileSync(join(racine, "site", fichier), versionner(html));
-  if (meta.indexer !== false) pages.push(chemin);
+  if (indexable) pages.push({ chemin, modifie: derniereModification(`src/pages/${fichier}`) });
 }
 
+// Plan du site : l'accueil d'abord, puis les autres pages.
+pages.sort((a, b) => (a.chemin === "" ? -1 : b.chemin === "" ? 1 : a.chemin.localeCompare(b.chemin)));
 writeFileSync(join(racine, "site/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${URL_SITE}/${p}</loc></url>`).join("\n")}
+${pages.map((p) => `  <url><loc>${URL_SITE}/${p.chemin}</loc>${p.modifie ? `<lastmod>${p.modifie}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 writeFileSync(join(racine, "site/robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${URL_SITE}/sitemap.xml\n`);

@@ -7,17 +7,18 @@
   <title>Page introuvable · Meranto Studio</title>
   <meta name="description" content="Cette page n'existe pas ou a été déplacée.">
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://meranto-studio.com/404.html">
+  
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Meranto Studio">
   <meta property="og:title" content="Page introuvable · Meranto Studio">
   <meta property="og:description" content="Cette page n'existe pas ou a été déplacée.">
-  <meta property="og:url" content="https://meranto-studio.com/404.html">
+  
   <meta property="og:image" content="https://meranto-studio.com/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo Meranto Studio">
+  <meta property="og:image:alt" content="Meranto Studio : création et refonte de sites web">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -28,8 +29,8 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=2a4e9900">
-  <link rel="stylesheet" href="assets/css/styles.css?v=b16e6d13">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=e5add9c1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=d407ad68">
   <script src="assets/js/preferences.js?v=f157ef80"></script>
   
 </head>
@@ -69,7 +70,7 @@
             <legend>Taille du texte</legend>
             <div class="button-row">
               <button type="button" class="small-control" id="decreaseText" aria-label="Diminuer la taille du texte">A−</button>
-              <output id="textSizeValue" aria-live="polite">100 %</output>
+              <output id="textSizeValue" aria-live="polite">100 %</output>
               <button type="button" class="small-control" id="increaseText" aria-label="Augmenter la taille du texte">A+</button>
             </div>
           </fieldset>
@@ -85,9 +86,12 @@
 
   <main id="contenu">
 <section class="page-tete container page-404" aria-labelledby="titrePage">
+      <div class="etoile-boite etoile-perdue" data-etoile3d aria-hidden="true">
+        <svg class="etoile-repli" viewBox="768 18 190 196"><path d="M862 18C868 80 890 108 958 117C890 126 868 150 862 214C856 150 834 126 768 117C834 108 856 80 862 18Z"/></svg>
+      </div>
       <p class="fil">Erreur 404</p>
       <h1 id="titrePage">Cette page s'est perdue en route.</h1>
-      <p class="hero-lead">Elle n'existe pas, ou elle a changé d'adresse.</p>
+      <p class="hero-lead">Elle n'existe pas, ou elle a changé d'adresse. Notre étoile la cherche encore.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="./">Revenir à l'accueil</a>
         <a class="button button-secondary" href="contact.html">Nous écrire</a>
@@ -137,6 +141,6 @@
   <script src="assets/js/config.js?v=168c377e" defer></script>
   <script src="assets/js/app.js?v=877315a5" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
-  
+  <script src="assets/js/etoile3d.js?v=2b1fa7b1" defer></script>
 </body>
 </html>
