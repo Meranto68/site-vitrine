@@ -18,7 +18,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Meranto Studio : création et refonte de sites web">
+  <meta property="og:image:alt" content="Un ancien site à gauche, le même remis à neuf à droite : Votre site web, remis à neuf en une à deux semaines, Meranto Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -29,8 +29,9 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=e5add9c1">
-  <link rel="stylesheet" href="assets/css/styles.css?v=d407ad68">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5c6c636c">
+  <link rel="stylesheet" href="assets/css/mue.css?v=3b768e38">
   <script src="assets/js/preferences.js?v=f157ef80"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://meranto-studio.com/#organisation","name":"Meranto Studio","url":"https://meranto-studio.com/","logo":"https://meranto-studio.com/assets/logos/icone-512.png","email":"contact@meranto-studio.com","description":"Création et refonte de sites web pour professionnels et petites entreprises : site prêt en une à deux semaines, tout par e-mail, devis sous 48 h ouvrées.","contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"contact@meranto-studio.com","availableLanguage":"French"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meranto Studio","url":"https://meranto-studio.com/","inLanguage":"fr-FR","publisher":{"@id":"https://meranto-studio.com/#organisation"}}</script>
@@ -50,6 +51,7 @@
         <a href="offres.html" data-nav="offres">Offres</a>
         <a href="methode.html" data-nav="methode">Méthode</a>
         <a href="exemple.html" data-nav="exemple">Réalisation</a>
+        <a href="tester-mon-site.html" data-nav="test">Tester mon site</a>
         <a href="faq.html" data-nav="faq">Questions</a>
         <a href="contact.html" class="nav-cta" data-nav="contact">Demander un devis</a>
       </nav>
@@ -89,24 +91,200 @@
 <section class="accueil" aria-labelledby="heroTitle">
       <div class="container accueil-grille">
         <div class="accueil-texte">
-          <h1 id="heroTitle">Un site clair pour votre activité, prêt en une à deux semaines.</h1>
+          <h1 id="heroTitle">Votre site web, remis à neuf en une à deux semaines.</h1>
           <p class="hero-lead">Création et refonte de sites web pour les professionnels et les petites entreprises : un design propre à votre activité, lisible sur téléphone, en ligne sur votre nom de domaine.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="contact.html">Demander un devis</a>
             <a class="button button-secondary" href="exemple.html">Voir une réalisation</a>
           </div>
-          <ul class="garanties">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Tout par e-mail, jamais d'appel</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Réponse sous 24 h ouvrées</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="m9 13 2 2 4-4"/></svg>Devis sans engagement avant signature</li>
-          </ul>
         </div>
-        <div class="logo-scene" aria-hidden="true">
-          <img src="assets/logos/m-ruban.svg" class="logo-m" alt="" width="1010" height="824">
-          <div class="etoile-boite" data-etoile3d>
-            <svg class="etoile-repli" viewBox="768 18 190 196"><path d="M862 18C868 80 890 108 958 117C890 126 868 150 862 214C856 150 834 126 768 117C834 108 856 80 862 18Z"/></svg>
+        <figure class="mue" data-mue data-cote="apres">
+          <div class="mue-fenetre">
+            <div class="mue-barre" aria-hidden="true">
+              <span class="mue-adresse mue-adresse-avant"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4Z"/><path d="M12 10v4.5M12 17.2v.1"/></svg><b>Non sécurisé</b> www.votre-site.fr/index2.html</span>
+              <span class="mue-adresse mue-adresse-apres"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>votre-site.fr</span>
+            </div>
+            <div class="mue-corps">
+              <div class="mue-ecran" aria-hidden="true">
+              <div class="mini mini-avant" data-metier="boulangerie">
+                <div class="va-page">
+                  <div class="va-titre">Votre Boulangerie</div>
+                  <div class="va-menu"><span>Accueil</span><span>Présentation</span><span>Photos</span><span>Contact</span><span>Liens</span><span>Livre d'or</span></div>
+                  <div class="va-colonnes">
+                    <div class="va-gauche"><b>Menu</b><u>Nos pains</u><u>Nos gâteaux</u><u>Commandes</u><u>Plan d'accès</u><span class="va-compteur">014582</span></div>
+                    <div class="va-droite">
+                      <div class="va-bienvenue">Bienvenue sur notre site !</div>
+                      <div class="va-ligne"></div>
+                      <div class="va-photo"></div>
+                      <p>Toute l'équipe de la boulangerie est heureuse de vous accueillir sur son site Internet. Vous y trouverez toutes les informations concernant notre établissement, nos horaires d'ouverture ainsi que l'ensemble de nos produits artisanaux.</p>
+                      <p><span class="va-nouveau">NOUVEAU</span>Notre site est maintenant en ligne. N'hésitez pas à signer notre livre d'or et à consulter régulièrement nos pages.</p>
+                      <p class="va-maj">Dernière mise à jour : 14/02/2011. Site optimisé pour une résolution de 1024 x 768.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini mini-apres" data-metier="boulangerie">
+                <svg class="vn-dessin" viewBox="0 0 740 330">
+                  <path fill="#3A1A08" d="M30 330V196C30 88 112 12 220 12s190 76 190 184v134Z"/>
+                  <path fill="#6B2708" d="M74 330V200c0-84 62-144 146-144s146 60 146 144v130Z"/>
+                  <path fill="#E8641B" d="M74 330v-62c38-30 90-46 146-46s108 16 146 46v62Z"/>
+                  <path fill="#C46A20" d="M112 306c0-58 47-100 108-100s108 42 108 100c0 10-7 16-18 16H130c-11 0-18-6-18-16Z"/>
+                  <path fill="#E29A45" d="M132 276c10-36 45-60 88-60 24 0 46 7 63 20-62-8-112 10-151 40Z"/>
+                  <path fill="none" stroke="#FFE6B0" stroke-width="9" stroke-linecap="round" d="M172 236c14 16 21 34 22 58M220 224c8 18 11 42 10 72M270 238c0 18-3 36-10 54"/>
+                  <g transform="rotate(-9 590 280)">
+                    <rect x="432" y="254" width="330" height="58" rx="29" fill="#B95E18"/>
+                    <path fill="#E09640" d="M461 254h272c10 0 20 6 25 15-100-7-210-5-322 6 4-12 14-21 25-21Z"/>
+                    <path fill="none" stroke="#FFE6B0" stroke-width="9" stroke-linecap="round" d="m486 300 26-34M546 298l26-34M606 296l26-34M666 295l26-34"/>
+                  </g>
+                </svg>
+                <div class="vn-tete"><span class="vn-nom">Votre boulangerie</span><span class="vn-liens"><span>Nos pains</span><span>Horaires</span><span>Nous trouver</span></span><span class="vn-bouton">Commander</span></div>
+                <div class="vn-titre">Le pain sort du four à 6 h 30.</div>
+                <div class="vn-texte">Ouvert jusqu'à 19 h 30</div>
+              </div>
+                <span class="mue-ligne"></span>
+              </div>
+              <div class="mue-reperes" aria-hidden="true"><span>Avant</span><i></i><span>Après</span></div>
+              <div class="etoile-boite mue-etoile" data-etoile3d aria-hidden="true"><svg class="etoile-repli" viewBox="768 18 190 196"><path d="M862 18C868 80 890 108 958 117C890 126 868 150 862 214C856 150 834 126 768 117C834 108 856 80 862 18Z"/></svg></div>
+              <label class="visually-hidden" for="mueCurseur">Comparer un site ancien et un site neuf (exemples imaginés)</label>
+              <input class="visually-hidden mue-curseur" id="mueCurseur" type="range" min="0" max="100" value="38">
+            </div>
           </div>
-        </div>
+          <figcaption class="mue-legende">
+            <div class="mue-metiers" role="group" aria-label="Métier de l'exemple" hidden>
+              <button type="button" class="mue-metier" aria-pressed="true" data-metier="boulangerie">Boulangerie</button>
+              <button type="button" class="mue-metier" aria-pressed="false" data-metier="veterinaire">Clinique vétérinaire</button>
+              <button type="button" class="mue-metier" aria-pressed="false" data-metier="plombier">Plombier</button>
+              <button type="button" class="mue-metier" aria-pressed="false" data-metier="restaurant">Restaurant</button>
+            </div>
+            <p class="note">Sites imaginés pour l'exemple. Faites glisser l'étoile.</p>
+          </figcaption>
+          <template data-metier="veterinaire">
+              <div class="mini mini-avant" data-metier="veterinaire">
+                <div class="va-page">
+                  <div class="va-titre">Votre Clinique Vétérinaire</div>
+                  <div class="va-menu"><span>Accueil</span><span>Présentation</span><span>Photos</span><span>Contact</span><span>Liens</span><span>Livre d'or</span></div>
+                  <div class="va-colonnes">
+                    <div class="va-gauche"><b>Menu</b><u>Nos services</u><u>L'équipe</u><u>Horaires</u><u>Plan d'accès</u><span class="va-compteur">014582</span></div>
+                    <div class="va-droite">
+                      <div class="va-bienvenue">Bienvenue sur notre site !</div>
+                      <div class="va-ligne"></div>
+                      <div class="va-photo"></div>
+                      <p>Toute l'équipe de la clinique est heureuse de vous accueillir sur son site Internet. Vous y trouverez toutes les informations concernant notre établissement, nos horaires de consultation ainsi que l'ensemble de nos services.</p>
+                      <p><span class="va-nouveau">NOUVEAU</span>Notre site est maintenant en ligne. N'hésitez pas à signer notre livre d'or et à consulter régulièrement nos pages.</p>
+                      <p class="va-maj">Dernière mise à jour : 14/02/2011. Site optimisé pour une résolution de 1024 x 768.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini mini-apres" data-metier="veterinaire">
+                <svg class="vn-dessin" viewBox="0 0 740 300">
+                  <g>
+                    <path fill="#FF7F5E" d="M62 196 70 96c1-9 11-12 17-5l58 62Z"/><path fill="#FF7F5E" d="M238 196l-8-100c-1-9-11-12-17-5l-58 62Z"/>
+                    <path fill="#E25A3A" d="M82 178l4-54 34 38ZM218 178l-4-54-34 38Z"/>
+                    <circle cx="150" cy="246" r="96" fill="#FF7F5E"/>
+                    <path fill="#E25A3A" d="M150 150c8 0 13 4 13 10l-5 36h-16l-5-36c0-6 5-10 13-10ZM112 158c6-3 12-1 14 4l8 30-13 5-15-28c-2-5 1-9 6-11ZM188 158c-6-3-12-1-14 4l-8 30 13 5 15-28c2-5-1-9-6-11Z"/>
+                    <ellipse cx="114" cy="238" rx="12" ry="15" fill="#0F3B2F"/><ellipse cx="186" cy="238" rx="12" ry="15" fill="#0F3B2F"/>
+                    <circle cx="118" cy="232" r="4" fill="#fff"/><circle cx="190" cy="232" r="4" fill="#fff"/>
+                    <path fill="#0F3B2F" d="M139 262h22c4 0 6 4 3 7l-9 9c-3 3-7 3-10 0l-9-9c-3-3-1-7 3-7Z"/>
+                    <path fill="none" stroke="#0F3B2F" stroke-width="5" stroke-linecap="round" d="M96 266 48 258M96 276l-46 8M204 266l48-8M204 276l46 8"/>
+                  </g>
+                  <g>
+                    <path fill="#fff" d="M264 214c0-78 48-128 112-128s112 50 112 128v100H264Z"/>
+                    <path fill="#0F3B2F" d="M304 104c-52-14-86 34-82 98 2 40 14 66 32 64 24-2 26-40 28-76 1-32 8-62 22-86ZM448 104c52-14 86 34 82 98-2 40-14 66-32 64-24-2-26-40-28-76-1-32-8-62-22-86Z"/>
+                    <path fill="#0F3B2F" opacity=".14" d="M388 90c56 8 88 58 88 124 0 20-20 32-42 30-30-3-48-28-50-66-2-30-2-60 4-88Z"/>
+                    <circle cx="334" cy="196" r="13" fill="#0F3B2F"/><circle cx="418" cy="196" r="13" fill="#0F3B2F"/>
+                    <circle cx="339" cy="191" r="4.5" fill="#fff"/><circle cx="423" cy="191" r="4.5" fill="#fff"/>
+                    <path fill="#0F3B2F" d="M352 226c0-10 12-16 24-16s24 6 24 16-14 22-24 22-24-12-24-22Z"/>
+                    <path fill="none" stroke="#0F3B2F" stroke-width="6" stroke-linecap="round" d="M376 248v14c0 12-10 18-20 18-8 0-14-4-18-10M376 262c0 12 10 18 20 18 8 0 14-4 18-10"/>
+                  </g>
+                  <g>
+                    <path fill="#F4D9B4" d="M574 190c-26-40-34-96-24-140 4-16 24-18 32-2 18 38 24 88 20 138ZM652 190c26-40 34-96 24-140-4-16-24-18-32-2-18 38-24 88-20 138Z"/>
+                    <path fill="#FF9E84" d="M580 164c-14-32-18-66-12-98 12 26 18 60 18 96ZM646 164c14-32 18-66 12-98-12 26-18 60-18 96Z"/>
+                    <path fill="#F4D9B4" d="M531 262c0-54 36-88 82-88s82 34 82 88v52H531Z"/>
+                    <circle cx="582" cy="238" r="10" fill="#0F3B2F"/><circle cx="644" cy="238" r="10" fill="#0F3B2F"/>
+                    <circle cx="586" cy="234" r="3.5" fill="#fff"/><circle cx="648" cy="234" r="3.5" fill="#fff"/>
+                    <path fill="#E25A3A" d="M603 258h20c4 0 6 4 3 7l-8 8c-3 3-7 3-10 0l-8-8c-3-3-1-7 3-7Z"/>
+                    <path fill="none" stroke="#0F3B2F" stroke-width="5" stroke-linecap="round" d="M613 276v8"/>
+                    <path fill="#fff" d="M602 284h22v16h-22z"/>
+                  </g>
+                </svg>
+                <div class="vn-tete"><span class="vn-nom">Votre clinique</span><span class="vn-liens"><span>Soins</span><span>Équipe</span><span>Horaires</span></span><span class="vn-bouton">Rendez-vous</span></div>
+                <div class="vn-titre">Chiens, chats, lapins : on s'en occupe.</div>
+                <div class="vn-texte"><span class="vn-statut">Ouvert jusqu'à 19 h</span></div>
+              </div>
+          </template>
+          <template data-metier="plombier">
+              <div class="mini mini-avant" data-metier="plombier">
+                <div class="va-page">
+                  <div class="va-titre">Votre Plombier Chauffagiste</div>
+                  <div class="va-menu"><span>Accueil</span><span>Présentation</span><span>Photos</span><span>Contact</span><span>Liens</span><span>Livre d'or</span></div>
+                  <div class="va-colonnes">
+                    <div class="va-gauche"><b>Menu</b><u>Nos services</u><u>Réalisations</u><u>Devis</u><u>Plan d'accès</u><span class="va-compteur">014582</span></div>
+                    <div class="va-droite">
+                      <div class="va-bienvenue">Bienvenue sur notre site !</div>
+                      <div class="va-ligne"></div>
+                      <div class="va-photo"></div>
+                      <p>Toute l'équipe de l'entreprise est heureuse de vous accueillir sur son site Internet. Vous y trouverez toutes les informations concernant notre société, notre savoir-faire ainsi que l'ensemble de nos prestations de plomberie.</p>
+                      <p><span class="va-nouveau">NOUVEAU</span>Notre site est maintenant en ligne. N'hésitez pas à signer notre livre d'or et à consulter régulièrement nos pages.</p>
+                      <p class="va-maj">Dernière mise à jour : 14/02/2011. Site optimisé pour une résolution de 1024 x 768.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini mini-apres" data-metier="plombier">
+                <svg class="vn-dessin" viewBox="0 0 1000 710" preserveAspectRatio="xMidYMax slice">
+                  <g fill="none" stroke-linejoin="round">
+                    <path stroke="#FF6A2B" stroke-width="86" d="M120 -40V470a90 90 0 0 0 90 90H760a70 70 0 0 1 70 70v20"/>
+                    <path stroke="#FF9A6C" stroke-width="14" stroke-linecap="round" d="M96 20V470M214 536H752"/>
+                  </g>
+                  <g fill="#D9480F"><rect x="62" y="150" width="116" height="34" rx="8"/><rect x="62" y="396" width="116" height="34" rx="8"/><rect x="300" y="502" width="34" height="116" rx="8"/><rect x="640" y="502" width="34" height="116" rx="8"/><rect x="772" y="640" width="116" height="30" rx="8"/></g>
+                  <g><rect x="722" y="446" width="22" height="76" fill="#fff"/><circle cx="733" cy="440" r="42" fill="none" stroke="#fff" stroke-width="15"/><path stroke="#fff" stroke-width="11" d="M733 398v84M691 440h84"/><circle cx="733" cy="440" r="12" fill="#fff"/></g>
+                </svg>
+                <div class="vn-tete"><span class="vn-nom">Votre plombier</span><span class="vn-liens"><span>Dépannage</span><span>Salles de bains</span><span>Chauffage</span></span><span class="vn-bouton">Nous écrire</span></div>
+                <div class="vn-titre">Une fuite ? On s'en charge.</div>
+                <div class="vn-texte"><span class="vn-bouton">Décrire le problème</span></div>
+              </div>
+          </template>
+          <template data-metier="restaurant">
+              <div class="mini mini-avant" data-metier="restaurant">
+                <div class="va-page">
+                  <div class="va-titre">Votre Restaurant</div>
+                  <div class="va-menu"><span>Accueil</span><span>Présentation</span><span>Photos</span><span>Contact</span><span>Liens</span><span>Livre d'or</span></div>
+                  <div class="va-colonnes">
+                    <div class="va-gauche"><b>Menu</b><u>La carte</u><u>Les menus</u><u>Réservation</u><u>Plan d'accès</u><span class="va-compteur">014582</span></div>
+                    <div class="va-droite">
+                      <div class="va-bienvenue">Bienvenue sur notre site !</div>
+                      <div class="va-ligne"></div>
+                      <div class="va-photo"></div>
+                      <p>Toute l'équipe du restaurant est heureuse de vous accueillir sur son site Internet. Vous y trouverez toutes les informations concernant notre établissement, nos horaires d'ouverture ainsi que l'ensemble de nos menus et spécialités.</p>
+                      <p><span class="va-nouveau">NOUVEAU</span>Notre site est maintenant en ligne. N'hésitez pas à signer notre livre d'or et à consulter régulièrement nos pages.</p>
+                      <p class="va-maj">Dernière mise à jour : 14/02/2011. Site optimisé pour une résolution de 1024 x 768.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini mini-apres" data-metier="restaurant">
+                <svg class="vn-dessin" viewBox="0 0 620 620">
+                  <circle cx="310" cy="310" r="306" fill="#4A1D51"/><circle cx="310" cy="310" r="276" fill="#FFF7F4"/><circle cx="310" cy="310" r="206" fill="#F6E6E4"/><circle cx="310" cy="310" r="196" fill="#FFFBF9"/>
+                  <g transform="rotate(-24 310 310)">
+                    <g><rect x="150" y="196" width="320" height="38" rx="19" fill="#F4F6DE"/><path fill="#8DBB5B" d="M340 196h111a19 19 0 0 1 0 38H320Z"/><path fill="#4E8B3A" d="M404 196h47a19 19 0 0 1 0 38h-63Z"/></g>
+                    <g><rect x="136" y="246" width="340" height="38" rx="19" fill="#F4F6DE"/><path fill="#8DBB5B" d="M352 246h105a19 19 0 0 1 0 38H332Z"/><path fill="#4E8B3A" d="M414 246h43a19 19 0 0 1 0 38h-59Z"/></g>
+                    <g><rect x="146" y="296" width="330" height="38" rx="19" fill="#F4F6DE"/><path fill="#8DBB5B" d="M346 296h111a19 19 0 0 1 0 38H326Z"/><path fill="#4E8B3A" d="M410 296h47a19 19 0 0 1 0 38h-63Z"/></g>
+                  </g>
+                  <g fill="#F2B632"><circle cx="196" cy="236" r="13"/><circle cx="236" cy="190" r="8"/><circle cx="420" cy="404" r="14"/><circle cx="462" cy="352" r="8"/><circle cx="382" cy="438" r="7"/></g>
+                </svg>
+                <div class="vn-tete"><span class="vn-nom">Votre restaurant</span><span class="vn-liens"><span>La carte</span><span>Les horaires</span><span>Venir</span></span><span class="vn-bouton">Réserver</span></div>
+                <div class="vn-titre">Ce midi, poireaux vinaigrette.</div>
+                <div class="vn-texte">Une carte courte, refaite chaque semaine.</div>
+              </div>
+          </template>
+        </figure>
+
+            <ul class="garanties">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Tout par e-mail, jamais d'appel</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Réponse sous 24 h ouvrées</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="m9 13 2 2 4-4"/></svg>Devis sans engagement avant signature</li>
+            </ul>
       </div>
 
       <div class="container">
@@ -144,7 +322,7 @@
               <div class="ordinateur-ecran">
                 <div class="ecran">
                   <img class="vue vue-apres" src="assets/img/exemple/ecran-ordinateur.webp" alt="Nouveau site de la clinique sur ordinateur : bandeau « Ouvert actuellement », bouton Prendre rendez-vous en ligne, façade de la clinique dans la forme de maison du logo" width="1024" height="3840" loading="lazy">
-                  <img class="vue vue-avant" src="assets/img/exemple/avant-ordinateur.jpg" alt="Ancien site de la clinique sur ordinateur : grande photo d'en-tête, trois onglets, adresse de réservation écrite en toutes lettres" width="1280" height="1600" loading="lazy">
+                  <img class="vue vue-avant" src="assets/img/exemple/avant-ordinateur-long.webp" alt="Ancien site de la clinique sur ordinateur : grande photo d'en-tête, trois onglets, adresse de réservation écrite en toutes lettres" width="960" height="3139" loading="lazy">
                 </div>
               </div>
               <div class="ordinateur-socle" aria-hidden="true"></div>
@@ -152,10 +330,29 @@
             <div class="telephone">
               <div class="ecran">
                 <img class="vue vue-apres" src="assets/img/exemple/ecran-telephone.webp" alt="Nouveau site de la clinique sur téléphone, avec la barre Appeler et Rendez-vous toujours visible en bas" width="540" height="4431" loading="lazy">
-                <img class="vue vue-avant" src="assets/img/exemple/avant-telephone.jpg" alt="Ancien site de la clinique sur téléphone" width="780" height="2400" loading="lazy">
+                <img class="vue vue-avant" src="assets/img/exemple/avant-telephone-long.webp" alt="Ancien site de la clinique sur téléphone" width="440" height="6989" loading="lazy">
                 <img class="barre-tel vue-apres" src="assets/img/exemple/barre-telephone.webp" alt="" width="540" height="104" loading="lazy">
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contraste" aria-labelledby="testTitre">
+      <div class="container invite-grille">
+        <header class="tete-section">
+          <h2 id="testTitre">Votre site <span class="insecable">est-il</span> à refaire ?</h2>
+          <p>Dix questions simples, deux minutes. Vous repartez avec la liste des points à revoir, et rien n'est envoyé.</p>
+          <p class="invite-lien"><a class="lien-fort" href="tester-mon-site.html">Voir les dix questions</a></p>
+        </header>
+        <div class="invite-carte">
+          <p class="invite-rang">Première question</p>
+          <p class="invite-question" id="inviteQuestion">Sur un téléphone, <span class="insecable">faut-il</span> zoomer ou glisser de côté pour lire votre site ?</p>
+          <div class="invite-reponses" role="group" aria-labelledby="inviteQuestion">
+            <a class="button button-secondary" href="tester-mon-site.html#mobile=oui">Oui</a>
+            <a class="button button-secondary" href="tester-mon-site.html#mobile=non">Non</a>
+            <a class="button button-secondary" href="tester-mon-site.html#mobile=ne-sait-pas">Je ne sais pas</a>
           </div>
         </div>
       </div>
@@ -190,25 +387,29 @@
     <section class="section section-contraste" aria-labelledby="pourquiTitre">
       <div class="container deux-colonnes">
         <header class="tete-section">
-          <h2 id="pourquiTitre">Pour qui</h2>
-          <p>Les activités qui ont besoin d'un site simple, à jour et rassurant.</p>
+          <h2 id="pourquiTitre">Ce que votre site doit faire en premier</h2>
+          <p>Cela dépend de votre métier. Nous partons de ce que vos visiteurs viennent chercher.</p>
         </header>
         <ul class="publics">
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.4 12 21 12 21Z"/><path d="M9.5 12.5h5M12 10v5"/></svg>
-            <strong>Santé et soin</strong><span>Cliniques vétérinaires, cabinets, praticiens</span>
+            <strong>Cliniques vétérinaires et cabinets</strong>
+            <span>Donner rendez-vous, dire si c'est ouvert, indiquer quoi faire en cas d'urgence. <a href="site-web-veterinaire.html">Nos sites pour vétérinaires</a></span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5-5h-13z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg>
-            <strong>Commerces</strong><span>Boutiques, restaurants, métiers de bouche</span>
+            <strong>Commerces et restaurants</strong>
+            <span>Montrer les horaires du jour, les produits ou la carte, et comment venir.</span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M5 5l4 4"/></svg>
-            <strong>Artisans et services</strong><span>Bâtiment, réparation, services à domicile</span>
+            <strong>Artisans</strong>
+            <span>Dire ce que vous faites et dans quelles communes, montrer vos chantiers, recevoir des demandes claires.</span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-            <strong>Indépendants</strong><span>Conseil, professions libérales, associations</span>
+            <strong>Indépendants et associations</strong>
+            <span>Présenter qui vous êtes, ce que vous proposez et comment vous écrire.</span>
           </li>
         </ul>
       </div>
@@ -251,6 +452,8 @@
           <li><a href="offres.html">Offres</a></li>
           <li><a href="methode.html">Méthode</a></li>
           <li><a href="exemple.html">Réalisation</a></li>
+          <li><a href="site-web-veterinaire.html">Cliniques vétérinaires</a></li>
+          <li><a href="tester-mon-site.html">Tester mon site</a></li>
           <li><a href="faq.html">Questions fréquentes</a></li>
         </ul>
       </nav>
@@ -272,14 +475,16 @@
       </nav>
     </div>
     <div class="container footer-bas">
-      <p>© 2026 Meranto Studio</p>
+      <p>© Meranto Studio</p>
       <p>Aucun cookie. Mesure d'audience anonyme, <a href="confidentialite.html#audience">en savoir plus</a>.</p>
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=168c377e" defer></script>
+  <script src="assets/js/config.js?v=9a0a0f85" defer></script>
   <script src="assets/js/app.js?v=877315a5" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
-  <script src="assets/js/etoile3d.js?v=2b1fa7b1" defer></script>
+  <script src="assets/js/etoile3d.js?v=e716a773" defer></script>
+  <script src="assets/js/mue.js?v=e295e996" defer></script>
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

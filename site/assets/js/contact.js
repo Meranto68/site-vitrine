@@ -10,18 +10,42 @@
   const bouton = document.getElementById("envoyer");
   const ouvertLe = Date.now();
 
-  // Formule choisie depuis la page Offres (contact.html?formule=A).
-  const formule = new URLSearchParams(location.search).get("formule");
+  // Arrivée depuis une autre page : formule (Offres), activité (page vétérinaires), points relevés (Tester mon site).
+  // Seuls des codes connus sont acceptés : rien de ce qui est écrit dans l'adresse n'est recopié tel quel.
+  const parametres = new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`);
+  const formule = parametres.get("formule");
   if (formule === "A" || formule === "B") {
     const radio = form.querySelector(`input[name="formule"][value^="${formule} "]`);
     if (radio) radio.checked = true;
+  }
+
+  if (parametres.get("activite") === "clinique-veterinaire") document.getElementById("activite").value = "Clinique vétérinaire";
+  const POINTS = {
+    mobile: "la lecture sur téléphone", https: "l'adresse non sécurisée", contact: "le contact en un geste", vitesse: "la vitesse d'affichage",
+    mentions: "les mentions légales", infos: "les informations à jour", date: "les dates dépassées", photos: "les photos",
+    modifier: "les modifications difficiles à faire", fierte: "l'image générale du site",
+  };
+  const liste = (nom) => [...new Set((parametres.get(nom) || "").split(","))].filter((c) => Object.hasOwn(POINTS, c)).map((c) => POINTS[c]).join(", ");
+  const repris = [["À revoir sur mon site", liste("points")], ["À vérifier", liste("verifier")]].filter(([, l]) => l).map(([t, l]) => `${t}\u00a0: ${l}.`);
+  if (repris.length) {
+    document.getElementById("message").value = `${repris.join("\n")}\n\n`;
+    document.getElementById("messageRepris").hidden = false;
+  }
+
+  // Dates réelles à côté des délais (« au plus tard mardi 22 décembre »).
+  if (window.MerantoCalendrier) {
+    const { aujourdhui, ajouter, formater } = window.MerantoCalendrier;
+    for (const el of document.querySelectorAll("[data-delai]")) {
+      el.textContent = `Au plus tard le ${formater(ajouter(aujourdhui(), Number(el.dataset.delai)))}`;
+      el.hidden = false;
+    }
   }
 
   const champs = {
     nomClinique: (v) => (v.trim().length >= 2 ? "" : "Indiquez le nom de votre entreprise."),
     activite: (v) => (v.trim().length >= 2 ? "" : "Indiquez votre activité, par exemple « boulangerie »."),
     ville: (v) => (v.trim() ? "" : "Indiquez la ville."),
-    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Indiquez une adresse e-mail valide, par exemple nom@clinique.fr."),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Indiquez une adresse e-mail valide, par exemple nom@exemple.fr."),
     site: (v) => (!v.trim() || /^https?:\/\/[^\s.]+\.[^\s]+$/.test(v.trim()) ? "" : "Indiquez l'adresse complète, qui commence par https://"),
     message: (v) => (v.trim().length >= 10 ? "" : "Décrivez votre besoin en quelques mots (10 caractères au moins)."),
   };
@@ -55,7 +79,7 @@
     });
   }
 
-  function montrer(ok, titre, texte) {
+  function montrer(ok, titre, texte, action) {
     retour.className = `formulaire-retour${ok ? "" : " erreur"}`;
     retour.innerHTML = "";
     const t = document.createElement("strong");
@@ -63,8 +87,34 @@
     const p = document.createElement("p");
     p.textContent = texte;
     retour.append(t, p);
+    if (action) retour.append(action);
     retour.hidden = false;
     retour.focus();
+  }
+
+  // Sans messagerie installée, rien ne s'ouvre : le texte peut être copié.
+  function boutonCopier(texteComplet) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "button button-secondary";
+    b.textContent = "Copier le message";
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(texteComplet);
+        b.textContent = "Message copié";
+      } catch {
+        // Copie refusée par le navigateur : on affiche le texte, prêt à être sélectionné.
+        const zone = document.createElement("textarea");
+        zone.readOnly = true;
+        zone.rows = 8;
+        zone.value = texteComplet;
+        zone.setAttribute("aria-label", "Message à copier");
+        b.replaceWith(zone);
+        zone.focus();
+        zone.select();
+      }
+    });
+    return b;
   }
 
   function donnees() {
@@ -92,7 +142,7 @@
       // Application pas encore branchée : e-mail prérempli.
       const corps = `Entreprise : ${d.nom_clinique} (${d.ville})\nSite : ${d.site || "aucun"}\n\n${d.message}`;
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Demande de devis : ${d.nom_clinique}`)}&body=${encodeURIComponent(corps)}`;
-      montrer(true, "Votre messagerie s'ouvre.", `Envoyez le message prérempli à ${EMAIL} : nous vous répondons sous 24 heures ouvrées.`);
+      montrer(true, "Votre messagerie s'ouvre.", `Il reste à envoyer le message prérempli. Rien ne s'ouvre\u00a0? Copiez-le, puis envoyez-le à ${EMAIL}.`, boutonCopier(`À\u00a0: ${EMAIL}\nObjet\u00a0: Demande de devis\u00a0: ${d.nom_clinique}\n\n${corps}`));
       return;
     }
     bouton.disabled = true;

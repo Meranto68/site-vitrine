@@ -7,3 +7,7 @@
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
   window.MERANTO_API = local ? "http://127.0.0.1:5001/demo-meranto/europe-west1" : ADRESSE_REELLE;
 })();
+
+// Vos jours de congé, au format "AAAA-MM-JJ". Les dates annoncées sur les pages Contact et Méthode les sautent.
+// Exemple : window.MERANTO_CONGES = ["2027-02-15", "2027-02-16"];
+window.MERANTO_CONGES = [];

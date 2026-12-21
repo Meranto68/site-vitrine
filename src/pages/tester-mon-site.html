@@ -1,0 +1,149 @@
+<!--meta {"titre": "Votre site est-il à refaire ? Le test · Meranto Studio", "description": "Dix questions simples pour savoir si votre site web est à refaire : téléphone, sécurité, vitesse, informations à jour. Bilan immédiat, rien n'est envoyé.", "nav": "test", "styles": ["test.css"], "scripts": ["test.js"]} -->
+    <section class="page-tete container" aria-labelledby="titrePage">
+      <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Tester mon site</p>
+      <h1 id="titrePage">Votre site <span class="insecable">est-il</span> à refaire ?</h1>
+      <p class="hero-lead">Dix questions, deux minutes. Ouvrez votre site à côté, sur votre téléphone si possible. Vos réponses restent sur cette page : rien n'est envoyé ni enregistré.</p>
+    </section>
+
+    <section class="section container test-grille" aria-label="Le test">
+      <form class="questions" id="test" autocomplete="off">
+          <h2 class="questions-titre">Ce que voit un visiteur</h2>
+          <fieldset class="question" id="question-mobile" data-code="mobile" data-nature="technique" data-mauvais="oui" data-court="Lecture sur téléphone">
+            <legend>Sur un téléphone, <span class="insecable">faut-il</span> zoomer ou glisser de côté pour lire votre site ?</legend>
+            <p class="question-aide">Ouvrez-le sur votre téléphone et essayez de lire sans toucher à l'écran.</p>
+            <div class="choix">
+              <label><input type="radio" name="mobile" value="oui"> Oui</label>
+              <label><input type="radio" name="mobile" value="non"> Non</label>
+              <label><input type="radio" name="mobile" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Un site qui s'adapte à l'écran se lit d'une main. C'est souvent le premier point à corriger.</p>
+          </fieldset>
+          <fieldset class="question" id="question-https" data-code="https" data-nature="technique" data-mauvais="oui" data-court="Adresse non sécurisée">
+            <legend>Le navigateur <span class="insecable">affiche-t-il</span> « Non sécurisé » à côté de l'adresse ?</legend>
+            <p class="question-aide">Regardez juste à gauche de l'adresse du site. Une adresse en http://, sans « s », est concernée aussi.</p>
+            <div class="choix">
+              <label><input type="radio" name="https" value="oui"> Oui</label>
+              <label><input type="radio" name="https" value="non"> Non</label>
+              <label><input type="radio" name="https" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Cet avertissement fait hésiter les visiteurs, surtout devant un formulaire. Un certificat de sécurité le fait disparaître.</p>
+          </fieldset>
+          <fieldset class="question" id="question-contact" data-code="contact" data-nature="technique" data-mauvais="non" data-court="Contact en un geste">
+            <legend>Depuis un téléphone, <span class="insecable">peut-on</span> vous appeler, vous écrire ou réserver en un seul geste ?</legend>
+            <p class="question-aide">Touchez votre numéro : l'appel doit se lancer. Touchez votre adresse e-mail : un message doit s'ouvrir.</p>
+            <div class="choix">
+              <label><input type="radio" name="contact" value="oui"> Oui</label>
+              <label><input type="radio" name="contact" value="non"> Non</label>
+              <label><input type="radio" name="contact" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Un visiteur pressé ne recopie pas un numéro. Un bouton toujours visible suffit.</p>
+          </fieldset>
+          <fieldset class="question" id="question-vitesse" data-code="vitesse" data-nature="technique" data-mauvais="oui" data-court="Affichage lent">
+            <legend><span class="insecable">Faut-il</span> attendre plus de trois secondes avant de voir quelque chose ?</legend>
+            <p class="question-aide">Essayez avec votre téléphone, sans le wifi.</p>
+            <div class="choix">
+              <label><input type="radio" name="vitesse" value="oui"> Oui</label>
+              <label><input type="radio" name="vitesse" value="non"> Non</label>
+              <label><input type="radio" name="vitesse" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Des photos trop lourdes en sont souvent la cause : cela se corrige sans toucher au reste.</p>
+          </fieldset>
+          <fieldset class="question" id="question-mentions" data-code="mentions" data-nature="technique" data-mauvais="non" data-court="Mentions légales">
+            <legend>Le site <span class="insecable">a-t-il</span> des mentions légales, avec vos coordonnées et celles de l'hébergeur ?</legend>
+            <p class="question-aide">Le lien se trouve en général tout en bas de la page.</p>
+            <div class="choix">
+              <label><input type="radio" name="mentions" value="oui"> Oui</label>
+              <label><input type="radio" name="mentions" value="non"> Non</label>
+              <label><input type="radio" name="mentions" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Elles sont obligatoires sur un site professionnel. Le détail est sur <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F37351" rel="noopener">Entreprendre.Service-Public.gouv.fr</a> (page vérifiée le 13 octobre 2026).</p>
+          </fieldset>
+          <h2 class="questions-titre">Ce que raconte votre site</h2>
+          <fieldset class="question" id="question-infos" data-code="infos" data-nature="fond" data-mauvais="non" data-court="Informations inexactes">
+            <legend>Vos horaires, votre adresse et vos services <span class="insecable">sont-ils</span> exacts aujourd'hui ?</legend>
+            <p class="question-aide">Relisez-les comme si vous découvriez votre activité.</p>
+            <div class="choix">
+              <label><input type="radio" name="infos" value="oui"> Oui</label>
+              <label><input type="radio" name="infos" value="non"> Non</label>
+              <label><input type="radio" name="infos" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Une information fausse, c'est un client qui se déplace pour rien.</p>
+          </fieldset>
+          <fieldset class="question" id="question-date" data-code="date" data-nature="fond" data-mauvais="oui" data-court="Date dépassée">
+            <legend>La dernière nouvelle, ou la date en bas de page, <span class="insecable">a-t-elle</span> plus de trois ans ?</legend>
+            <p class="question-aide">Cherchez une actualité, une photo datée ou la ligne « © » suivie d'une année.</p>
+            <div class="choix">
+              <label><input type="radio" name="date" value="oui"> Oui</label>
+              <label><input type="radio" name="date" value="non"> Non</label>
+              <label><input type="radio" name="date" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Une vieille date laisse croire que l'activité s'est arrêtée.</p>
+          </fieldset>
+          <fieldset class="question" id="question-photos" data-code="photos" data-nature="fond" data-mauvais="non" data-court="Photos à refaire">
+            <legend>Les photos <span class="insecable">montrent-elles</span> votre activité telle qu'elle est ?</legend>
+            <p class="question-aide">Locaux, équipe, réalisations : est-ce bien vous, aujourd'hui ?</p>
+            <div class="choix">
+              <label><input type="radio" name="photos" value="oui"> Oui</label>
+              <label><input type="radio" name="photos" value="non"> Non</label>
+              <label><input type="radio" name="photos" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Quelques vraies photos, même simples, rassurent plus que des images achetées.</p>
+          </fieldset>
+          <fieldset class="question" id="question-modifier" data-code="modifier" data-nature="fond" data-mauvais="non" data-court="Site difficile à modifier">
+            <legend><span class="insecable">Pouvez-vous</span> faire changer un texte ou un horaire en moins d'une semaine ?</legend>
+            <p class="question-aide">Par vous-même, ou par la personne qui s'occupe du site.</p>
+            <div class="choix">
+              <label><input type="radio" name="modifier" value="oui"> Oui</label>
+              <label><input type="radio" name="modifier" value="non"> Non</label>
+              <label><input type="radio" name="modifier" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Un site que personne ne peut modifier vieillit tout seul.</p>
+          </fieldset>
+          <fieldset class="question" id="question-fierte" data-code="fierte" data-nature="fond" data-mauvais="non" data-court="Adresse donnée à regret">
+            <legend><span class="insecable">Donnez-vous</span> l'adresse de votre site sans hésiter ?</legend>
+            <p class="question-aide">Votre première réponse est la bonne.</p>
+            <div class="choix">
+              <label><input type="radio" name="fierte" value="oui"> Oui</label>
+              <label><input type="radio" name="fierte" value="non"> Non</label>
+              <label><input type="radio" name="fierte" value="ne-sait-pas"> Je ne sais pas</label>
+            </div>
+            <p class="question-pourquoi" hidden>Si vous préférez ne pas la donner, le site ne travaille plus pour vous.</p>
+          </fieldset>
+          <p class="questions-fin"><button type="reset" class="text-button">Tout effacer</button></p>
+      </form>
+
+      <aside class="bilan" id="bilan" aria-labelledby="bilanTitre" tabindex="-1">
+        <div class="bilan-pile" aria-hidden="true"><span class="pile"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+        <p class="bilan-compte" id="bilanCompte" role="status">Aucune réponse pour l'instant</p>
+        <h2 id="bilanTitre">Votre bilan</h2>
+        <p id="bilanTexte">Il se construit au fil de vos réponses. Chaque question est une feuille de la pile : elle se décale quand il y a quelque chose à revoir.</p>
+        <div class="bilan-liste" id="bilanRevoir" hidden>
+          <h3>À revoir</h3>
+          <ul></ul>
+        </div>
+        <div class="bilan-liste bilan-verifier" id="bilanVerifier" hidden>
+          <h3>À vérifier</h3>
+          <ul></ul>
+        </div>
+        <p class="bilan-action" id="bilanAction" hidden><a class="button button-primary" href="contact.html">Demander un devis avec ces points</a></p>
+        <p class="note" id="bilanNote" hidden>C'est une première indication, pas un audit : nous regardons toujours votre site avant de conseiller une formule.</p>
+        <noscript><p class="note">Le bilan automatique a besoin de JavaScript. Vous pouvez aussi <a href="contact.html">nous envoyer l'adresse de votre site</a>.</p></noscript>
+      </aside>
+
+      <p class="bilan-barre" id="bilanBarre" hidden><span></span> <a href="#bilan">Voir le bilan</a></p>
+    </section>
+
+    <section class="section container" aria-labelledby="calculTitre">
+      <div class="encadre-info">
+        <h2 id="calculTitre">Comment ce bilan est calculé</h2>
+        <p>Il compte les points à revoir, sans note ni pourcentage. Nous conseillons la <a href="offres.html">formule B, refonte complète</a>, quand au moins trois points touchent à ce que raconte votre site, ou quand six points au total sont à revoir. En dessous, la <a href="offres.html">formule A, rafraîchissement</a>, suffit le plus souvent. Et si rien n'est à revoir, nous vous le disons aussi.</p>
+      </div>
+    </section>
+
+    <section class="appel" aria-labelledby="appelTitre">
+      <div class="container appel-inner">
+        <h2 id="appelTitre">Un doute ? <span class="insecable">Envoyez-nous</span> l'adresse</h2>
+        <p>Nous regardons votre site et nous vous répondons par écrit, sous 24 heures ouvrées.</p>
+        <a class="button button-primary" href="contact.html">Nous écrire</a>
+      </div>
+    </section>

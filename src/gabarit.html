@@ -31,6 +31,7 @@
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  {{styles}}
   <script src="assets/js/preferences.js"></script>
   {{donnees}}
 </head>
@@ -45,5 +46,6 @@
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/mesure.js" defer></script>
   {{scripts}}
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

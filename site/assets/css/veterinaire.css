@@ -1,0 +1,182 @@
+/* Meranto Studio · page « Cliniques vétérinaires » : le même site, un mardi à 10 h ou un dimanche à 22 h. */
+
+.vet-tete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.page-tete:has(.vet-tete) { overflow: clip; }
+.vet-tete h1 { font-size: clamp(2.4rem, 4.1vw, 3.7rem); }
+.vet-texte .hero-lead { max-width: 30rem; }
+
+/* Un seul des deux moments est affiché à la fois. */
+.vet-demo[data-moment="mardi"] .pour-dimanche,
+.vet-demo[data-moment="dimanche"] .pour-mardi { display: none; }
+
+.vet-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  gap: 0 2.4rem;
+  margin-top: 1.8rem;
+  perspective: 1400px;
+}
+
+.vet-telephone {
+  position: relative;
+  z-index: 1;
+  padding: .55rem;
+  border-radius: 2.5rem;
+  background: linear-gradient(145deg, #2A3A63, #0B1531 45%, #1B2A50);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%), -1.4rem 2.4rem 3.4rem -1.2rem rgb(1 6 20 / 60%);
+  transform: rotateY(13deg) rotateX(3deg);
+}
+
+.vet-telephone img { display: block; width: 100%; height: auto; border-radius: 2rem; }
+.vet-demo[data-moment="mardi"] img.pour-mardi,
+.vet-demo[data-moment="dimanche"] img.pour-dimanche { animation: vet-apparition .35s ease; }
+
+@keyframes vet-apparition { from { opacity: 0; } }
+
+/* Le ciel à gauche du téléphone : soleil haut le mardi matin, lune basse le dimanche soir. */
+.vet-ciel {
+  position: absolute;
+  top: 50%;
+  left: 8.75rem;
+  width: 27rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.vet-ciel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 50%;
+  mask-image: linear-gradient(90deg, #000 50%, transparent 50%);
+}
+
+.vet-ciel::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 201 74 / 26%), transparent);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.vet-astre {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-112deg);
+  transition: transform .9s var(--ease-in-out);
+}
+
+.vet-astre::after {
+  content: "";
+  position: absolute;
+  top: -1.3rem;
+  left: calc(50% - 1.3rem);
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #DCE6FA;
+  box-shadow: inset -.55rem -.2rem 0 #A9B9DB, 0 0 2.4rem rgb(220 230 250 / 40%);
+  transition: background-color .6s ease, box-shadow .6s ease;
+}
+
+:root[data-theme="light"] .vet-astre::after { background: #B9C6E2; box-shadow: inset -.55rem -.2rem 0 #8696BC, 0 0 2.4rem rgb(120 140 190 / 40%); }
+.vet-demo[data-moment="mardi"] .vet-ciel::before { opacity: 1; }
+.vet-demo[data-moment="mardi"] .vet-astre { transform: rotate(-62deg); }
+.vet-demo[data-moment="mardi"] .vet-astre::after { background: #FFC94A; box-shadow: inset 0 0 0 #FFC94A, 0 0 3rem rgb(255 201 74 / 70%); }
+
+/* Trois repères, à la hauteur de ce qu'ils montrent sur le téléphone. */
+.vet-reperes { position: relative; z-index: 1; padding: 0; margin: 0; list-style: none; }
+
+.vet-reperes li {
+  position: absolute;
+  left: 0;
+  max-width: 15rem;
+  padding-top: .8rem;
+  border-top: 2px solid var(--accent-text);
+  line-height: 1.45;
+}
+
+.vet-reperes li::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: 100%;
+  width: 2.4rem;
+  height: 2px;
+  background: var(--accent-text);
+}
+
+.vet-reperes li::after {
+  content: "";
+  position: absolute;
+  top: calc(-.3rem - 1px);
+  right: calc(100% + 2.1rem);
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
+.vet-reperes li:nth-child(1) { top: 4%; }
+.vet-reperes li:nth-child(2) { top: 56.5%; }
+.vet-reperes li:nth-child(3) { top: 92.5%; }
+.vet-reperes strong { font-weight: 700; }
+
+.regles tbody th { width: 52%; font-family: var(--font-body); font-size: 1rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; }
+.regles tbody td { width: 48%; }
+.regles tbody td:nth-child(2) { color: var(--ink); box-shadow: inset 3px 0 0 var(--live); }
+.regle-article { display: block; margin-top: .15rem; color: var(--muted); font-size: .9rem; }
+.regles-source { max-width: 48rem; margin-top: 1.4rem; }
+
+.deja { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); align-items: center; gap: clamp(1.4rem, 4vw, 3.4rem); }
+.deja-lien { margin: 2.6rem 0 0; }
+
+@container page (width <= 70rem) {
+  .vet-tete { grid-template-columns: 1fr; }
+  .vet-demo { max-width: 40rem; }
+}
+
+@container page (width <= 43.75rem) {
+  .regles tbody td { padding-left: .9rem; }
+}
+
+@container page (width <= 37.5rem) {
+  .vet-scene { grid-template-columns: 1fr; gap: 2rem; }
+  .vet-telephone { width: min(78%, 17rem); margin-inline: auto; }
+  .vet-ciel { top: 0; left: 50%; width: 21rem; translate: -50% 26%; }
+  .vet-reperes { display: grid; gap: 1.1rem; }
+  .vet-reperes li { position: static; max-width: none; border-top: 1px solid var(--line); }
+  .vet-reperes li::before,
+  .vet-reperes li::after { content: none; }
+  .deja { grid-template-columns: 1fr; gap: 2rem; }
+  .regles tbody th,
+  .regles tbody td { width: auto; }
+}
+
+:root[data-motion="reduce"] .vet-astre,
+:root[data-motion="reduce"] .vet-astre::after,
+:root[data-motion="reduce"] .vet-ciel::before { transition: none; }
+:root[data-motion="reduce"] .vet-telephone img { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vet-astre,
+  .vet-astre::after,
+  .vet-ciel::before { transition: none; }
+
+  .vet-telephone img { animation: none; }
+}
+
+@media print {
+  .vet-demo { display: none; }
+}

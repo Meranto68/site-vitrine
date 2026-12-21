@@ -18,7 +18,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Meranto Studio : création et refonte de sites web">
+  <meta property="og:image:alt" content="Un ancien site à gauche, le même remis à neuf à droite : Votre site web, remis à neuf en une à deux semaines, Meranto Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -29,8 +29,9 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=e5add9c1">
-  <link rel="stylesheet" href="assets/css/styles.css?v=d407ad68">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5c6c636c">
+  <link rel="stylesheet" href="assets/css/methode.css?v=89e654d3">
   <script src="assets/js/preferences.js?v=f157ef80"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Méthode","item":"https://meranto-studio.com/methode.html"}]}</script>
 </head>
@@ -49,6 +50,7 @@
         <a href="offres.html" data-nav="offres">Offres</a>
         <a href="methode.html" data-nav="methode" aria-current="page">Méthode</a>
         <a href="exemple.html" data-nav="exemple">Réalisation</a>
+        <a href="tester-mon-site.html" data-nav="test">Tester mon site</a>
         <a href="faq.html" data-nav="faq">Questions</a>
         <a href="contact.html" class="nav-cta" data-nav="contact">Demander un devis</a>
       </nav>
@@ -164,6 +166,56 @@
       </div>
     </section>
 
+    <section class="section section-contraste" id="estimation" aria-labelledby="estimTitre" hidden>
+      <div class="container">
+        <header class="tete-section">
+          <h2 id="estimTitre">Et si vous nous écriviez aujourd'hui ?</h2>
+          <p>Réglez la formule et votre rythme. Les dates se calculent en jours ouvrés, hors week-ends et jours fériés.</p>
+        </header>
+        <div class="estimation-grille">
+          <form class="estimation-reglages" autocomplete="off">
+            <fieldset class="champ">
+              <legend>Formule</legend>
+              <div class="choix">
+                <label><input type="radio" name="formule" value="A" checked> A, Rafraîchissement</label>
+                <label><input type="radio" name="formule" value="B"> B, Refonte complète</label>
+              </div>
+            </fieldset>
+            <div class="champ">
+              <label for="estimSignature">Votre temps pour signer, régler l'acompte et remplir la fiche</label>
+              <div class="reglette">
+                <input type="range" id="estimSignature" name="signature" min="1" max="15" value="4">
+                <output for="estimSignature" data-valeur>4 jours ouvrés</output>
+              </div>
+            </div>
+            <div class="champ">
+              <label for="estimRelecture">Votre temps pour relire l'aperçu et donner votre accord</label>
+              <div class="reglette">
+                <input type="range" id="estimRelecture" name="relecture" min="1" max="10" value="3">
+                <output for="estimRelecture" data-valeur>3 jours ouvrés</output>
+              </div>
+            </div>
+          </form>
+
+          <div class="estimation-resultat">
+            <p class="estimation-titre" role="status">En ligne vers le <strong data-date="ligne" data-annee="oui"></strong></p>
+            <div class="estimation-barre" aria-hidden="true"><span></span><span class="vous"></span><span></span><span class="vous"></span><span></span></div>
+            <p class="estimation-parts"><span>Nous : <strong data-part="nous"></strong></span> <span class="vous">Vous : <strong data-part="vous"></strong></span></p>
+            <ol class="estimation-dates">
+              <li><span class="estimation-date" data-date="demande"></span><span>Votre demande</span></li>
+              <li><span class="estimation-date" data-date="reponse"></span><span>Notre réponse, au plus tard</span></li>
+              <li><span class="estimation-date" data-date="devis"></span><span>Le devis, au plus tard</span></li>
+              <li><span class="estimation-date" data-date="demarrage"></span><span>Tout est reçu : nous commençons</span></li>
+              <li><span class="estimation-date" data-date="apercu"></span><span>Vous découvrez l'aperçu</span></li>
+              <li><span class="estimation-date" data-date="accord"></span><span>Votre accord, et le solde</span></li>
+              <li><span class="estimation-date" data-date="ligne"></span><span>Votre site est en ligne</span></li>
+            </ol>
+            <p class="note">C'est une estimation. Le délai qui nous engage est celui de votre devis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section container" aria-labelledby="garantiesTitre">
       <header class="tete-section">
         <h2 id="garantiesTitre">Nos engagements</h2>
@@ -201,6 +253,8 @@
           <li><a href="offres.html">Offres</a></li>
           <li><a href="methode.html">Méthode</a></li>
           <li><a href="exemple.html">Réalisation</a></li>
+          <li><a href="site-web-veterinaire.html">Cliniques vétérinaires</a></li>
+          <li><a href="tester-mon-site.html">Tester mon site</a></li>
           <li><a href="faq.html">Questions fréquentes</a></li>
         </ul>
       </nav>
@@ -222,14 +276,16 @@
       </nav>
     </div>
     <div class="container footer-bas">
-      <p>© 2026 Meranto Studio</p>
+      <p>© Meranto Studio</p>
       <p>Aucun cookie. Mesure d'audience anonyme, <a href="confidentialite.html#audience">en savoir plus</a>.</p>
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=168c377e" defer></script>
+  <script src="assets/js/config.js?v=9a0a0f85" defer></script>
   <script src="assets/js/app.js?v=877315a5" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
-  
+  <script src="assets/js/calendrier.js?v=53bd8e07" defer></script>
+  <script src="assets/js/methode.js?v=57b2c75e" defer></script>
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

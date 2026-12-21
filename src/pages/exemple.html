@@ -1,4 +1,4 @@
-<!--meta {"titre": "Refonte du site d'une clinique vétérinaire · Meranto Studio", "description": "Refonte du site de la clinique vétérinaire de la Maison Bleue (Altkirch) : rendez-vous en un bouton, trois langues, chaque changement expliqué.", "image": "assets/img/og-realisation.png", "imageAlt": "Le nouveau site de la clinique vétérinaire de la Maison Bleue, sur ordinateur et sur téléphone", "nav": "exemple"} -->
+<!--meta {"titre": "Refonte du site d'une clinique vétérinaire · Meranto Studio", "description": "Refonte du site de la clinique vétérinaire de la Maison Bleue (Altkirch) : rendez-vous en un bouton, trois langues, chaque changement expliqué.", "image": "assets/img/og-realisation.png", "imageAlt": "Le nouveau site de la clinique vétérinaire de la Maison Bleue, sur ordinateur et sur téléphone", "nav": "exemple", "styles": ["realisation.css"]} -->
     <section class="page-tete realisation-tete" aria-labelledby="titrePage">
       <div class="container realisation-tete-grille">
         <div>
@@ -43,14 +43,14 @@
             <button type="button" class="bascule-bouton" aria-pressed="true" data-ecran="ordinateur">Ordinateur</button>
             <button type="button" class="bascule-bouton" aria-pressed="false" data-ecran="telephone">Téléphone</button>
           </div>
-          <p class="note">Captures publiées avec l'accord de la clinique. Photos de l'équipe floutées.</p>
+          <p class="note">Captures publiées avec l'accord de la clinique. Photos de l'équipe floutées, carte de l'ancien site simplifiée.</p>
         </header>
         <div class="comparateur" data-comparateur data-ecran-actif="ordinateur" style="--position: 50%">
           <div class="comparateur-cadre">
             <div class="comparateur-defil" tabindex="0" role="region" aria-label="Captures de l'ancien et du nouveau site : faites défiler pour parcourir la page de haut en bas">
               <div class="comparateur-piste">
                 <div class="comparateur-vue">
-                  <img src="assets/img/exemple/avant-ordinateur.jpg" alt="Ancien site sur ordinateur : grande photo d'en-tête, onglets, adresse de réservation écrite en toutes lettres" width="1280" height="1600" class="comparateur-avant" data-ordinateur="assets/img/exemple/avant-ordinateur.jpg" data-telephone="assets/img/exemple/avant-telephone.jpg" loading="lazy">
+                  <img src="assets/img/exemple/avant-ordinateur-long.webp" alt="Ancien site sur ordinateur, page complète : grande photo d'en-tête, adresse de réservation écrite en toutes lettres, horaires, formulaire, carte, façade, services sur une ligne, longs paragraphes" width="960" height="3139" class="comparateur-avant" data-ordinateur="assets/img/exemple/avant-ordinateur-long.webp" data-telephone="assets/img/exemple/avant-telephone-long.webp" loading="lazy">
                   <img src="assets/img/exemple/apres-ordinateur-long.webp" alt="Nouveau site sur ordinateur, page complète : bandeau d'ouverture, rendez-vous en ligne, soins, équipe, histoire, visite, questions, contact" width="960" height="7498" class="comparateur-apres" data-ordinateur="assets/img/exemple/apres-ordinateur-long.webp" data-telephone="assets/img/exemple/apres-telephone-long.webp" loading="lazy">
                   <span class="comparateur-ligne" aria-hidden="true"><span class="comparateur-poignee"></span></span>
                 </div>
@@ -73,54 +73,111 @@
       <div class="container">
         <header class="tete-section">
           <h2 id="changeTitre">Ce qui a changé, et pourquoi</h2>
-          <p>Chaque changement répond à une question que se pose un visiteur. Le constat « avant » est celui de l'ancien site, tel qu'il est encore en ligne aujourd'hui.</p>
+          <p>Chaque changement répond à une question que se pose un visiteur. L'ancien site a été relevé en novembre 2026.</p>
         </header>
+        <ul class="sujets">
+          <li class="sujet">
+            <div class="sujet-texte">
+              <h3>Prendre <span class="insecable">rendez-vous</span></h3>
+              <p>L'adresse du service de réservation était écrite en toutes lettres, au milieu d'un texte. C'est maintenant un bouton, dès le haut de la page.</p>
+            </div>
+            <figure class="sujet-vue sujet-avant">
+              <img src="assets/img/exemple/sujet-rendez-vous-avant.webp" alt="Ancien site : l'adresse complète du service de réservation, en texte souligné" width="840" height="560" loading="lazy">
+              <figcaption>Avant</figcaption>
+            </figure>
+            <figure class="sujet-vue sujet-apres">
+              <img src="assets/img/exemple/sujet-rendez-vous-apres.webp" alt="Nouveau site : le bouton « Prendre rendez-vous en ligne » sous le titre de bienvenue" width="840" height="560" loading="lazy">
+              <figcaption>Maintenant</figcaption>
+            </figure>
+          </li>
+          <li class="sujet">
+            <div class="sujet-texte">
+              <h3>Appeler depuis un téléphone</h3>
+              <p>Le numéro était un simple texte, sans lien d'appel. Deux boutons, « Appeler » et « Rendez-vous », restent maintenant sous le pouce pendant toute la visite.</p>
+            </div>
+            <figure class="sujet-vue sujet-avant">
+              <img src="assets/img/exemple/sujet-telephone-avant.webp" alt="Ancien site sur téléphone : le numéro affiché dans un cadre, sans lien" width="840" height="560" loading="lazy">
+              <figcaption>Avant</figcaption>
+            </figure>
+            <figure class="sujet-vue sujet-apres">
+              <img src="assets/img/exemple/sujet-telephone-apres.webp" alt="Nouveau site sur téléphone : les boutons Appeler et Rendez-vous fixés en bas de l'écran" width="840" height="560" loading="lazy">
+              <figcaption>Maintenant</figcaption>
+            </figure>
+          </li>
+          <li class="sujet">
+            <div class="sujet-texte">
+              <h3>Savoir si c'est ouvert</h3>
+              <p>Il fallait lire les horaires, puis regarder l'heure. Le site le dit tout seul, selon l'heure de Paris, et rappelle le numéro des urgences.</p>
+            </div>
+            <figure class="sujet-vue sujet-avant">
+              <img src="assets/img/exemple/sujet-ouvert-avant.webp" alt="Ancien site : les horaires de consultation en liste, sur fond bleu nuit" width="840" height="560" loading="lazy">
+              <figcaption>Avant</figcaption>
+            </figure>
+            <figure class="sujet-vue sujet-apres">
+              <img src="assets/img/exemple/sujet-ouvert-apres.webp" alt="Nouveau site : les horaires avec la mention « Ouvert actuellement » et un point vert" width="840" height="560" loading="lazy">
+              <figcaption>Maintenant</figcaption>
+            </figure>
+          </li>
+          <li class="sujet">
+            <div class="sujet-texte">
+              <h3>Comprendre les soins</h3>
+              <p>Six mots sur une ligne sont devenus six cartes : une phrase d'explication, et la photo de la salle quand on touche la carte.</p>
+            </div>
+            <figure class="sujet-vue sujet-avant">
+              <img src="assets/img/exemple/sujet-soins-avant.webp" alt="Ancien site : « Médecine — Chirurgie — Radiologie — Échographie — Hospitalisation &amp; Laboratoire d'analyses » sur une ligne" width="840" height="560" loading="lazy">
+              <figcaption>Avant</figcaption>
+            </figure>
+            <figure class="sujet-vue sujet-apres">
+              <img src="assets/img/exemple/sujet-soins-apres.webp" alt="Nouveau site : six cartes illustrées, une par soin, avec une phrase d'explication" width="840" height="560" loading="lazy">
+              <figcaption>Maintenant</figcaption>
+            </figure>
+          </li>
+          <li class="sujet">
+            <div class="sujet-texte">
+              <h3>Découvrir la clinique</h3>
+              <p>L'histoire et l'équipe tenaient dans de longs paragraphes. L'histoire se lit en cinq dates, et les douze membres de l'équipe ont leur photo.</p>
+            </div>
+            <figure class="sujet-vue sujet-avant">
+              <img src="assets/img/exemple/sujet-histoire-avant.webp" alt="Ancien site : un long paragraphe de texte clair sur fond bleu nuit" width="840" height="560" loading="lazy">
+              <figcaption>Avant</figcaption>
+            </figure>
+            <figure class="sujet-vue sujet-apres">
+              <img src="assets/img/exemple/sujet-histoire-apres.webp" alt="Nouveau site : « Une belle histoire qui dure », une frise de dates à partir de 1986" width="840" height="560" loading="lazy">
+              <figcaption>Maintenant</figcaption>
+            </figure>
+          </li>
+          <li class="sujet">
+            <div class="sujet-texte">
+              <h3>Écrire à la clinique</h3>
+              <p>Les champs n'avaient que des consignes grisées, qui disparaissent quand on écrit. Chacun a maintenant son étiquette, et le formulaire est protégé contre les robots.</p>
+            </div>
+            <figure class="sujet-vue sujet-avant">
+              <img src="assets/img/exemple/sujet-ecrire-avant.webp" alt="Ancien site : trois champs sans étiquette et un bouton Envoyer" width="840" height="560" loading="lazy">
+              <figcaption>Avant</figcaption>
+            </figure>
+            <figure class="sujet-vue sujet-apres">
+              <img src="assets/img/exemple/sujet-ecrire-apres.webp" alt="Nouveau site : un formulaire avec une étiquette au-dessus de chaque champ" width="840" height="560" loading="lazy">
+              <figcaption>Maintenant</figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <h3 class="changelog-titre" id="aussiTitre">Et aussi</h3>
         <div class="changelog-cadre">
-          <table class="changelog">
-            <caption class="visually-hidden">Les changements du site, sujet par sujet : la situation avant, puis maintenant</caption>
+          <table class="changelog" aria-labelledby="aussiTitre">
             <thead>
               <tr><th scope="col">Sujet</th><th scope="col">Avant</th><th scope="col">Maintenant</th></tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Prendre rendez-vous</th>
-                <td data-label="Avant">L'adresse du service de réservation, écrite en toutes lettres au milieu d'un texte.</td>
-                <td data-label="Maintenant">Un bouton « Prendre rendez-vous en ligne » en haut de page, et un bouton « Rendez-vous » toujours visible en bas de l'écran sur téléphone.</td>
-              </tr>
-              <tr>
-                <th scope="row">Appeler la clinique</th>
-                <td data-label="Avant">Le numéro affiché comme un simple texte : impossible de le toucher pour appeler depuis un téléphone.</td>
-                <td data-label="Maintenant">Le numéro se touche pour appeler, partout sur la page ; un bouton « Appeler » reste en bas de l'écran sur téléphone.</td>
-              </tr>
-              <tr>
-                <th scope="row">Ouvert ou fermé ?</th>
-                <td data-label="Avant">Les horaires, à lire et à comparer soi-même avec l'heure.</td>
-                <td data-label="Maintenant">Un bandeau indique « Ouvert actuellement » ou « Fermé » selon l'heure de Paris, avec le numéro des urgences 24 h/24.</td>
-              </tr>
-              <tr>
                 <th scope="row">Identité</th>
                 <td data-label="Avant">Un diaporama de photos en en-tête et des ornements décoratifs.</td>
-                <td data-label="Maintenant">Une palette tirée du logo, et la vraie façade bleue de la clinique présentée dans la forme de maison du logo.</td>
-              </tr>
-              <tr>
-                <th scope="row">Les soins</th>
-                <td data-label="Avant">Les six soins sur une seule ligne : « Médecine — Chirurgie — Radiologie… ».</td>
-                <td data-label="Maintenant">Six cartes, chacune avec une phrase d'explication et la photo de la salle où le soin a lieu.</td>
-              </tr>
-              <tr>
-                <th scope="row">L'équipe et l'histoire</th>
-                <td data-label="Avant">Sur la page d'accueil, l'équipe et l'histoire de la clinique tenaient dans de longs paragraphes.</td>
-                <td data-label="Maintenant">Les 12 membres de l'équipe en photos, l'histoire en 5 dates de 1986 à 2020, et une visite des locaux en 7 photos.</td>
+                <td data-label="Maintenant">Une palette tirée du logo, et la vraie façade bleue de la clinique dans la forme de maison du logo.</td>
               </tr>
               <tr>
                 <th scope="row">Langues</th>
                 <td data-label="Avant">Français uniquement, sans langue déclarée dans le code de la page.</td>
-                <td data-label="Maintenant">Français, anglais et allemand de Suisse, chacun avec sa propre adresse, pour les propriétaires d'animaux venus de l'autre côté de la frontière.</td>
-              </tr>
-              <tr>
-                <th scope="row">Nous écrire</th>
-                <td data-label="Avant">Un formulaire sans étiquettes (seules des consignes grisées dans les champs) et une adresse e-mail à recopier.</td>
-                <td data-label="Maintenant">Un formulaire avec étiquettes visibles, téléphone obligatoire et protection contre les robots ; e-mail et réseaux sociaux en un clic.</td>
+                <td data-label="Maintenant">Français, anglais et allemand de Suisse, chacun avec sa propre adresse, pour les propriétaires venus de l'autre côté de la frontière.</td>
               </tr>
               <tr>
                 <th scope="row">Questions fréquentes</th>
@@ -130,7 +187,7 @@
               <tr>
                 <th scope="row">Être trouvé sur Google</th>
                 <td data-label="Avant">Un titre et une description, mais aucune donnée structurée pour décrire la clinique aux moteurs de recherche.</td>
-                <td data-label="Maintenant">Titre et description dans chaque langue, données structurées (clinique, horaires, questions fréquentes), plan du site. Nous soignons ce qui dépend du site, sans promettre de classement.</td>
+                <td data-label="Maintenant">Titre et description dans chaque langue, données structurées, plan du site. Nous soignons ce qui dépend du site, sans promettre de classement.</td>
               </tr>
               <tr>
                 <th scope="row">Vitesse et vie privée</th>
@@ -139,8 +196,8 @@
               </tr>
               <tr>
                 <th scope="row">Lisible par tous</th>
-                <td data-label="Avant">Des champs sans étiquette, difficiles à comprendre pour un lecteur d'écran.</td>
-                <td data-label="Maintenant">Navigation complète au clavier, accès direct au contenu, contrastes soignés, animations coupées pour qui le demande.</td>
+                <td data-label="Avant">Sur téléphone, le lien de réservation dépassait de l'écran. Les champs sans étiquette gênaient les lecteurs d'écran.</td>
+                <td data-label="Maintenant">Une page qui tient dans l'écran, une navigation complète au clavier, des contrastes soignés, des animations coupées pour qui le demande.</td>
               </tr>
               <tr>
                 <th scope="row">Informations légales</th>
@@ -171,7 +228,7 @@
     <section class="appel" aria-labelledby="appelTitre">
       <div class="container appel-inner">
         <h2 id="appelTitre">Et votre site, il ressemblerait à quoi ?</h2>
-        <p>Envoyez-nous son adresse : nous vous répondons par écrit sous 24 heures ouvrées.</p>
+        <p>Envoyez-nous son adresse : nous vous répondons par écrit sous 24 heures ouvrées. Vous dirigez une clinique ? Voyez aussi <a href="site-web-veterinaire.html">ce que nous prévoyons pour les vétérinaires</a>.</p>
         <a class="button button-primary" href="contact.html">Demander un devis</a>
       </div>
     </section>

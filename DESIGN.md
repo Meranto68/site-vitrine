@@ -5,8 +5,8 @@ Système visuel du site vitrine. Chaque page l'applique via les variables de `si
 ## Direction
 - **Pour qui** : dirigeants de petites entreprises et de cliniques vétérinaires, peu techniciens, qui veulent un site à jour sans y passer de temps.
 - **Ce que le site doit faire** : rassurer (méthode claire, réalisation réelle) et mener à la demande de devis.
-- **Sensation** : un studio moderne et précis, pas une start-up tape-à-l'œil. Sérieux dans le texte, une seule audace visuelle : l'étoile 3D du logo.
-- **Élément signature** : dans l'en-tête de l'accueil, le « M » du logo reste plat et net ; seule son étoile tourne en 3D (WebGL, sans bibliothèque) : elle s'attarde de face, puis se retourne d'un geste vif. On la retrouve seule sur la page 404. Le dégradé du ruban sert de fil conducteur fin (frise des étapes de l'accueil, phases de la page Méthode). Il n'est jamais utilisé derrière du texte.
+- **Sensation** : un studio moderne et précis, pas une start-up tape-à-l'œil. Sérieux dans le texte, une seule audace visuelle : l'étoile 3D du logo, qui transforme un vieux site.
+- **Élément signature** : l'étoile du logo (3D à facettes, WebGL, sans bibliothèque) traverse la fenêtre de l'accueil et laisse derrière elle le site remis à neuf. On la fait glisser, ou on change de métier : elle repasse. C'est la promesse de l'agence, montrée plutôt que racontée. On la retrouve seule sur la page 404. Le dégradé du ruban sert de fil conducteur fin (frise des étapes de l'accueil, phases de la page Méthode). Il n'est jamais utilisé derrière du texte.
 
 ## Couleurs
 Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC`, étoile `#EEF2F8`.
@@ -31,11 +31,12 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 ## Typographie
 - **Titres** : Bricolage Grotesque (variable 200–800), graisse 700, interlettrage serré. Caractère éditorial, sans rien de « par défaut ».
 - **Texte** : Figtree (variable 300–900), 400 / 600, proche des formes rondes du mot « Studio » du logo.
-- Échelle (rem) : 0,875 · 1 · 1,0625 (texte) · 1,25 · 1,5 · 2 · 3 · titre d'accueil `clamp(2.7rem, 5.1vw, 4.5rem)`.
+- Échelle (rem) : 0,875 · 1 · 1,0625 (texte) · 1,25 · 1,5 · 2 · 3 · titre d'accueil `clamp(2.7rem, 4.7vw, 4.2rem)`.
 - Lignes de 60 à 70 caractères ; titres en casse de phrase, sans capitales décoratives ni mot isolé en couleur.
 
 ## Espacements et formes
-- Base 8 px. Sections : `clamp(4.5rem, 9vw, 8rem)`. Largeur de contenu : 76rem.
+- Base 8 px. Sections : `clamp(4rem, 7.5vw, 6.5rem)`. Largeur de contenu : 76rem.
+- Les mises en page changent selon la place réelle **en rem** (`@container page` sur `body`, `@container entete` sur l'en-tête), pas selon la largeur en pixels : un texte agrandi à 200 % passe à la version étroite au lieu de déborder. Ne pas ajouter de `@media (width …)`.
 - Rayons : 10 px (champs, boutons), 18 px (panneaux), 28 px (scènes 3D, grands blocs), pilule pour les badges.
 - Une seule ombre (`--shadow`), pour ce qui flotte : appareils 3D, menu ouvert.
 
@@ -48,13 +49,18 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 - Questions fréquentes : sommaire des thèmes à côté des questions (en pastilles sur téléphone).
 - Scène 3D d'appareils (ordinateur + téléphone, qui ne se chevauchent pas) : CSS 3D, caméra et léger reflet sur les écrans, s'incline au survol, l'écran défile avec la page ; bascule Avant / Après en fondu (l'ancien site n'est chargé qu'au premier clic).
 - Comparateur avant / après : poignée à glisser (réglette au clavier), défilement de haut en bas dans l'écran ; en mode téléphone, un vrai cadre de téléphone.
-- Tableau des changements (page Réalisation) : Sujet · Avant · Maintenant.
+- Fenêtre avant / après de l'accueil (`mue.css`, `mue.js`) : quatre petits sites imaginés, dessinés en HTML et SVG (aucune image à charger). Les anciens reprennent les vrais défauts d'époque (compteur, menus gris, « Non sécurisé ») ; chaque nouveau a sa propre identité, jamais les couleurs de Meranto.
+- Six besoins de la Réalisation (`realisation.css`) : texte, image avant, image maintenant. Le nouveau est un peu plus grand, cadré de turquoise. Les autres changements restent dans un tableau : Sujet · Avant · Maintenant.
+- Test (`test.css`, `test.js`) : la pile de feuilles des formules devient un bilan, une feuille par question ; elle se teinte de turquoise (bien) ou se décale en ambre (à revoir). Le compte est toujours écrit en toutes lettres à côté.
+- Page vétérinaires (`veterinaire.css`) : de vraies captures sur un téléphone incliné, trois repères reliés par un trait ; soleil le mardi matin, lune le dimanche soir.
+- Estimation des dates (`methode.css`) : une barre proportionnelle aux jours, mêmes couleurs que les repères « Vous » et « Nous ».
 
 ## Mouvement
-- Un seul moment orchestré : le logo apparaît (≈ 0,9 s), l'étoile grandit puis tourne sur elle-même.
+- Un seul moment orchestré : l'étoile traverse la fenêtre de l'accueil (1,9 s, une seule fois, quand la fenêtre est visible).
+- D'une page à l'autre : fondu court, l'en-tête reste en place (navigateurs récents).
 - Le fil des phases (Méthode) se dessine au défilement, là où le navigateur le permet ; sinon il est simplement affiché.
 - Le reste ne bouge qu'en réponse au visiteur (survol, défilement, clic), en `ease-out`, 150 à 250 ms.
-- « Réduire les animations » (système ou panneau) : étoile figée, aucune inclinaison ni défilement automatique.
+- « Réduire les animations » (système ou panneau) : étoile posée au milieu, ancien et nouveau site visibles d'emblée, aucune inclinaison ni défilement automatique.
 
 ## Images
 - Captures réelles de réalisations, publiées avec l'accord du client, visages flous.

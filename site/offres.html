@@ -18,7 +18,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Meranto Studio : création et refonte de sites web">
+  <meta property="og:image:alt" content="Un ancien site à gauche, le même remis à neuf à droite : Votre site web, remis à neuf en une à deux semaines, Meranto Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -29,10 +29,12 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=e5add9c1">
-  <link rel="stylesheet" href="assets/css/styles.css?v=d407ad68">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5c6c636c">
+  
   <script src="assets/js/preferences.js?v=f157ef80"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Offres","item":"https://meranto-studio.com/offres.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Création et refonte de sites web","description":"Rafraîchissement (jusqu'à 5 pages, 5 jours ouvrés) ou refonte complète (6 à 10 pages, 10 jours ouvrés) : comparez les formules et options. Devis sous 48 h.","url":"https://meranto-studio.com/offres.html","areaServed":{"@type":"Country","name":"France"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://meranto-studio.com/contact.html"},"provider":{"@type":"Organization","@id":"https://meranto-studio.com/#organisation","name":"Meranto Studio","url":"https://meranto-studio.com/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -49,6 +51,7 @@
         <a href="offres.html" data-nav="offres" aria-current="page">Offres</a>
         <a href="methode.html" data-nav="methode">Méthode</a>
         <a href="exemple.html" data-nav="exemple">Réalisation</a>
+        <a href="tester-mon-site.html" data-nav="test">Tester mon site</a>
         <a href="faq.html" data-nav="faq">Questions</a>
         <a href="contact.html" class="nav-cta" data-nav="contact">Demander un devis</a>
       </nav>
@@ -110,7 +113,7 @@
 
     <section class="section container" aria-labelledby="comparatifTitre">
       <h2 id="comparatifTitre" class="titre-comparatif">Le détail, ligne par ligne</h2>
-      <div class="comparatif-cadre" tabindex="0" role="region" aria-label="Tableau comparatif des formules (défilement horizontal sur petit écran)">
+      <div class="comparatif-cadre">
         <table class="comparatif">
           <caption class="visually-hidden">Comparatif des formules A (Rafraîchissement) et B (Refonte complète)</caption>
           <thead>
@@ -192,8 +195,11 @@
     <section class="appel" aria-labelledby="appelTitre">
       <div class="container appel-inner">
         <h2 id="appelTitre">Vous hésitez entre A et B ?</h2>
-        <p>Indiquez simplement l'adresse de votre site actuel. Nous vous conseillons par écrit, sous 24 heures ouvrées.</p>
-        <a class="button button-primary" href="contact.html">Demander conseil</a>
+        <p>Dix questions sur votre site actuel suffisent pour une première indication. Ou envoyez-nous son adresse : nous vous conseillons par écrit.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="tester-mon-site.html">Tester mon site</a>
+          <a class="button button-secondary" href="contact.html">Demander conseil</a>
+        </div>
       </div>
     </section>
 
@@ -211,6 +217,8 @@
           <li><a href="offres.html">Offres</a></li>
           <li><a href="methode.html">Méthode</a></li>
           <li><a href="exemple.html">Réalisation</a></li>
+          <li><a href="site-web-veterinaire.html">Cliniques vétérinaires</a></li>
+          <li><a href="tester-mon-site.html">Tester mon site</a></li>
           <li><a href="faq.html">Questions fréquentes</a></li>
         </ul>
       </nav>
@@ -232,14 +240,15 @@
       </nav>
     </div>
     <div class="container footer-bas">
-      <p>© 2026 Meranto Studio</p>
+      <p>© Meranto Studio</p>
       <p>Aucun cookie. Mesure d'audience anonyme, <a href="confidentialite.html#audience">en savoir plus</a>.</p>
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=168c377e" defer></script>
+  <script src="assets/js/config.js?v=9a0a0f85" defer></script>
   <script src="assets/js/app.js?v=877315a5" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
   
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

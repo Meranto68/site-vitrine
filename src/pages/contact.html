@@ -1,4 +1,4 @@
-<!--meta {"titre": "Demander un devis pour votre site · Meranto Studio", "description": "Décrivez votre activité et votre site actuel en deux minutes. Réponse écrite sous 24 heures ouvrées, devis sous 48 heures ouvrées.", "nav": "contact", "scripts": ["contact.js"]} -->
+<!--meta {"titre": "Demander un devis pour votre site · Meranto Studio", "description": "Décrivez votre activité et votre site actuel en deux minutes. Réponse écrite sous 24 heures ouvrées, devis sous 48 heures ouvrées.", "nav": "contact", "scripts": ["calendrier.js", "contact.js"]} -->
     <section class="page-tete container" aria-labelledby="titrePage">
       <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Demander un devis</p>
       <h1 id="titrePage">Demander un devis</h1>
@@ -44,6 +44,7 @@
         </fieldset>
         <div class="champ champ-large">
           <label for="message">Votre message <span class="requis">obligatoire</span></label>
+          <p class="champ-repris" id="messageRepris" hidden>Vos réponses au test sont reprises ici. Complétez ou effacez ce que vous voulez.</p>
           <textarea id="message" name="message" rows="6" required minlength="10" maxlength="3000" aria-describedby="aide-message erreur-message" placeholder="Ce qui ne vous convient plus, ce que vous aimeriez mettre en avant, une date souhaitée…"></textarea>
           <p class="champ-aide" id="aide-message">10 caractères au moins.</p>
           <p class="champ-erreur" id="erreur-message" hidden></p>
@@ -66,8 +67,8 @@
         <h2 id="ensuiteTitre">Et ensuite ?</h2>
         <ol class="ensuite-etapes">
           <li><strong>Accusé de réception</strong><span>Par e-mail, pour confirmer que nous avons bien votre demande.</span></li>
-          <li><strong>Réponse sous 24 h ouvrées</strong><span>Une personne lit votre demande et vous répond, avec des questions si besoin.</span></li>
-          <li><strong>Devis sous 48 h ouvrées</strong><span>Détaillé, à relire et signer en ligne. Il ne vous engage à rien avant signature.</span></li>
+          <li><strong>Réponse sous 24 h ouvrées</strong><span class="ensuite-date" data-delai="1" hidden></span><span>Une personne lit votre demande et vous répond, avec des questions si besoin.</span></li>
+          <li><strong>Devis sous 48 h ouvrées</strong><span class="ensuite-date" data-delai="2" hidden></span><span>Détaillé, à relire et signer en ligne. Il ne vous engage à rien avant signature.</span></li>
         </ol>
         <p class="ensuite-mail">Vous préférez écrire directement ?<br><a href="mailto:contact@meranto-studio.com">contact@meranto-studio.com</a></p>
       </aside>

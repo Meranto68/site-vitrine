@@ -1,0 +1,81 @@
+/* Meranto Studio · page Méthode : l'estimation des dates, en jours ouvrés. */
+
+.estimation-grille {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.estimation-reglages { display: grid; gap: 2.2rem; }
+.reglette { display: flex; align-items: center; gap: 1.2rem; }
+.reglette input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--action); cursor: pointer; }
+.reglette output { min-width: 8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.estimation-titre { margin: 0; color: var(--muted); font-size: 1.1rem; }
+
+.estimation-titre strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+
+/* Un morceau par étape, large comme son nombre de jours : plein = à vous de jouer, clair = à nous. */
+.estimation-barre { display: grid; gap: 4px; height: 1.7rem; margin-top: 1.7rem; transition: grid-template-columns .35s var(--ease-out); }
+
+.estimation-barre span {
+  min-width: 4px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.estimation-barre .vous { background: var(--action); box-shadow: none; }
+
+.estimation-parts { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: .8rem 0 0; color: var(--muted); }
+.estimation-parts strong { color: var(--ink); }
+
+.estimation-parts > span::before {
+  content: "";
+  display: inline-block;
+  width: .8rem;
+  height: .8rem;
+  margin-right: .5rem;
+  border-radius: 4px;
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.estimation-parts > .vous::before { background: var(--action); box-shadow: none; }
+
+.estimation-dates { padding: 0; margin: 1.8rem 0 1.2rem; list-style: none; }
+
+.estimation-dates li {
+  display: grid;
+  grid-template-columns: 12.5rem 1fr;
+  gap: .1rem 1.2rem;
+  padding: .55rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.estimation-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.estimation-dates .estimation-date::first-letter { text-transform: uppercase; }
+.estimation-dates li > span:last-child { color: var(--muted); }
+.estimation-dates li:last-child > span:last-child { color: var(--live); font-weight: 700; }
+
+@container page (width <= 56.25rem) {
+  .estimation-grille { grid-template-columns: 1fr; }
+}
+
+@container page (width <= 30rem) {
+  .estimation-dates li { grid-template-columns: 1fr; }
+}
+
+:root[data-motion="reduce"] .estimation-barre { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .estimation-barre { transition: none; }
+}

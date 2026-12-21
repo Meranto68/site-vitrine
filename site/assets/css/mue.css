@@ -1,0 +1,346 @@
+/* Meranto Studio · accueil : la fenêtre « avant / après » de l'en-tête.
+   L'étoile du logo passe sur l'écran : à sa gauche l'ancien site, à sa droite le nouveau.
+   Les petits sites sont dessinés en HTML et SVG (exemples imaginés), en unités cqw : ils suivent la taille de la fenêtre.
+   Position de l'étoile : --pn (0 = tout est neuf, 100 = tout est ancien), réglée par assets/js/mue.js. */
+
+.mue {
+  --pn: 38;
+  --b: 9;               /* la frontière penche comme les jambages du « M » du logo : ±9 % de la largeur */
+  --biais: calc(var(--b) * 1%);
+  --pente: -14.4deg;
+
+  /* Place de la frontière, en centièmes de la fenêtre (cqw). Tout se déplace par « transform » : fluide, et la mise en page ne bouge pas. */
+  --place: calc((var(--pn) * (100 + 2 * var(--b)) / 100 - var(--b)) * 1cqw);
+
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+
+.mue-fenetre {
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Barre d'adresse : elle change aussi (non sécurisé, puis cadenas). */
+.mue-barre {
+  position: relative;
+  height: 2.9rem;
+  padding: .5rem .7rem;
+}
+
+.mue-adresse {
+  position: absolute;
+  inset: .5rem .7rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: .9rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity .25s ease;
+}
+
+.mue-adresse svg { width: 1rem; height: 1rem; flex: 0 0 auto; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mue-adresse b { font-weight: 600; }
+.mue-adresse-avant b { color: var(--warn); }
+.mue-adresse-avant svg { color: var(--warn); }
+.mue-adresse-apres svg { color: var(--live); }
+.mue-adresse-apres { opacity: 1; }
+.mue-adresse-avant { opacity: 0; }
+.mue[data-cote="avant"] .mue-adresse-avant { opacity: 1; }
+.mue[data-cote="avant"] .mue-adresse-apres { opacity: 0; }
+
+.mue-corps { container-type: inline-size; position: relative; }
+
+.mue-ecran {
+  position: relative;
+  aspect-ratio: 100 / 71;
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px);
+  container-type: inline-size;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.mini { position: absolute; inset: 0; overflow: hidden; }
+.mini svg { display: block; }
+
+/* Le nouveau site recouvre l'ancien, à droite de la frontière. */
+.mini-apres {
+  --x: calc(var(--pn) * (100% + 2 * var(--biais)) / 100 - var(--biais));
+
+  clip-path: polygon(calc(var(--x) + var(--biais)) 0, 100% 0, 100% 100%, calc(var(--x) - var(--biais)) 100%);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* La frontière : un filet aux couleurs du ruban. */
+.mue-ligne {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 4px;
+  background: linear-gradient(var(--brand-teal), var(--brand-cyan) 45%, var(--brand-blue));
+  box-shadow: 0 0 18px rgb(63 195 242 / 65%);
+  transform: translateX(var(--place)) skewX(var(--pente));
+}
+
+/* « Avant | Après » : l'étiquette suit le pied de la frontière, à cheval sur le bord de la fenêtre. */
+.mue-reperes {
+  position: absolute;
+  z-index: 2;
+  bottom: -.95rem;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 3px 1fr;
+  align-items: center;
+  width: 9.6rem;
+  height: 1.9rem;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(calc(clamp(5.5rem, var(--place) - var(--b) * 1cqw, 100cqw - 5.5rem) - 50%));
+  pointer-events: none;
+}
+
+.mue-reperes i { height: .95rem; border-radius: 3px; background: linear-gradient(var(--brand-cyan), var(--brand-blue)); }
+
+/* L'étoile du logo, posée sur la frontière : on la fait glisser. */
+.mue .mue-etoile {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 0;
+  width: 10.6rem;
+  aspect-ratio: 1;
+  transform: translate(calc(clamp(4cqw, var(--place), 96cqw) - 50%), -50%);
+  cursor: grab;
+  touch-action: pan-y;
+  filter: drop-shadow(0 8px 14px rgb(7 20 48 / 42%));
+}
+
+.mue .mue-etoile:active { cursor: grabbing; }
+.mue .etoile-repli { fill: #2F7CF0; }
+
+/* Réglage au clavier : le curseur est masqué, son repère visible entoure l'étoile. */
+.mue-corps:has(.mue-curseur:focus-visible) .mue-etoile::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 3px solid var(--focus);
+  border-radius: 50%;
+}
+
+.mue-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem 1.2rem;
+  margin-top: 1.7rem;
+}
+
+.mue-legende .note { margin: 0; }
+.mue-metiers { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.mue-metier {
+  min-height: 40px;
+  padding: .3rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.mue-metier:hover { background: var(--surface-soft); border-color: var(--border); }
+.mue-metier[aria-pressed="true"] { border-color: var(--action); background: var(--action); color: var(--action-text); }
+
+/* ---------- L'ancien site : le même pour tous les métiers, à la couleur du bandeau près ---------- */
+
+.mini-avant {
+  --va: #1F4E8C;
+
+  background: repeating-linear-gradient(45deg, #AFBCCD 0 .5cqw, #BAC6D5 .5cqw 1cqw);
+  color: #222;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 2.15cqw;
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+.va-page { width: 86cqw; height: 100%; margin-inline: auto; background: #fff; border-inline: .35cqw solid #7C889B; }
+
+.va-titre {
+  display: grid;
+  place-items: center;
+  height: 12.4cqw;
+  background: linear-gradient(var(--va), color-mix(in srgb, var(--va) 55%, #fff) 55%, var(--va));
+  color: #fff;
+  font-size: 5.4cqw;
+  font-style: italic;
+  font-weight: 700;
+  text-shadow: .3cqw .3cqw 0 rgb(0 0 0 / 55%);
+}
+
+.va-menu { display: flex; background: #D4D4D4; border: .3cqw outset #EDEDED; }
+
+.va-menu span {
+  flex: 1;
+  padding: .7cqw 0;
+  border-right: .2cqw solid #9A9A9A;
+  color: #00C;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 1.62cqw;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.va-colonnes { display: grid; grid-template-columns: 21cqw 1fr; }
+.va-gauche { display: grid; align-content: start; gap: .7cqw; min-height: 62cqw; padding: 1.6cqw 1.4cqw; background: #E9EDF3; border-right: .2cqw solid #B5BDC9; }
+.va-gauche b { padding: .3cqw .8cqw; background: var(--va); color: #fff; font-size: 1.9cqw; }
+.va-gauche u { color: #00C; }
+.va-gauche u::before { content: "» "; }
+.va-compteur { justify-self: start; margin-top: 1.4cqw; padding: .2cqw .7cqw; background: #000; color: #4DFF4D; font: 700 2.1cqw "Courier New", Courier, monospace; letter-spacing: .3cqw; }
+.va-droite { padding: 1.6cqw 2cqw; }
+.va-bienvenue { color: #C00; font-size: 3.4cqw; font-weight: 700; text-align: center; }
+.va-ligne { height: .3cqw; margin: 1.2cqw 0; background: linear-gradient(90deg, #C00, #FC0, #0A0, #06C, #C0C); }
+
+.va-photo {
+  float: right;
+  width: 21cqw;
+  height: 15cqw;
+  margin: .3cqw 0 1cqw 1.6cqw;
+  border: .6cqw ridge #BDBDBD;
+  background:
+    linear-gradient(#C9B28F 0 0) 62% 78% / 42% 46% no-repeat,
+    linear-gradient(#A4452F 0 0) 62% 34% / 50% 12% no-repeat,
+    linear-gradient(#AFC4D6 0 58%, #7F8B5C 58%);
+}
+
+.va-droite p { margin: 0 0 1.2cqw; text-align: justify; text-wrap: wrap; }
+.va-nouveau { display: inline-block; margin-right: .6cqw; padding: 0 .8cqw; background: #FF0; color: #C00; font-weight: 700; }
+.va-maj { color: #666; font-size: 1.8cqw; font-style: italic; }
+
+.mini-avant[data-metier="veterinaire"] { --va: #2E6B57; }
+.mini-avant[data-metier="plombier"] { --va: #34495E; }
+.mini-avant[data-metier="restaurant"] { --va: #7A1F2B; }
+
+/* ---------- Les nouveaux sites : une identité par métier ---------- */
+
+.vn-tete {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 3cqw 4.6cqw 0;
+  font-size: 2.05cqw;
+  font-weight: 600;
+}
+
+.vn-nom { font-family: var(--font-display); font-size: 2.9cqw; font-weight: 800; letter-spacing: -.02em; }
+.vn-liens { display: flex; gap: 2.6cqw; }
+.vn-bouton { display: inline-block; padding: 1.25cqw 2.5cqw; border-radius: 99cqw; font-size: 2.15cqw; font-weight: 700; white-space: nowrap; }
+.vn-titre { position: relative; z-index: 1; margin: 0; font-family: var(--font-display); font-weight: 800; line-height: .96; letter-spacing: -.04em; text-wrap: balance; }
+.vn-texte { position: relative; z-index: 1; }
+
+/* Boulangerie : jaune beurre, brun de croûte, le four au bord de l'écran. */
+.mini-apres[data-metier="boulangerie"] { background: #FFCB45; color: #3A1A08; }
+.mini-apres[data-metier="boulangerie"] .vn-bouton { background: #3A1A08; color: #FFE9B0; }
+.mini-apres[data-metier="boulangerie"] .vn-titre { margin: 6.4cqw 0 0 40cqw; width: 54cqw; font-size: 9.6cqw; text-align: right; }
+.mini-apres[data-metier="boulangerie"] .vn-texte { margin: 2.2cqw 6cqw 0 0; font-size: 2.5cqw; font-weight: 600; text-align: right; }
+.mini-apres[data-metier="boulangerie"] .vn-dessin { position: absolute; right: 0; bottom: 0; width: 74cqw; }
+
+/* Clinique vétérinaire : menthe, vert sapin, corail ; trois têtes qui dépassent. */
+.mini-apres[data-metier="veterinaire"] { background: #DDF1E4; color: #0F3B2F; }
+.mini-apres[data-metier="veterinaire"] .vn-tete .vn-bouton { background: #0F3B2F; color: #DDF1E4; }
+.mini-apres[data-metier="veterinaire"] .vn-titre { margin: 5.6cqw 0 0 42cqw; width: 53cqw; font-size: 7.2cqw; font-weight: 700; line-height: 1; }
+.mini-apres[data-metier="veterinaire"] .vn-texte { display: flex; flex-wrap: wrap; gap: 1.4cqw; margin: 2.6cqw 0 0 42cqw; }
+.mini-apres[data-metier="veterinaire"] .vn-statut { display: inline-flex; align-items: center; gap: 1cqw; padding: 1.25cqw 2.2cqw; border-radius: 99cqw; background: #fff; font-size: 2.15cqw; font-weight: 700; }
+.mini-apres[data-metier="veterinaire"] .vn-statut::before { content: ""; width: 1.5cqw; height: 1.5cqw; border-radius: 50%; background: #1FA971; }
+.mini-apres[data-metier="veterinaire"] .vn-dessin { position: absolute; right: 2cqw; bottom: 0; width: 74cqw; }
+
+/* Plombier : noir et orange de chantier, la tuyauterie en grand. */
+.mini-apres[data-metier="plombier"] { background: #141414; color: #fff; }
+.mini-apres[data-metier="plombier"] .vn-nom { margin-left: 15cqw; }
+.mini-apres[data-metier="plombier"] .vn-tete .vn-bouton { background: #fff; color: #141414; }
+.mini-apres[data-metier="plombier"] .vn-titre { margin: 7cqw 0 0 40cqw; width: 56cqw; font-size: 9cqw; }
+.mini-apres[data-metier="plombier"] .vn-texte { margin: 3cqw 0 0 40cqw; }
+.mini-apres[data-metier="plombier"] .vn-texte .vn-bouton { background: #FF6A2B; color: #1D0B02; font-size: 2.4cqw; }
+.mini-apres[data-metier="plombier"] .vn-dessin { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Restaurant : aubergine et rose, titre à empattements, l'assiette vue de dessus. */
+.mini-apres[data-metier="restaurant"] { background: #34123A; color: #FFE1EA; }
+.mini-apres[data-metier="restaurant"] .vn-nom,
+.mini-apres[data-metier="restaurant"] .vn-titre { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.mini-apres[data-metier="restaurant"] .vn-tete .vn-bouton { background: #FF8FAE; color: #34123A; }
+.mini-apres[data-metier="restaurant"] .vn-titre { margin: 5.4cqw 0 0 41cqw; width: 54cqw; font-size: 7.6cqw; line-height: 1.02; }
+.mini-apres[data-metier="restaurant"] .vn-texte { margin: 2.2cqw 0 0 41cqw; font-size: 2.4cqw; }
+.mini-apres[data-metier="restaurant"] .vn-dessin { position: absolute; right: 2cqw; bottom: -31cqw; width: 68cqw; }
+
+/* ---------- Petits écrans : fenêtre plus haute, textes des petits sites plus grands ---------- */
+
+@container page (width <= 43.75rem) {
+  .mue { --b: 8; --pente: -8.6deg; }
+  .mue-ecran { aspect-ratio: 100 / 106; }
+  .mue .mue-etoile { width: 7.2rem; }
+  .mue-metiers { order: 2; }
+  .mini-avant { font-size: 3cqw; }
+  .va-page { width: 92cqw; }
+  .va-titre { height: 17cqw; font-size: 7.4cqw; }
+  .va-menu span { font-size: 2.2cqw; padding: 1.1cqw 0; }
+  .va-menu span:nth-child(n + 5) { display: none; }
+  .va-colonnes { grid-template-columns: 26cqw 1fr; }
+  .va-gauche { min-height: 82cqw; gap: 1.1cqw; }
+  .va-gauche b { font-size: 2.8cqw; }
+  .va-compteur { font-size: 3cqw; }
+  .va-bienvenue { font-size: 4.6cqw; }
+  .va-photo { width: 27cqw; height: 20cqw; }
+  .va-maj { font-size: 2.6cqw; }
+
+  .vn-tete { padding: 4.4cqw 5cqw 0; font-size: 3.2cqw; }
+  .vn-nom { font-size: 4.4cqw; }
+  .vn-liens { display: none; }
+  .vn-bouton { padding: 1.9cqw 3.8cqw; font-size: 3.2cqw; }
+  .mini-apres[data-metier] .vn-titre { width: 54cqw; margin: 9cqw 5cqw 0 auto; font-size: 10.2cqw; text-align: right; }
+  .mini-apres[data-metier="veterinaire"] .vn-titre { font-size: 8.6cqw; }
+  .mini-apres[data-metier="restaurant"] .vn-titre { font-size: 9cqw; }
+  .mini-apres[data-metier] .vn-texte { justify-content: flex-end; margin: 3cqw 5cqw 0 20cqw; font-size: 3.5cqw; text-align: right; }
+  .mini-apres[data-metier="plombier"] .vn-texte .vn-bouton { font-size: 3.4cqw; }
+  .mini-apres[data-metier="veterinaire"] .vn-statut { padding: 1.9cqw 3.2cqw; font-size: 3.2cqw; }
+  .mini-apres[data-metier="veterinaire"] .vn-statut::before { width: 2.2cqw; height: 2.2cqw; }
+  .mini-apres[data-metier="boulangerie"] .vn-dessin { width: 100cqw; }
+  .mini-apres[data-metier="veterinaire"] .vn-dessin { right: 0; width: 100cqw; }
+  .mini-apres[data-metier="restaurant"] .vn-dessin { right: 4cqw; bottom: -36cqw; width: 82cqw; }
+}
+
+/* ---------- Préférences d'affichage ---------- */
+
+@media (forced-colors: active) {
+  .mue-ligne { background: CanvasText; }
+  .mue-metier[aria-pressed="true"] { forced-color-adjust: none; }
+}
+
+@media print {
+  .mue { display: none; }
+}

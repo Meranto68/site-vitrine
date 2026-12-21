@@ -17,7 +17,7 @@ const URL_LOGO = `${URL_SITE}/assets/logos/icone-512.png`;
 const ID_ORGANISATION = `${URL_SITE}/#organisation`;
 // Image de partage par défaut (réseaux sociaux, messageries). Une page peut avoir la sienne : "image" et "imageAlt" dans son bloc meta.
 const IMAGE_DEFAUT = "assets/img/og-image.png";
-const IMAGE_DEFAUT_ALT = "Meranto Studio : création et refonte de sites web";
+const IMAGE_DEFAUT_ALT = "Un ancien site à gauche, le même remis à neuf à droite : Votre site web, remis à neuf en une à deux semaines, Meranto Studio";
 
 /** Ajoute « ?v=empreinte » aux feuilles de style et scripts : après une mise à jour, les navigateurs
  *  rechargent les fichiers modifiés au lieu de garder l'ancienne version en cache (7 jours chez l'hébergeur). */
@@ -84,7 +84,19 @@ function donneesStructurees(meta, contenu, chemin) {
       ],
     });
   }
-  if (meta.nav === "faq") {
+  if (meta.service) {
+    blocs.push({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: meta.service,
+      description: meta.description,
+      url: `${URL_SITE}/${chemin}`,
+      areaServed: { "@type": "Country", name: "France" },
+      availableChannel: { "@type": "ServiceChannel", serviceUrl: `${URL_SITE}/contact.html` },
+      provider: { "@type": "Organization", "@id": ID_ORGANISATION, name: "Meranto Studio", url: `${URL_SITE}/` },
+    });
+  }
+  if (meta.faq) {
     // Questions et réponses tirées de la page elle-même : toujours identiques à ce qui est affiché.
     const questions = [...contenu.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>/g)].map((m) => ({
       "@type": "Question",
@@ -123,6 +135,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
     .replace("{{entete}}", enteteActif)
     .replace("{{pied}}", pied)
     .replace("{{contenu}}", contenu)
+    .replace("{{styles}}", (meta.styles ?? []).map((f) => `<link rel="stylesheet" href="assets/css/${f}">`).join("\n  "))
     .replace("{{scripts}}", (meta.scripts ?? []).map((s) => `<script src="assets/js/${s}" defer></script>`).join("\n  "));
   if (/\{\{[a-z]+\}\}/.test(html)) throw new Error(`${fichier} : variable du gabarit non remplacée`);
   writeFileSync(join(racine, "site", fichier), versionner(html));

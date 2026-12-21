@@ -25,7 +25,7 @@
   --radius-md: 18px;
   --radius-lg: 28px;
   --content: 76rem;
-  --section: clamp(4.5rem, 9vw, 8rem);
+  --section: clamp(4rem, 7.5vw, 6.5rem);
   --ease-out: cubic-bezier(.215, .61, .355, 1);
   --ease-in-out: cubic-bezier(.645, .045, .355, 1);
 
