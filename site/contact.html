@@ -122,6 +122,12 @@
           <p class="champ-aide" id="aide-site">Si vous n'en avez pas encore, laissez vide.</p>
           <p class="champ-erreur" id="erreur-site" hidden></p>
         </div>
+        <div class="champ">
+          <label for="codeParrain">Code de parrainage</label>
+          <input id="codeParrain" name="code_parrain" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="P-" maxlength="20" aria-describedby="aide-codeParrain erreur-codeParrain">
+          <p class="champ-aide" id="aide-codeParrain">Un de nos clients vous l'a donné ? 10 % de remise sur votre devis.</p>
+          <p class="champ-erreur" id="erreur-codeParrain" hidden></p>
+        </div>
         <fieldset class="champ champ-large">
           <legend>Formule qui vous intéresse</legend>
           <div class="choix">
@@ -155,7 +161,7 @@
         <h2 id="ensuiteTitre">Et ensuite ?</h2>
         <ol class="ensuite-etapes">
           <li><strong>Accusé de réception</strong><span>Par e-mail, pour confirmer que nous avons bien votre demande.</span></li>
-          <li><strong>Réponse sous 24 h ouvrées</strong><span class="ensuite-date" data-delai="1" hidden></span><span>Une personne lit votre demande et vous répond, avec des questions si besoin.</span></li>
+          <li><strong>Réponse sous 24 h ouvrées</strong><span class="ensuite-date" data-delai="1" hidden></span><span>Une réponse écrite, avec des questions si besoin.</span></li>
           <li><strong>Devis sous 48 h ouvrées</strong><span class="ensuite-date" data-delai="2" hidden></span><span>Détaillé, à relire et signer en ligne. Il ne vous engage à rien avant signature.</span></li>
         </ol>
         <p class="ensuite-mail">Vous préférez écrire directement ?<br><a href="mailto:contact@meranto-studio.com">contact@meranto-studio.com</a></p>
@@ -215,7 +221,7 @@
   <script src="assets/js/app.js?v=877315a5" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
   <script src="assets/js/calendrier.js?v=53bd8e07" defer></script>
-  <script src="assets/js/contact.js?v=d73092d2" defer></script>
+  <script src="assets/js/contact.js?v=bf238ef9" defer></script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

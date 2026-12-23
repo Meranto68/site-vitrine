@@ -10,13 +10,27 @@
   const bouton = document.getElementById("envoyer");
   const ouvertLe = Date.now();
 
-  // Arrivée depuis une autre page : formule (Offres), activité (page vétérinaires), points relevés (Tester mon site).
+  // Code de parrainage tel qu'on le recopie (« p ab3cd4 », « AB3CD4 ») : même règle que l'application. "" s'il est incomplet.
+  function codeParrain(saisi) {
+    const brut = String(saisi).toUpperCase().replace(/[\s_–—-]/g, "");
+    const code = brut.length === 7 && brut.startsWith("P") ? brut.slice(1) : brut;
+    return /^[A-HJ-NP-Z2-9]{6}$/.test(code) ? `P-${code}` : "";
+  }
+
+  // Arrivée depuis une autre page : formule (Offres), activité (page vétérinaires), points relevés (Tester mon site),
+  // ou depuis le lien donné par un client (« contact.html#parrain=P-AB3CD4 »).
   // Seuls des codes connus sont acceptés : rien de ce qui est écrit dans l'adresse n'est recopié tel quel.
   const parametres = new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`);
   const formule = parametres.get("formule");
   if (formule === "A" || formule === "B") {
     const radio = form.querySelector(`input[name="formule"][value^="${formule} "]`);
     if (radio) radio.checked = true;
+  }
+
+  const recommande = codeParrain(parametres.get("parrain") || "");
+  if (recommande) {
+    document.getElementById("codeParrain").value = recommande;
+    document.getElementById("aide-codeParrain").textContent = "Votre code est déjà inscrit\u00a0: 10\u00a0% de remise sur votre devis.";
   }
 
   if (parametres.get("activite") === "clinique-veterinaire") document.getElementById("activite").value = "Clinique vétérinaire";
@@ -47,6 +61,7 @@
     ville: (v) => (v.trim() ? "" : "Indiquez la ville."),
     email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Indiquez une adresse e-mail valide, par exemple nom@exemple.fr."),
     site: (v) => (!v.trim() || /^https?:\/\/[^\s.]+\.[^\s]+$/.test(v.trim()) ? "" : "Indiquez l'adresse complète, qui commence par https://"),
+    codeParrain: (v) => (!v.trim() || codeParrain(v) ? "" : "Un code ressemble à P-AB3CD4. Vérifiez-le, ou laissez ce champ vide."),
     message: (v) => (v.trim().length >= 10 ? "" : "Décrivez votre besoin en quelques mots (10 caractères au moins)."),
   };
 
@@ -85,7 +100,8 @@
     const t = document.createElement("strong");
     t.textContent = titre;
     const p = document.createElement("p");
-    p.textContent = texte;
+    // Un « : » ou un « % » ne passe jamais seul à la ligne suivante.
+    p.textContent = texte.replace(/ (?=[:;?!%»])/g, "\u00a0").replace(/« /g, "«\u00a0");
     retour.append(t, p);
     if (action) retour.append(action);
     retour.hidden = false;
@@ -119,18 +135,36 @@
 
   function donnees() {
     const f = new FormData(form);
-    const choix = String(f.get("formule") || "ne sait pas");
-    const activite = String(f.get("activite") || "").trim();
-    const message = `[Activité : ${activite}]\n${String(f.get("message")).trim()}`;
+    const lire = (nom) => String(f.get(nom) || "").trim();
     return {
-      nom_clinique: String(f.get("nom_clinique")).trim(),
-      ville: String(f.get("ville")).trim(),
-      site: String(f.get("site")).trim(),
-      email: String(f.get("email")).trim(),
-      message: choix === "ne sait pas" ? message : `[Formule : ${choix}]\n${message}`,
+      nom_clinique: lire("nom_clinique"),
+      activite: lire("activite"),
+      ville: lire("ville"),
+      site: lire("site"),
+      email: lire("email"),
+      formule: /^[AB] /.test(lire("formule")) ? lire("formule")[0] : "",
+      code_parrain: codeParrain(lire("code_parrain")),
+      message: lire("message"),
       consentement: f.get("consentement") === "on",
-      piege: String(f.get("piege") || ""),
+      piege: lire("piege"),
       duree_ms: Date.now() - ouvertLe,
+    };
+  }
+
+  // La même demande, écrite dans un e-mail : l'application la lit et la reconnaît aussi.
+  function enEmail(d) {
+    const lignes = [
+      `Entreprise : ${d.nom_clinique} (${d.ville})`,
+      `Activité : ${d.activite}`,
+      `Site : ${d.site || "aucun"}`,
+      ...(d.formule ? [`Formule : ${d.formule}`] : []),
+      ...(d.code_parrain ? [`Code de parrainage : ${d.code_parrain}`] : []),
+    ];
+    const objet = `Demande de devis : ${d.nom_clinique}`;
+    const corps = `${lignes.join("\n")}\n\n${d.message}`;
+    return {
+      lien: `mailto:${EMAIL}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`,
+      texte: `À\u00a0: ${EMAIL}\nObjet\u00a0: ${objet}\n\n${corps}`,
     };
   }
 
@@ -140,9 +174,9 @@
     const d = donnees();
     if (!ADRESSE) {
       // Application pas encore branchée : e-mail prérempli.
-      const corps = `Entreprise : ${d.nom_clinique} (${d.ville})\nSite : ${d.site || "aucun"}\n\n${d.message}`;
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Demande de devis : ${d.nom_clinique}`)}&body=${encodeURIComponent(corps)}`;
-      montrer(true, "Votre messagerie s'ouvre.", `Il reste à envoyer le message prérempli. Rien ne s'ouvre\u00a0? Copiez-le, puis envoyez-le à ${EMAIL}.`, boutonCopier(`À\u00a0: ${EMAIL}\nObjet\u00a0: Demande de devis\u00a0: ${d.nom_clinique}\n\n${corps}`));
+      const courriel = enEmail(d);
+      location.href = courriel.lien;
+      montrer(true, "Votre messagerie s'ouvre.", `Il reste à envoyer le message prérempli. Rien ne s'ouvre\u00a0? Copiez-le, puis envoyez-le à ${EMAIL}.`, boutonCopier(courriel.texte));
       return;
     }
     bouton.disabled = true;
@@ -156,9 +190,9 @@
         montrer(true, "C'est envoyé.", j.message || "Nous vous répondons par e-mail sous 24 heures ouvrées.");
         return;
       }
-      montrer(false, "Envoi impossible.", `${j.message || "Une erreur est survenue."} Vous pouvez aussi écrire à ${EMAIL}.`);
+      montrer(false, "Envoi impossible.", `${j.message || "Une erreur est survenue."} Vous pouvez aussi copier votre demande et l'envoyer à ${EMAIL}.`, boutonCopier(enEmail(d).texte));
     } catch {
-      montrer(false, "Envoi impossible pour le moment.", `Vérifiez votre connexion, ou écrivez-nous directement à ${EMAIL}.`);
+      montrer(false, "Envoi impossible pour le moment.", `Vérifiez votre connexion et réessayez, ou copiez votre demande et envoyez-la à ${EMAIL}.`, boutonCopier(enEmail(d).texte));
     }
     bouton.disabled = false;
     bouton.firstChild.textContent = "Envoyer ma demande ";

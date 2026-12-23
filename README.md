@@ -37,13 +37,16 @@ Parti pris graphique (détail dans `DESIGN.md`) : palette tirée du logo (ruban 
 5. Une fois en ligne : déclarer le site dans Google Search Console et y envoyer le plan du site (`https://meranto-studio.com/sitemap.xml`).
 
 ## Formulaire de contact
-Il envoie la demande à l'application Meranto (fonction `contactSite`) : un dossier est créé et l'accusé de réception attend votre validation dans « À valider ».
+Il envoie la demande à l'application Meranto (fonction `contactSite`) : un dossier est créé, avec l'activité, la formule choisie et le code de parrainage. L'accusé de réception suit la règle des e-mails de l'application : vous validez les premiers, puis ils partent seuls si vous avez activé l'autonomie.
 - Après le déploiement de l'application, renseigner son adresse dans `site/assets/js/config.js` (`ADRESSE_REELLE`).
-- Tant qu'elle est vide, le formulaire ouvre un e-mail prérempli vers contact@meranto-studio.com, avec un bouton « Copier le message » si aucune messagerie ne s'ouvre.
+- Tant qu'elle est vide, le formulaire ouvre un e-mail prérempli vers contact@meranto-studio.com, avec un bouton « Copier le message » si aucune messagerie ne s'ouvre. Ne la remplissez qu'une fois l'application passée en réel : en mode test, le visiteur ne recevrait aucune réponse.
+- Si l'application ne répond pas, la demande n'est pas perdue : le visiteur peut la copier et l'envoyer par e-mail.
 - En local (`localhost`), il utilise les émulateurs de l'application.
+- **Code de parrainage** : champ facultatif. L'e-mail envoyé au parrain contient un lien qui le remplit tout seul (`contact.html#parrain=P-AB3CD4`). La remise de 10 % est écrite dans `src/pages/contact.html`, `src/pages/faq.html` et `site/assets/js/contact.js` : si vous la changez dans l'application (`config/croissance.json`), changez-la aussi ici.
 
 ## Avant publication
-- Compléter les éléments surlignés « À COMPLÉTER » des pages Mentions légales et Confidentialité, puis les faire relire (À VALIDER PAR UN PROFESSIONNEL).
+- Page Confidentialité : compléter les quatre passages surlignés entre crochets (base légale, durée de conservation, garanties des services utilisés, mesure d'audience), puis la faire relire avec les Mentions légales (À VALIDER PAR UN PROFESSIONNEL).
+- Mentions légales : vérifier dans votre espace client OVH le téléphone de l'hébergeur (1007 ou 09 72 10 10 07). Il n'est pas sur la page officielle d'OVHcloud ; il a été relevé dans la presse et sur son forum.
 - Faire relire la partie « Les règles de la profession » de la page vétérinaires (À VALIDER PAR UN PROFESSIONNEL). Elle résume les articles R. 242-35 et R. 242-72 du code rural, lus sur Légifrance le 21 décembre 2026 ; à revérifier si le code change.
 - Vérifier que l'accord écrit de la Clinique Maison Bleue est archivé (page Réalisation : captures du site, photos de l'équipe floutées).
 
