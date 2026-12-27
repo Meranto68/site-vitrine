@@ -476,7 +476,7 @@ p { text-wrap: pretty; }
 
 /* ---------- Pages légales ---------- */
 
-.prose { max-width: 46rem; }
+.prose > * { max-width: 46rem; } /* le texte reste aligné sous le titre */
 .prose h2 { margin: 2.4rem 0 .6rem; font-size: 1.45rem; }
 
 .prose p,

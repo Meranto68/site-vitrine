@@ -49,9 +49,11 @@ Parti pris (détail dans `DESIGN.md`) : **un écran, une phrase**. L'accueil est
 5. Une fois en ligne : déclarer le site dans Google Search Console et y envoyer le plan du site (`https://meranto-studio.com/sitemap.xml`).
 
 ## Formulaire de contact
-Il envoie la demande à l'application Meranto (fonction `contactSite`) : un dossier est créé et l'accusé de réception attend votre validation dans « À valider ».
+Il envoie la demande à l'application Meranto (fonction `contactSite`) : un dossier est créé, avec l'activité, la formule choisie et le code de parrainage. L'accusé de réception suit la règle des e-mails de l'application : vous validez les premiers, puis ils partent seuls si vous avez activé l'autonomie. Le formulaire est fait pour la version de l'application qui contient la branche `options-vendues`.
 - Après le déploiement de l'application, renseigner son adresse dans `site/assets/js/config.js` (`ADRESSE_REELLE`).
-- Tant qu'elle est vide, le formulaire ouvre un e-mail prérempli vers contact@meranto-studio.com, avec un bouton « Copier le message » si aucune messagerie ne s'ouvre.
+- Tant qu'elle est vide, le formulaire ouvre un e-mail prérempli vers contact@meranto-studio.com, avec un bouton « Copier le message » si aucune messagerie ne s'ouvre. Ne la remplissez qu'une fois l'application passée en réel : en mode test, le visiteur ne recevrait aucune réponse.
+- Si l'application ne répond pas, la demande n'est pas perdue : le visiteur peut la copier et l'envoyer par e-mail.
+- **Code de parrainage** : champ facultatif. Le lien envoyé au parrain le remplit tout seul (`contact.html#parrain=P-AB3CD4`). La remise de 10 % est écrite dans `src/pages/contact.html`, `src/pages/faq.html` et `site/assets/js/contact.js` : si vous la changez dans l'application (`config/croissance.json`), changez-la aussi ici. Elle porte sur la création d'un site, hors suivi mensuel (article 17 des CGV).
 - En local (`localhost`), il utilise les émulateurs de l'application.
 - Les pages légales suivent : dès que l'adresse est renseignée, `npm run construire` y remet les paragraphes sur l'application et la mesure d'audience (blocs `<!--si-appli-->…<!--sinon-->…<!--fin-->`). D'autres points sont alors à compléter.
 
@@ -65,9 +67,9 @@ Fait automatiquement par `outils/assembler.mjs`, à chaque `npm run construire` 
 À faire une fois le site en ligne (comptes à votre nom) : Google Search Console et Bing Webmaster Tools (y envoyer le plan du site), fiche d'établissement Google si vous y avez droit, et un témoignage signé de la Maison Bleue. Les avis et citations réels d'autres sites comptent plus que les réglages.
 
 ## Avant publication
-- Prix confirmés par Nicolas le 27 décembre 2026. Ajouter la mention de TVA qui correspond à votre situation.
-- Compléter les éléments surlignés « À COMPLÉTER » des pages Mentions légales et Confidentialité, puis les faire relire (À VALIDER PAR UN PROFESSIONNEL).
-- Faire relire la partie « Les sept points du code de déontologie » de la page vétérinaires (À VALIDER PAR UN PROFESSIONNEL). Elle résume les articles R. 242-35 et R. 242-72 du code rural, lus sur Légifrance le 21 décembre 2026 ; à revérifier si le code change.
+- Prix confirmés par Nicolas le 27 décembre 2026. Ajouter la mention de TVA qui correspond à votre situation, et votre numéro de TVA dans les Mentions légales si vous en avez un (le Kbis ne l'indique pas).
+- Faire relire les pages Mentions légales et Confidentialité (À VALIDER PAR UN PROFESSIONNEL). Identité : Kbis du 22 décembre 2026. Obligations de l'éditeur : article 1-1 de la loi n° 2004-575, créé par l'[article 48 de la loi du 21 mai 2024](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049563632). Quand l'application est branchée, deux passages surlignés apparaissent dans Confidentialité : les compléter.
+- Faire relire la partie « Les huit points que nous relisons » de la page vétérinaires (À VALIDER PAR UN PROFESSIONNEL). Elle résume les articles R. 242-35 et R. 242-72 du code rural, lus sur Légifrance le 21 décembre 2026, et l'arrêté du 30 juillet 2026 sur les conditions générales de fonctionnement ; à revérifier si les textes changent.
 - Vérifier que l'accord écrit de la Clinique Maison Bleue est archivé (page Réalisation : captures du site, photos de l'équipe floutées).
 
 Polices Bricolage Grotesque et Figtree : SIL Open Font License 1.1 (licences dans `site/assets/fonts/`), hébergées sur le site.

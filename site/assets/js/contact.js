@@ -10,7 +10,17 @@
   const bouton = document.getElementById("envoyer");
   const ouvertLe = Date.now();
 
-  // Arrivée depuis une autre page : formule (Offres), activité (page vétérinaires), points relevés (Tester mon site).
+  // Code de parrainage tel qu'on le recopie (« p ab3cd4 », « AB3CD4 ») : même forme que dans l'application, « P- » et six caractères.
+  // "" s'il en manque un : « P-AB3CD » est signalé, pas transformé en un autre code.
+  function codeParrain(saisi) {
+    const lu = String(saisi).toUpperCase().trim(), sansPrefixe = lu.replace(/^P[\s_–—-]+/, "");
+    const brut = sansPrefixe.replace(/[\s_–—-]/g, "");
+    const code = sansPrefixe === lu && brut.length === 7 && brut.startsWith("P") ? brut.slice(1) : brut;
+    return /^[A-HJ-NP-Z2-9]{6}$/.test(code) ? `P-${code}` : "";
+  }
+
+  // Arrivée depuis une autre page : formule (Offres), activité (page vétérinaires), points relevés (Tester mon site),
+  // ou depuis le lien qu'un client a transmis (« contact.html#parrain=P-AB3CD4 »).
   // Seuls des codes connus sont acceptés : rien de ce qui est écrit dans l'adresse n'est recopié tel quel.
   const parametres = new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`);
   const formule = parametres.get("formule");
@@ -18,6 +28,14 @@
     const radio = form.querySelector(`input[name="formule"][value^="${formule} "]`);
     if (radio) radio.checked = true;
   }
+
+  const champCode = document.getElementById("codeParrain"), recommande = codeParrain(parametres.get("parrain") ?? "");
+  if (recommande) {
+    champCode.value = recommande;
+    document.getElementById("aide-codeParrain").textContent = "Votre code est inscrit\u00a0: 10\u00a0% de remise sur votre site.";
+  }
+  // Recopié à la main : remis en forme dès qu'on quitte le champ.
+  champCode.addEventListener("blur", () => { champCode.value = codeParrain(champCode.value) || champCode.value; });
 
   // Arrivée depuis une page logiciel : le sujet coche le bon choix et, pour une démo ou un essai, prépare le message.
   const SUJETS = {
@@ -62,14 +80,18 @@
     ville: (v) => (v.trim() ? "" : "Indiquez la ville."),
     email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Indiquez une adresse e-mail valide, par exemple nom@exemple.fr."),
     site: (v) => (!v.trim() || /^https?:\/\/[^\s.]+\.[^\s]+$/.test(v.trim()) ? "" : "Indiquez l'adresse complète, qui commence par https://"),
+    codeParrain: (v) => (!v.trim() || codeParrain(v) ? "" : "Un code ressemble à P-AB3CD4. Vérifiez-le, ou laissez ce champ vide."),
     message: (v) => (v.trim().length >= 10 ? "" : "Décrivez votre besoin en quelques mots (10 caractères au moins)."),
   };
+
+  // Un « : », un « % » ou un guillemet ne passe jamais seul à la ligne.
+  const typo = (texte) => texte.replace(/ (?=[:;?!%»])/g, "\u00a0").replace(/« /g, "«\u00a0");
 
   function afficherErreur(id, texte) {
     const champ = document.getElementById(id);
     const zone = document.getElementById(`erreur-${id}`);
     champ.setAttribute("aria-invalid", texte ? "true" : "false");
-    zone.textContent = texte;
+    zone.textContent = typo(texte);
     zone.hidden = !texte;
   }
 
@@ -100,7 +122,7 @@
     const t = document.createElement("strong");
     t.textContent = titre;
     const p = document.createElement("p");
-    p.textContent = texte;
+    p.textContent = typo(texte);
     retour.append(t, p);
     if (action) retour.append(action);
     retour.hidden = false;
@@ -132,32 +154,47 @@
     return b;
   }
 
+  const lire = (nom) => String(new FormData(form).get(nom) ?? "").trim();
+
   function donnees() {
-    const f = new FormData(form);
-    const choix = String(f.get("formule") || "ne sait pas");
-    const activite = String(f.get("activite") || "").trim();
-    const message = `[Activité : ${activite}]\n${String(f.get("message")).trim()}`;
+    const choix = lire("formule"), formule = /^[AB] /.test(choix) ? choix[0] : "";
     return {
-      nom_clinique: String(f.get("nom_clinique")).trim(),
-      ville: String(f.get("ville")).trim(),
-      site: String(f.get("site")).trim(),
-      email: String(f.get("email")).trim(),
-      message: choix === "ne sait pas" ? message : `[Formule : ${choix}]\n${message}`,
-      consentement: f.get("consentement") === "on",
-      piege: String(f.get("piege") || ""),
+      nom_clinique: lire("nom_clinique"),
+      activite: lire("activite"),
+      ville: lire("ville"),
+      site: lire("site"),
+      email: lire("email"),
+      formule,
+      code_parrain: codeParrain(lire("code_parrain")),
+      // L'application ne connaît que les formules A et B : un logiciel ou un outil sur mesure est annoncé en tête du message.
+      message: formule || choix === "ne sait pas" ? lire("message") : `[Demande : ${choix}]\n${lire("message")}`,
+      consentement: lire("consentement") === "on",
+      piege: lire("piege"),
       duree_ms: Date.now() - ouvertLe,
+    };
+  }
+
+  /** La même demande, écrite dans un e-mail : tant que l'application n'est pas branchée, ou si elle ne répond pas. */
+  function enEmail() {
+    const choix = lire("formule"), code = codeParrain(lire("code_parrain"));
+    const lignes = [`Entreprise : ${lire("nom_clinique")} (${lire("ville")})`, `Activité : ${lire("activite")}`, `Site : ${lire("site") || "aucun"}`];
+    if (choix !== "ne sait pas") lignes.push(`${/^[AB] /.test(choix) ? "Formule" : "Demande"} : ${choix}`);
+    if (code) lignes.push(`Code de parrainage : ${code}`);
+    const objet = `Demande : ${lire("nom_clinique")}`, corps = `${lignes.join("\n")}\n\n${lire("message")}`;
+    return {
+      lien: `mailto:${EMAIL}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`,
+      texte: `À : ${EMAIL}\nObjet : ${objet}\n\n${corps}`,
     };
   }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!verifier()) return;
-    const d = donnees();
+    const d = donnees(), courriel = enEmail();
     if (!ADRESSE) {
       // Application pas encore branchée : e-mail prérempli.
-      const corps = `Entreprise : ${d.nom_clinique} (${d.ville})\nSite : ${d.site || "aucun"}\n\n${d.message}`;
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Demande : ${d.nom_clinique}`)}&body=${encodeURIComponent(corps)}`;
-      montrer(true, "Votre messagerie s'ouvre.", `Il reste à envoyer le message prérempli. Rien ne s'ouvre\u00a0? Copiez-le, puis envoyez-le à ${EMAIL}.`, boutonCopier(`À\u00a0: ${EMAIL}\nObjet\u00a0: Demande\u00a0: ${d.nom_clinique}\n\n${corps}`));
+      location.href = courriel.lien;
+      montrer(true, "Votre messagerie s'ouvre.", `Il reste à envoyer le message prérempli. Rien ne s'ouvre ? Copiez-le, puis envoyez-le à ${EMAIL}.`, boutonCopier(courriel.texte));
       return;
     }
     bouton.disabled = true;
@@ -171,9 +208,9 @@
         montrer(true, "C'est envoyé.", j.message || "Nous vous répondons par e-mail sous 24 heures ouvrées.");
         return;
       }
-      montrer(false, "Envoi impossible.", `${j.message || "Une erreur est survenue."} Vous pouvez aussi écrire à ${EMAIL}.`);
+      montrer(false, "Envoi impossible.", `${j.message || "Une erreur est survenue."} Vous pouvez aussi copier votre demande et l'envoyer à ${EMAIL}.`, boutonCopier(courriel.texte));
     } catch {
-      montrer(false, "Envoi impossible pour le moment.", `Vérifiez votre connexion, ou écrivez-nous directement à ${EMAIL}.`);
+      montrer(false, "Envoi impossible pour le moment.", `Vérifiez votre connexion et réessayez, ou copiez votre demande et envoyez-la à ${EMAIL}.`, boutonCopier(courriel.texte));
     }
     bouton.disabled = false;
     bouton.firstChild.textContent = "Envoyer ma demande ";

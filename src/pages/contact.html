@@ -3,7 +3,7 @@
       <div class="container contact-grille">
         <div class="contact-mots">
           <h1 id="titrePage">Racontez-nous.</h1>
-          <p>Une personne vous lit et vous répond par écrit. Pas d'appel, pas de rendez-vous.</p>
+          <p>Vous recevez une réponse écrite. Pas d'appel, pas de rendez-vous.</p>
           <ol class="contact-suite">
             <li><strong>Notre réponse</strong><span data-delai="1">sous 24 heures ouvrées</span></li>
             <li><strong>Votre devis, sans engagement</strong><span data-delai="2">sous 48 heures ouvrées</span></li>
@@ -38,6 +38,12 @@
             <p class="champ-aide" id="aide-site">Si vous en avez un.</p>
             <p class="champ-erreur" id="erreur-site" hidden></p>
           </div>
+          <div class="champ">
+            <label for="codeParrain">Code de parrainage</label>
+            <input id="codeParrain" name="code_parrain" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="P-" maxlength="20" aria-describedby="aide-codeParrain erreur-codeParrain">
+            <p class="champ-aide" id="aide-codeParrain">Si un client vous en a donné un : 10 % de remise sur votre site.</p>
+            <p class="champ-erreur" id="erreur-codeParrain" hidden></p>
+          </div>
           <fieldset class="champ champ-large">
             <legend>C'est pour</legend>
             <div class="choix">
@@ -52,7 +58,7 @@
           <div class="champ champ-large">
             <label for="message">Votre message <span class="requis">obligatoire</span></label>
             <p class="champ-repris" id="messageRepris" hidden>Vos réponses au test sont reprises ici. Complétez ou effacez ce que vous voulez.</p>
-            <textarea id="message" name="message" rows="5" required minlength="10" maxlength="3000" aria-describedby="aide-message erreur-message" placeholder="Ce qui ne vous convient plus, ce que vous aimeriez mettre en avant, une date souhaitée…"></textarea>
+            <textarea id="message" name="message" rows="5" required minlength="10" maxlength="2900" aria-describedby="aide-message erreur-message" placeholder="Ce qui ne vous convient plus, ce que vous aimeriez mettre en avant, une date souhaitée…"></textarea>
             <p class="champ-aide" id="aide-message">Quelques mots suffisent.</p>
             <p class="champ-erreur" id="erreur-message" hidden></p>
           </div>
