@@ -59,15 +59,23 @@
 
 /* ---------- Avec la scène 3D ---------- */
 
-:root[data-relief] .rangement-scene {
-  position: sticky;
+/* Le rail court le long des six écrans : la scène reste en place pendant le défilement, puis remonte avec le dernier écran, sans passer devant le pied de page. */
+:root[data-relief] .rangement-rail {
+  position: absolute;
   z-index: 2;
-  top: var(--entete);
-  height: var(--ecran);
-  margin-bottom: calc(-1 * var(--ecran));
-  overflow: hidden;
+  inset: 0;
   pointer-events: none;
 }
+
+:root[data-relief] .rangement-scene {
+  position: sticky;
+  top: var(--entete);
+  height: var(--ecran);
+  overflow: hidden;
+}
+
+/* Un flou sous l'en-tête serait recalculé à chaque image de la scène : ici, l'en-tête est plein. */
+:root[data-relief] .site-header { background: var(--paper); backdrop-filter: none; }
 
 .rangement-scene canvas { display: block; width: 100%; height: 100%; }
 :root[data-relief] .arret { min-height: calc(var(--ecran) * 1.28); }

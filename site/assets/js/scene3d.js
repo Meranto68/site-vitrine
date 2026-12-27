@@ -248,7 +248,16 @@
     rangements.elans = Array.from({ length: NB }, () => [alea(), alea() - .5, alea() - .5]);
   }
 
+  // ---------- Lumière de studio : une source douce, en haut à gauche ----------
+  const SOLEIL = (() => { const v = [-.46, .66, .98], l = Math.hypot(...v); return v.map((x) => x / l); })();
+  const CADRE = [-17, -13, 34, 26]; // la partie du mur qui reçoit des ombres : x, y, largeur, hauteur
+  // La scène vue depuis la lumière : demi-largeur, demi-hauteur, demi-profondeur, puis les directions « droite » et « haut » de cette vue.
+  const CHAMP = [18, 15, 30], DROITE = (() => { const l = Math.hypot(SOLEIL[2], SOLEIL[0]); return [SOLEIL[2] / l, 0, -SOLEIL[0] / l]; })();
+  const HAUT = [SOLEIL[1] * DROITE[2] - SOLEIL[2] * DROITE[1], SOLEIL[2] * DROITE[0] - SOLEIL[0] * DROITE[2], SOLEIL[0] * DROITE[1] - SOLEIL[1] * DROITE[0]];
+  const LUMIERE = new Float32Array([...[0, 1, 2].flatMap((i) => [DROITE[i] / CHAMP[0], HAUT[i] / CHAMP[1], -SOLEIL[i] / CHAMP[2], 0]), 0, 0, 0, 1]);
+
   // ---------- WebGL ----------
+  const vec3 = (v, k = 1) => `vec3(${v.map((x) => (x * k).toFixed(6)).join(", ")})`;
   const VS_COMMUN = `#version 300 es
     precision highp float;
     vec3 tourner(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }`;
@@ -257,31 +266,37 @@
     layout(location=3) in vec3 iPos; layout(location=4) in vec4 iTour; layout(location=5) in vec4 iDemi; layout(location=6) in vec4 iCoul;
     layout(location=7) in vec4 iA; layout(location=8) in vec4 iB; layout(location=9) in vec2 iFondu;
     uniform mat4 uVue;
-    out vec3 vMonde; out vec3 vNor; out vec3 vCourbe; out vec2 vUV; flat out vec4 vCoul; flat out vec4 vA; flat out vec4 vB; flat out vec3 vFondu;
+    out vec3 vMonde; out vec3 vNor; out vec3 vCourbe; out vec2 vUV; out vec2 vPente; flat out vec4 vCoul; flat out vec4 vA; flat out vec4 vB; flat out vec3 vFondu;
     void main() {
       float r = min(iDemi.w, min(iDemi.x, min(iDemi.y, iDemi.z)));
       vec3 l = aCoin * (iDemi.xyz - r) + aNor * r;
       vMonde = iPos + tourner(iTour, l);
       vNor = tourner(iTour, aNor);
+      vPente = vec2(dot(vNor, ${vec3(DROITE, CHAMP[0] / CHAMP[2])}), dot(vNor, ${vec3(HAUT, CHAMP[1] / CHAMP[2])})) / max(dot(vNor, ${vec3(SOLEIL)}), .12);
       vCourbe = aNor;
       vUV = vec2(l.x / iDemi.x, -l.y / iDemi.y) * .5 + .5;
       vCoul = iCoul; vA = iA; vB = iB; vFondu = vec3(iFondu, aDevant);
       gl_Position = uVue * vec4(vMonde, 1.0);
     }`;
+  // Douze lectures autour du point, en spirale. Les quatre du bord d'abord : si elles sont d'accord (plein soleil, pleine ombre), elles suffisent.
+  // vPente : l'inclinaison de la face vue depuis la lumière, pour qu'une face ne se fasse pas d'ombre à elle-même.
+  const LECTURES = Array.from({ length: 12 }, (_, i) => { const r = Math.sqrt((i + .5) / 12) * .0055, t = i * 2.399963; return `o = q * vec2(${(r * Math.cos(t)).toFixed(7)}, ${(r * Math.sin(t)).toFixed(7)}); s += texture(uOmbre, vec3(c.xy + o, c.z + dot(o, vPente)));`; });
   const OMBRE = `
     uniform sampler2DShadow uOmbre; uniform mat4 uLum;
     float eclaire(vec3 p, vec3 n) {
       vec3 c = (uLum * vec4(p + n * .04, 1.0)).xyz * .5 + .5;
+      c.z -= .0005 + dot(abs(vPente), vec2(.001));
       float a = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))), s = 0.0;
-      for (int i = 0; i < 12; i++) {
-        float r = sqrt((float(i) + .5) / 12.0) * .0055, t = a + float(i) * 2.399963;
-        s += texture(uOmbre, vec3(c.xy + r * vec2(cos(t), sin(t)), c.z - .0012));
-      }
+      vec2 k = vec2(cos(a), sin(a)), o;
+      mat2 q = mat2(k.x, k.y, -k.y, k.x);
+      ${LECTURES.slice(8).join("\n      ")}
+      if (s < .01 || s > 3.99) return s * .25;
+      ${LECTURES.slice(0, 8).join("\n      ")}
       return s / 12.0;
     }`;
   const FS_BLOC = `#version 300 es
     precision highp float; precision highp sampler2DShadow;
-    in vec3 vMonde; in vec3 vNor; in vec3 vCourbe; in vec2 vUV; flat in vec4 vCoul; flat in vec4 vA; flat in vec4 vB; flat in vec3 vFondu;
+    in vec3 vMonde; in vec3 vNor; in vec3 vCourbe; in vec2 vUV; in vec2 vPente; flat in vec4 vCoul; flat in vec4 vA; flat in vec4 vB; flat in vec3 vFondu;
     uniform sampler2D uAtlas; uniform vec3 uOeil; uniform vec3 uSoleil;
     out vec4 sortie;
     ${OMBRE}
@@ -332,7 +347,8 @@
   const FS_FLOU = `#version 300 es
     precision highp float;
     in vec2 vUV; uniform sampler2D uImage; uniform vec2 uPas; out vec4 sortie;
-    void main() { float s = 0.0, p = 0.0; for (int i = -7; i <= 7; i++) { float w = exp(-float(i * i) / 18.0); s += texture(uImage, vUV + uPas * float(i)).r * w; p += w; } sortie = vec4(s / p, 0.0, 0.0, 1.0); }`;
+    float lire(vec2 d) { return texture(uImage, vUV + d).r + texture(uImage, vUV - d).r; }
+    void main() { sortie = vec4(texture(uImage, vUV).r * .227027 + lire(uPas * .82) * .3162162 + lire(uPas * 1.913) * .0702703, 0.0, 0.0, 1.0); }`;
   const VS_MUR = `#version 300 es
     uniform mat4 uVue; uniform vec4 uCadre; out vec2 vUV;
     void main() { vUV = vec2(gl_VertexID & 1, gl_VertexID >> 1); gl_Position = uVue * vec4(uCadre.xy + vUV * uCadre.zw, 0.0, 1.0); }`;
@@ -373,26 +389,34 @@
     };
 
     // Un seul bloc à coins ronds, répété 44 fois. Chaque sommet connaît son coin et sa direction : la taille et l'arrondi changent sans déformer.
-    const K = 4, cran = [], sommets = [], indices = [];
+    // Deux finitions sur les mêmes sommets : fine pour l'image, simplifiée pour les ombres, qui sont floues.
+    const K = 3, cran = [], sommets = [], fins = [], simples = [];
     for (let i = 0; i <= K; i++) cran.push([-1, -Math.tan((1 - i / K) * Math.PI / 4)]);
     for (let i = 0; i <= K; i++) cran.push([1, Math.tan((i / K) * Math.PI / 4)]);
+    const n = cran.length, tous = cran.map((_, i) => i), coins = [0, K, K + 1, n - 1];
+    const quadriller = (liste, crans, base, sens) => {
+      const s = (i, j) => base + crans[j] * n + crans[i];
+      for (let j = 1; j < crans.length; j++) for (let i = 1; i < crans.length; i++) { const q = [s(i - 1, j - 1), s(i, j - 1), s(i, j), s(i - 1, j - 1), s(i, j), s(i - 1, j)]; liste.push(...(sens > 0 ? q : q.reverse())); }
+    };
     for (const [axe, sens] of [[2, 1], [2, -1], [0, 1], [0, -1], [1, 1], [1, -1]]) {
-      const a = (axe + 1) % 3, b = (axe + 2) % 3, n = cran.length, base = sommets.length / 7;
+      const a = (axe + 1) % 3, b = (axe + 2) % 3, base = sommets.length / 7;
       for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
         const c = [0, 0, 0], d = [0, 0, 0];
         c[axe] = d[axe] = sens; [c[a], d[a]] = cran[i]; [c[b], d[b]] = cran[j];
         const l = Math.hypot(...d);
         sommets.push(...c, ...d.map((x) => x / l), axe === 2 && sens === 1 ? 1 : 0);
-        if (i < n - 1 && j < n - 1) { const s = base + j * n + i, q = [s, s + 1, s + n + 1, s, s + n + 1, s + n]; indices.push(...(sens > 0 ? q : q.reverse())); }
       }
+      quadriller(fins, tous, base, sens);
+      quadriller(simples, coins, base, sens);
     }
-    m.nbIndices = indices.length;
+    m.nbFins = fins.length;
+    m.nbSimples = simples.length;
     m.vaoBloc = gl.createVertexArray();
     gl.bindVertexArray(m.vaoBloc);
     const tampon = (cible, donnees, usage) => { const t = gl.createBuffer(); gl.bindBuffer(cible, t); gl.bufferData(cible, donnees, usage); return t; };
     tampon(gl.ARRAY_BUFFER, new Float32Array(sommets), gl.STATIC_DRAW);
     [[0, 3, 0], [1, 3, 12], [2, 1, 24]].forEach(([ou, n, d]) => { gl.enableVertexAttribArray(ou); gl.vertexAttribPointer(ou, n, gl.FLOAT, false, 28, d); });
-    tampon(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+    tampon(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([...fins, ...simples]), gl.STATIC_DRAW);
     m.instances = new Float32Array(NB * 25);
     m.tamponInstances = tampon(gl.ARRAY_BUFFER, m.instances.byteLength, gl.DYNAMIC_DRAW);
     let d = 0;
@@ -423,14 +447,15 @@
       return t;
     };
     const toile = (t, attache) => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, attache, gl.TEXTURE_2D, t, 0); return f; };
-    m.coteOmbre = 2048;
+    m.coteOmbre = 1024;
     m.texOmbre = texture(m.coteOmbre, m.coteOmbre, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
     m.toileOmbre = toile(m.texOmbre, gl.DEPTH_ATTACHMENT);
     gl.drawBuffers([gl.NONE]);
     gl.readBuffer(gl.NONE);
-    m.plats = [512, 160].map((cote) => [0, 1].map(() => { const t = texture(cote, cote, gl.R8, gl.RED, gl.UNSIGNED_BYTE, gl.LINEAR); return { cote, t, f: toile(t, gl.COLOR_ATTACHMENT0) }; }));
+    // Mêmes proportions que CADRE : un point est carré, le flou aussi.
+    m.plats = [[384, 294], [160, 122]].map(([l, h]) => [0, 1].map(() => { const t = texture(l, h, gl.R8, gl.RED, gl.UNSIGNED_BYTE, gl.LINEAR); return { l, h, t, f: toile(t, gl.COLOR_ATTACHMENT0) }; }));
     if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("toile");
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
@@ -438,7 +463,7 @@
     m.texAtlas = texture(4, 4, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     const fin = gl.getExtension("EXT_texture_filter_anisotropic");
-    if (fin) gl.texParameterf(gl.TEXTURE_2D, fin.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(fin.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    if (fin) gl.texParameterf(gl.TEXTURE_2D, fin.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(fin.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
 
     canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); renoncer(); });
     scene.append(canvas);
@@ -512,17 +537,8 @@
     return { rx: d.rx, ry: d.ry, rz: d.rz ?? 0, dist, sx: cible.x - (x0 + x1) / 2, sy: cible.y - (y0 + y1) / 2 };
   }
 
-  // Lumière de studio : une source douce, en haut à gauche.
-  const SOLEIL = (() => { const v = [-.46, .66, .98], l = Math.hypot(...v); return v.map((x) => x / l); })();
-  const CADRE = [-17, -13, 34, 26]; // la partie du mur qui reçoit des ombres : x, y, largeur, hauteur
-  const LUMIERE = (() => {
-    const s = SOLEIL, dl = Math.hypot(s[2], s[0]), d = [s[2] / dl, 0, -s[0] / dl], h = [s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0]];
-    const L = 18, H = 15, P = 30;
-    return new Float32Array([d[0] / L, h[0] / H, -s[0] / P, 0, d[1] / L, h[1] / H, -s[1] / P, 0, d[2] / L, h[2] / H, -s[2] / P, 0, 0, 0, 0, 1]);
-  })();
-
   // ---------- Une image ----------
-  const etat = { pos: 0, vise: 0, entree: 0, souris: [0, 0], vers: [0, 0], survol: 0, echelle: 1, boucle: 0, visible: false, avant: 0, debut: 0, lentes: 0 };
+  const etat = { pos: 0, vise: 0, entree: 0, souris: [0, 0], vers: [0, 0], survol: 0, echelle: 1, boucle: 0, visible: false, avant: 0, debut: 0 };
   const OMBRE_MUR = [.38, .34]; // force des ombres sur le mur : nette, large
 
   function composer(temps) {
@@ -606,7 +622,6 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, m.tamponInstances);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, m.instances);
     gl.enable(gl.CULL_FACE);
-    gl.disable(gl.BLEND);
 
     // 1. Ce que voit la lumière.
     gl.bindFramebuffer(gl.FRAMEBUFFER, m.toileOmbre);
@@ -615,7 +630,7 @@
     gl.depthMask(true);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     blocs(m.blocOmbre, LUMIERE);
-    gl.drawElementsInstanced(gl.TRIANGLES, m.nbIndices, gl.UNSIGNED_SHORT, 0, NB);
+    gl.drawElementsInstanced(gl.TRIANGLES, m.nbSimples, gl.UNSIGNED_SHORT, m.nbFins * 2, NB);
     gl.disable(gl.CULL_FACE);
     etoile(m.etoileOmbre, LUMIERE);
     gl.drawArrays(gl.TRIANGLES, 0, m.nbEtoile);
@@ -623,7 +638,7 @@
     // 2. Les ombres sur le mur, floutées.
     gl.disable(gl.DEPTH_TEST);
     gl.bindVertexArray(m.vaoVide);
-    const passe = (cible, prog) => { gl.bindFramebuffer(gl.FRAMEBUFFER, cible.f); gl.viewport(0, 0, cible.cote, cible.cote); gl.drawArrays(gl.TRIANGLES, 0, 3); return prog; };
+    const passe = (cible, prog) => { gl.bindFramebuffer(gl.FRAMEBUFFER, cible.f); gl.viewport(0, 0, cible.l, cible.h); gl.drawArrays(gl.TRIANGLES, 0, 3); return prog; };
     const [[n0, n1], [g0, g1]] = m.plats;
     gl.useProgram(m.releve.p);
     gl.uniform4fv(m.releve.u.uCadre, CADRE);
@@ -632,23 +647,15 @@
     passe(n0, m.releve);
     gl.useProgram(m.flou.p);
     const flouter = (de, vers, x, y) => { lire(0, de.t, m.flou, "uImage"); gl.uniform2f(m.flou.u.uPas, x / CADRE[2], y / CADRE[3]); passe(vers, m.flou); };
-    flouter(n0, n1, .05, 0); flouter(n1, n0, 0, .05);
-    flouter(n0, g0, .3, 0); flouter(g0, g1, 0, .3); flouter(g1, g0, .2, 0); flouter(g0, g1, 0, .2);
+    flouter(n0, n1, .15, 0); flouter(n1, n0, 0, .15);
+    flouter(n0, g0, .35, 0); flouter(g0, g1, 0, .35); // le flou large se fait en trois fois, chaque fois sur une image déjà plus douce
+    for (const pas of [.84, .55]) { flouter(g1, g0, pas, 0); flouter(g0, g1, 0, pas); }
 
     // 3. L'image.
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(m.mur.p);
-    gl.uniformMatrix4fv(m.mur.u.uVue, false, c.VP);
-    gl.uniform4fv(m.mur.u.uCadre, CADRE);
-    gl.uniform2f(m.mur.u.uForce, ...e.force);
-    lire(0, n0.t, m.mur, "uNet"); lire(1, g1.t, m.mur, "uLarge");
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.disable(gl.BLEND);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
     blocs(m.bloc, c.VP);
@@ -656,12 +663,20 @@
     gl.uniform3fv(m.bloc.u.uSoleil, SOLEIL);
     gl.uniformMatrix4fv(m.bloc.u.uLum, false, LUMIERE);
     lire(0, m.texAtlas, m.bloc, "uAtlas"); lire(1, m.texOmbre, m.bloc, "uOmbre");
-    gl.drawElementsInstanced(gl.TRIANGLES, m.nbIndices, gl.UNSIGNED_SHORT, 0, NB);
+    gl.drawElementsInstanced(gl.TRIANGLES, m.nbFins, gl.UNSIGNED_SHORT, 0, NB);
     gl.disable(gl.CULL_FACE);
     etoile(m.etoile, c.VP);
     gl.uniform3fv(m.etoile.u.uOeil, c.oeil);
     gl.uniform3fv(m.etoile.u.uSoleil, SOLEIL);
     gl.drawArrays(gl.TRIANGLES, 0, m.nbEtoile);
+    // Le mur en dernier : ce que les blocs cachent n'est pas calculé.
+    gl.useProgram(m.mur.p);
+    gl.bindVertexArray(m.vaoVide);
+    gl.uniformMatrix4fv(m.mur.u.uVue, false, c.VP);
+    gl.uniform4fv(m.mur.u.uCadre, CADRE);
+    gl.uniform2f(m.mur.u.uForce, ...e.force);
+    lire(0, n0.t, m.mur, "uNet"); lire(1, g1.t, m.mur, "uLarge");
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
   // ---------- Le défilement ----------
@@ -718,6 +733,21 @@
     });
   }
 
+  // Défilement saccadé : la netteté baisse d'un cran, puis d'un autre. Si rien n'y fait (écran limité à 30 images par seconde), elle revient.
+  const rythme = { n: 0, somme: 0, depart: 0, fini: false };
+  function rythmer(duree) {
+    if (rythme.fini) return;
+    rythme.somme += Math.min(duree, 250);
+    if (++rythme.n < 24) return;
+    const moyenne = rythme.somme / rythme.n, suivante = etat.echelle * .8;
+    rythme.n = rythme.somme = 0;
+    if (moyenne < 22) return;
+    if (etat.echelle === 1) rythme.depart = moyenne;
+    if (suivante * Math.min(window.devicePixelRatio || 1, 1.75) >= .8) etat.echelle = suivante;
+    else { rythme.fini = true; if (moyenne < 45 && moyenne > rythme.depart * .85) etat.echelle = 1; }
+    dimensionner();
+  }
+
   function image(maintenant) {
     etat.boucle = 0;
     if (!etat.visible || document.hidden || !root.dataset.relief) return;
@@ -725,8 +755,7 @@
     const bouge = Math.abs(ecart) > .0004 || etat.entree < 1 || Math.hypot(etat.vers[0] - etat.souris[0], etat.vers[1] - etat.souris[1]) > .002;
     // Au repos, une image sur deux suffit : l'étoile tourne lentement, la batterie dure plus longtemps.
     if (bouge || maintenant - etat.avant > 30) {
-      // Machine lente : on réduit la netteté par paliers.
-      if (bouge && etat.avant && maintenant - etat.avant > 42) { if (++etat.lentes > 14 && etat.echelle > .55) { etat.echelle *= .82; etat.lentes = 0; dimensionner(); } } else if (etat.lentes) etat.lentes -= .5;
+      if (etat.avant && etat.entree >= 1 && Math.abs(ecart) > .0004) rythmer(maintenant - etat.avant);
       etat.pos += Math.abs(ecart) < .0004 ? ecart : ecart * (1 - Math.exp(-dt * 9));
       etat.entree = Math.min(1, etat.entree + dt / 1.5);
       for (const i of [0, 1]) etat.souris[i] += (etat.vers[i] - etat.souris[i]) * (1 - Math.exp(-dt * 6));
