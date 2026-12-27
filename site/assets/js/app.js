@@ -233,3 +233,13 @@
     }
   }
 })();
+
+// Boutons « Essayer la démo » et « Essayer gratuitement » : leur adresse se règle dans assets/js/config.js (MERANTO_LIENS).
+// Seule une adresse https:// est acceptée ; sinon le bouton garde son lien vers le formulaire de contact.
+(() => {
+  const liens = window.MERANTO_LIENS || {};
+  for (const a of document.querySelectorAll("a[data-lien]")) {
+    const adresse = Object.hasOwn(liens, a.dataset.lien) ? String(liens[a.dataset.lien] || "") : "";
+    if (/^https:\/\/[^\s]+$/.test(adresse)) a.href = adresse;
+  }
+})();

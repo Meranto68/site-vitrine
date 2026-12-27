@@ -7,7 +7,12 @@ Parti pris graphique (détail dans `DESIGN.md`) : palette tirée du logo (ruban 
 | Page | À quoi elle sert |
 |---|---|
 | `index.html` | Accueil : l'étoile qui transforme un ancien site (4 métiers au choix), la réalisation, la première question du test. |
-| `offres.html` | Les deux formules, comparées ligne par ligne. |
+| `offres.html` | Sites web : les deux formules, comparées ligne par ligne. |
+| `logiciels.html` | Les logiciels : HarmoVet, l'assistant compte rendu et le sur mesure, avec leur prix d'appel. |
+| `harmovet.html` | HarmoVet : modules, formules Essentiel et Clinique, tarifs TTC, bouton « Essayer la démo ». |
+| `assistant-compte-rendu.html` | L'assistant compte rendu : fonctionnement, tarifs par poste, essai gratuit d'une heure. |
+| `sur-mesure.html` | Développement d'outils sur mesure, sur devis. |
+| `tarifs.html` | Tous les prix sur une page (logiciels au prix fixe, sites et sur mesure sur devis). |
 | `methode.html` | Le déroulé, et « Et si vous nous écriviez aujourd'hui ? » : les dates calculées en jours ouvrés. |
 | `exemple.html` | La réalisation : comparateur, puis six besoins montrés avant et maintenant. |
 | `site-web-veterinaire.html` | Page pour les cliniques vétérinaires : le site un mardi à 10 h ou un dimanche à 22 h, et les règles du code de déontologie. |
@@ -25,6 +30,8 @@ Parti pris graphique (détail dans `DESIGN.md`) : palette tirée du logo (ruban 
 - `DESIGN.md` : le système visuel (couleurs, polices, espacements, composants, mouvement). Les valeurs sont dans `site/assets/css/tokens.css`.
 - `site/assets/css/styles.css` : les styles communs. Une page qui a ses propres éléments a sa propre feuille : `mue.css` (accueil), `test.css`, `realisation.css`, `veterinaire.css`, `methode.css`.
 - `site/assets/js/etoile3d.js` : l'étoile 3D de l'accueil et de la page 404 (s'arrête hors écran, figée si « réduire les animations », étoile plate si la 3D n'est pas disponible). `mue.js` : la fenêtre avant / après de l'accueil.
+- **Démo HarmoVet et essai de l'assistant** : les boutons « Essayer la démo » et « Essayer gratuitement 1 heure » ouvrent le formulaire de contact déjà rempli. Quand la démo ou la page d'essai existe, collez son adresse dans `site/assets/js/config.js` (`MERANTO_LIENS`) : tous les boutons y mènent.
+- `site/assets/css/logiciels.css` : les pages Logiciels, HarmoVet, Assistant, Sur mesure, Tarifs, et le bloc Logiciels de l'accueil.
 - `site/assets/js/calendrier.js` : les jours ouvrés (mêmes règles que l'application). **Vos congés** se notent dans `site/assets/js/config.js` (`MERANTO_CONGES`) : les dates annoncées sur les pages Contact et Méthode les sautent.
 - `index.html` (racine) : simple redirection vers `site/` pour l'aperçu GitHub Pages ; ne pas l'envoyer chez OVH.
 - `assets/logos/` : la banque de logos complète (SVG, PNG, favicons, image de partage). Seuls les fichiers utiles sont copiés dans `site/` ; ce dossier-là ne s'envoie pas chez l'hébergeur.

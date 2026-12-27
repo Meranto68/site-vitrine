@@ -55,6 +55,8 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 - Page vétérinaires (`veterinaire.css`) : de vraies captures sur un téléphone incliné, trois repères reliés par un trait ; soleil le mardi matin, lune le dimanche soir.
 - Estimation des dates (`methode.css`) : une barre proportionnelle aux jours, mêmes couleurs que les repères « Vous » et « Nous ».
 
+- Pages logiciels (`logiciels.css`) : cartes produit (le produit mis en avant prend le fil du logo, comme la formule B), grilles de tarifs, lignes « en plus », exemple de calcul, encart démo ou essai. Le corail d'HarmoVet reste dans son logo : les pages gardent les couleurs de Meranto.
+
 ## Mouvement
 - Un seul moment orchestré : l'étoile traverse la fenêtre de l'accueil (1,9 s, une seule fois, quand la fenêtre est visible).
 - D'une page à l'autre : fondu court, l'en-tête reste en place (navigateurs récents).

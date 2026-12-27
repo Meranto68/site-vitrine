@@ -19,6 +19,22 @@
     if (radio) radio.checked = true;
   }
 
+  // Arrivée depuis une page logiciel : le sujet coche le bon choix et, pour une démo ou un essai, prépare le message.
+  const SUJETS = {
+    harmovet: { choix: "HarmoVet" },
+    "demo-harmovet": { choix: "HarmoVet", message: "Je souhaite essayer la démo d'HarmoVet.\nNombre de personnes dans l'équipe : " },
+    assistant: { choix: "Assistant compte rendu" },
+    "essai-assistant": { choix: "Assistant compte rendu", message: "Je souhaite essayer l'assistant compte rendu pendant 1 heure.\nLogiciel vétérinaire utilisé : " },
+    "sur-mesure": { choix: "Sur mesure" },
+  };
+  const cleSujet = parametres.get("sujet") ?? "";
+  const sujet = Object.hasOwn(SUJETS, cleSujet) ? SUJETS[cleSujet] : null;
+  if (sujet) {
+    const radio = [...form.querySelectorAll('input[name="formule"]')].find((r) => r.value === sujet.choix);
+    if (radio) radio.checked = true;
+    if (sujet.message) document.getElementById("message").value = sujet.message;
+  }
+
   if (parametres.get("activite") === "clinique-veterinaire") document.getElementById("activite").value = "Clinique vétérinaire";
   const POINTS = {
     mobile: "la lecture sur téléphone", https: "l'adresse non sécurisée", contact: "le contact en un geste", vitesse: "la vitesse d'affichage",
@@ -141,8 +157,8 @@
     if (!ADRESSE) {
       // Application pas encore branchée : e-mail prérempli.
       const corps = `Entreprise : ${d.nom_clinique} (${d.ville})\nSite : ${d.site || "aucun"}\n\n${d.message}`;
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Demande de devis : ${d.nom_clinique}`)}&body=${encodeURIComponent(corps)}`;
-      montrer(true, "Votre messagerie s'ouvre.", `Il reste à envoyer le message prérempli. Rien ne s'ouvre\u00a0? Copiez-le, puis envoyez-le à ${EMAIL}.`, boutonCopier(`À\u00a0: ${EMAIL}\nObjet\u00a0: Demande de devis\u00a0: ${d.nom_clinique}\n\n${corps}`));
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Demande : ${d.nom_clinique}`)}&body=${encodeURIComponent(corps)}`;
+      montrer(true, "Votre messagerie s'ouvre.", `Il reste à envoyer le message prérempli. Rien ne s'ouvre\u00a0? Copiez-le, puis envoyez-le à ${EMAIL}.`, boutonCopier(`À\u00a0: ${EMAIL}\nObjet\u00a0: Demande\u00a0: ${d.nom_clinique}\n\n${corps}`));
       return;
     }
     bouton.disabled = true;
