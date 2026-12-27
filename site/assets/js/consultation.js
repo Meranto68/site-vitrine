@@ -1,73 +1,54 @@
-// Page Assistant : la consultation de Rose. Au départ, tout est affiché (paroles à gauche, fiche à droite).
-// - Toucher une phrase montre où elle arrive dans la fiche.
-// - « Rejouer » refait la consultation : les phrases arrivent une à une, puis la fiche se remplit, comme avec le logiciel.
-// - « Réduire les animations » : pas de lecture animée, les phrases restent à toucher.
+// Page Assistant : la consultation de Rose se joue une phrase à la fois, et la fiche se remplit.
+// - Elle démarre quand on la voit, une seule fois ; Pause, Phrase précédente et Phrase suivante la commandent.
+// - « Réduire les animations » : rien ne part tout seul, on avance phrase par phrase.
+// - Sans JavaScript : toutes les phrases et toute la fiche sont affichées.
 (() => {
   const scene = document.querySelector("[data-consultation]");
   if (!scene) return;
   const root = document.documentElement;
   const reduit = () => root.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const paroles = [...scene.querySelectorAll(".cs-paroles li")];
-  const lignes = [...scene.querySelectorAll("[data-l]")];
-  const barre = scene.querySelector(".cs-barre");
-  const bouton = barre.querySelector("button");
-  const titre = barre.querySelector("[data-titre]");
-  const detail = barre.querySelector("[data-detail]");
-  const RYTHME = 1150; // une phrase toutes les 1,15 seconde
-  let minuterie = 0;
+  const paroles = [...scene.querySelectorAll(".cs-paroles li")], lignes = [...scene.querySelectorAll("[data-l]")];
+  const commandes = scene.querySelector(".cs-commandes"), lire = commandes.querySelector("[data-lire]"), reperes = commandes.querySelector(".cs-reperes");
+  const dernier = paroles.length - 1;
+  let ici = 0, minuterie = 0, joue = false;
 
-  function montrer(li) {
-    const deja = li && li.classList.contains("choisie");
-    for (const p of paroles) {
-      const oui = p === li && !deja;
-      p.classList.toggle("choisie", oui);
-      p.querySelector("button").setAttribute("aria-pressed", String(oui));
-    }
-    const vers = li && !deja ? li.querySelector("button").dataset.vers.split(" ") : [];
-    for (const l of lignes) l.classList.toggle("choisie", vers.includes(l.dataset.l));
-    scene.classList.toggle("cs-lien", Boolean(li) && !deja);
+  reperes.append(...paroles.map(() => document.createElement("i")));
+  const vers = (p) => (p.dataset.vers || "").split(" ").filter(Boolean);
+  function montrer(n) {
+    ici = Math.max(0, Math.min(dernier, n));
+    const dites = new Set(paroles.slice(0, ici + 1).flatMap(vers)), neuves = vers(paroles[ici]);
+    paroles.forEach((p, k) => p.classList.toggle("ici", k === ici));
+    for (const l of lignes) { l.classList.toggle("a-venir", !dites.has(l.dataset.l)); l.classList.toggle("neuve", neuves.includes(l.dataset.l)); }
+    [...reperes.children].forEach((r, k) => r.classList.toggle("passe", k <= ici));
+    commandes.querySelector('[data-aller="-1"]').disabled = ici === 0;
+    commandes.querySelector('[data-aller="1"]').disabled = ici === dernier;
+    lire.textContent = joue ? "Pause" : ici === dernier ? "Rejouer" : "Lire";
+    scene.classList.toggle("parle", joue && ici < dernier);
   }
-  scene.querySelector(".cs-paroles").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (b && scene.dataset.etat === "fini") montrer(b.closest("li"));
+  function suite() {
+    clearTimeout(minuterie);
+    if (!joue) return;
+    // Le temps de lire la phrase, et sa remarque s'il y en a une.
+    minuterie = setTimeout(() => { if (ici + 1 >= dernier) joue = false; montrer(ici + 1); suite(); }, 1500 + paroles[ici].textContent.length * 26);
+  }
+  function jouer(oui) { joue = oui; montrer(ici); suite(); }
+
+  lire.addEventListener("click", () => { if (!joue && ici === dernier) ici = 0; jouer(!joue); });
+  commandes.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-aller]");
+    if (!b) return;
+    joue = false;
+    montrer(ici + Number(b.dataset.aller));
+    suite();
   });
 
-  function dire(etat, t, d, texteBouton) {
-    scene.dataset.etat = etat;
-    titre.textContent = t;
-    detail.textContent = d;
-    bouton.textContent = texteBouton;
-    bouton.disabled = etat === "redaction";
-  }
-  const finir = () => {
-    for (const x of [...paroles, ...lignes]) x.classList.remove("cachee");
-    dire("fini", "Rose : fiche remplie", "3 points à vérifier avant de valider", "Rejouer");
-  };
-  function rediger() {
-    clearTimeout(minuterie);
-    for (const p of paroles) p.classList.remove("cachee");
-    dire("redaction", "Rédaction du compte rendu", "Puis relecture : rien d'inventé, rien d'oublié", "Un instant");
-    let i = 0;
-    const suivante = () => {
-      if (i === lignes.length) { finir(); return; }
-      lignes[i++].classList.remove("cachee");
-      minuterie = setTimeout(suivante, 170);
-    };
-    minuterie = setTimeout(suivante, 1100);
-  }
-  function ecouter() {
-    montrer(null);
-    if (reduit()) { finir(); return; }
-    for (const x of [...paroles, ...lignes]) x.classList.add("cachee");
-    dire("ecoute", "J'écoute", "Le vétérinaire parle normalement", "Terminer");
-    let i = 0;
-    const suivante = () => {
-      if (i === paroles.length) { rediger(); return; }
-      paroles[i++].classList.remove("cachee");
-      minuterie = setTimeout(suivante, RYTHME);
-    };
-    minuterie = setTimeout(suivante, 500);
-  }
-  bouton.addEventListener("click", () => (scene.dataset.etat === "ecoute" ? rediger() : ecouter()));
-  barre.hidden = false;
+  scene.classList.add("pas-a-pas");
+  commandes.hidden = false;
+  montrer(reduit() ? dernier : 0);
+  if (reduit()) return;
+  new IntersectionObserver((entrees, obs) => {
+    if (!entrees.some((e) => e.isIntersecting)) return;
+    obs.disconnect();
+    setTimeout(() => { if (ici === 0 && !joue) jouer(true); }, 700);
+  }, { threshold: .5 }).observe(scene);
 })();

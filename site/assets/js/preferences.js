@@ -4,6 +4,7 @@ window.MerantoAffichage = (() => {
   const root = document.documentElement, CLE = "meranto-preferences";
   const DEPART = { theme: "auto", taille: 100, contraste: false, doux: false, police: false, espace: false, liens: false, regle: false, calme: false, curseur: false };
   const sombre = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   function lire() {
     let p = {};
@@ -22,11 +23,14 @@ window.MerantoAffichage = (() => {
     root.style.setProperty("--user-scale", String(p.taille / 100));
     if (p.calme) root.dataset.motion = "reduce"; else delete root.dataset.motion;
     for (const k of ["doux", "police", "espace", "liens", "curseur"]) if (p[k]) root.dataset[k] = "oui"; else delete root.dataset[k];
+    // Scène 3D de l'accueil (scene3d.js) : seulement si l'appareil la permet et si le visiteur accepte les animations. Sinon, des images fixes.
+    const immobile = p.calme || p.contraste || (calme && calme.matches);
+    if (window.WebGL2RenderingContext && !immobile && !root.dataset.sans3d) root.dataset.relief = "oui"; else delete root.dataset.relief;
   }
   function garder(p) {
     try { localStorage.setItem(CLE, JSON.stringify(p)); } catch { /* Stockage indisponible : le site reste utilisable, sans mémoriser les choix. */ }
   }
   appliquer(lire());
-  if (sombre && sombre.addEventListener) sombre.addEventListener("change", () => appliquer(lire()));
+  for (const m of [sombre, calme]) if (m && m.addEventListener) m.addEventListener("change", () => appliquer(lire()));
   return { DEPART, lire, appliquer, garder };
 })();

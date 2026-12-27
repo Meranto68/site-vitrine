@@ -5,11 +5,14 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.6rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem);
 }
 
-.page-tete:has(.vet-tete) { overflow: clip; }
-.vet-tete h1 { font-size: clamp(2.4rem, 4.1vw, 3.7rem); }
-.vet-texte .hero-lead { max-width: 30rem; }
+.tete:has(.vet-tete) { overflow: clip; }
+
+/* Ce que demandent les clients : leurs mots, en grand. */
+.paroles { display: flex; flex-wrap: wrap; gap: .2em .7em; padding: 0; margin: 0; list-style: none; font-family: var(--font-display); font-size: clamp(1.9rem, 4.6vw, 4rem); font-weight: 700; line-height: 1.12; letter-spacing: -.04em; }
+.paroles li:nth-child(even) { color: var(--accent-text); }
 
 /* Un seul des deux moments est affiché à la fois. */
 .vet-demo[data-moment="mardi"] .pour-dimanche,
@@ -139,9 +142,6 @@
 .regle-article { display: block; margin-top: .15rem; color: var(--muted); font-size: .9rem; }
 .regles-source { max-width: 48rem; margin-top: 1.4rem; }
 
-.deja { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); align-items: center; gap: clamp(1.4rem, 4vw, 3.4rem); }
-.deja-lien { margin: 2.6rem 0 0; }
-
 @container page (width <= 70rem) {
   .vet-tete { grid-template-columns: 1fr; }
   .vet-demo { max-width: 40rem; }
@@ -159,7 +159,6 @@
   .vet-reperes li { position: static; max-width: none; border-top: 1px solid var(--line); }
   .vet-reperes li::before,
   .vet-reperes li::after { content: none; }
-  .deja { grid-template-columns: 1fr; gap: 2rem; }
   .regles tbody th,
   .regles tbody td { width: auto; }
 }

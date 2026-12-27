@@ -41,3 +41,28 @@
 :root[data-contrast="high"] .demo-choix span { border-color: #fff; color: #fff; }
 :root[data-contrast="high"] .demo-choix input:checked + span,
 :root[data-contrast="high"] .demo-choix input:checked + span b { background: #fff; color: #000; }
+
+/* Page HarmoVet : le titre à gauche, l'invitation à droite, et la démo à cheval sur le corail. */
+.tete-demo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: 1.2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2rem, 4vw, 3.4rem) clamp(1.8rem, 3vw, 2.6rem); }
+.tete-demo p { margin: 0 0 .4rem; }
+.demo-accroche { background: linear-gradient(var(--corail) 0 22rem, transparent 22rem); scroll-margin-top: 0; }
+
+@container page (width <= 61.25rem) {
+  .tete-demo { grid-template-columns: minmax(0, 1fr); }
+}
+
+:root[data-contrast="high"] .demo-accroche { padding-top: 2rem; background: none; }
+
+/* Page Démo : le titre, ce qu'il y a à essayer, puis l'appli. */
+.page-demo { padding-block: clamp(1.8rem, 3.5vw, 3rem) 1rem; }
+.page-demo-tete { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 1.4rem 3rem; margin-bottom: 1.8rem; }
+.page-demo h1 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); line-height: .98; letter-spacing: -.045em; }
+.missions { display: grid; gap: .3rem; padding: 0; margin: 0; list-style: none; }
+.missions li { position: relative; padding: .15rem 0 .15rem 2.1rem; font-weight: 600; }
+.missions li::before { content: ""; position: absolute; top: .3rem; left: 0; width: 1.35rem; height: 1.35rem; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--border); }
+.missions .faite { color: var(--muted); }
+.missions .faite::before { background: var(--live) var(--coche) center / 95% no-repeat; box-shadow: none; }
+
+@container page (width <= 61.25rem) {
+  .page-demo-tete { grid-template-columns: minmax(0, 1fr); }
+}

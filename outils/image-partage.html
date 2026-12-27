@@ -8,83 +8,22 @@
 <title>Image de partage · Meranto Studio</title>
 <link rel="stylesheet" href="../site/assets/css/tokens.css">
 <link rel="stylesheet" href="../site/assets/css/styles.css">
-<link rel="stylesheet" href="../site/assets/css/atelier.css">
-<link rel="stylesheet" href="../site/assets/css/accueil.css">
 <style>
   html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
-  .haut { display: flex; align-items: center; justify-content: space-between; height: 200px; padding: 0 44px; }
-  .haut h1 { font-size: 66px; line-height: .98; letter-spacing: -.045em; white-space: nowrap; }
-  .haut img { width: 250px; height: auto; }
-  .portes { height: 430px; grid-template-columns: repeat(4, 1fr); grid-template-rows: 122px 1fr 50px; }
-  .porte { padding: 24px 24px 20px; }
-  .porte h2 { font-size: 30px; }
-  .porte-scene { margin: 6px 0 0; }
-  .porte h3 { font-size: 21.5px; white-space: nowrap; }
-  .mini-ecoute p { font-size: 15px; white-space: nowrap; }
+  body { position: relative; }
+  .mots { position: absolute; top: 52px; left: 64px; width: 560px; }
+  .mots img { display: block; width: 236px; height: auto; margin-bottom: 64px; }
+  h1 { font-size: 92px; line-height: .93; letter-spacing: -.048em; }
+  p { margin: 28px 0 0; font-size: 26px; line-height: 1.35; }
+  .blocs { position: absolute; top: -26px; right: -58px; width: 770px; height: auto; max-width: none; }
 </style>
 </head>
 <body>
-  <div class="haut">
-    <h1>Qu'est-ce qui vous<br>fait perdre du temps&nbsp;?</h1>
+  <img class="blocs" src="../site/assets/img/accueil/vrac.webp" alt="">
+  <div class="mots">
     <img src="../assets/logos/svg/logo-horizontal-fond-clair.svg" alt="Meranto Studio">
+    <h1>Le désordre, on s'en occupe.</h1>
+    <p>Logiciels, outils sur mesure et sites web.</p>
   </div>
-    <section class="portes" aria-label="Nos quatre activités">
-      <article class="porte porte-harmovet">
-        <h2>« Qui travaille mardi ? »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-planning">
-            <span></span><i>lun.</i><i>mar.</i><i>mer.</i><i>jeu.</i>
-            <b>Paul</b><u class="chir">Chirurgie</u><u class="cons">Consult.</u><u class="rep"></u><u class="cons">Consult.</u>
-            <b>Inès</b><u class="cons">Consult.</u><u class="chir">Chirurgie</u><u class="cons">Consult.</u><u class="rep"></u>
-            <b>Hugo</b><u class="acc">Accueil</u><u class="conge">Congés</u><u class="chir">Chirurgie</u><u class="acc">Accueil</u>
-            <b>Léa</b><u class="rep"></u><u class="acc">Accueil</u><u class="acc">Accueil</u><u class="hosp">Hospit</u>
-          </div>
-        </div>
-        <div class="porte-pied">
-          <h3>HarmoVet</h3>
-        </div>
-      </article>
-      <article class="porte porte-assistant">
-        <h2>« Je finirai mes comptes rendus ce soir. »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-ecoute">
-            <p class="mini-barre"><span class="voyant"><i></i><i></i><i></i><i></i><i></i></span>J'écoute</p>
-            <p>Poids 13,8 kg</p>
-            <p>Muqueuses rose pâle</p>
-            <p>Abdomen souple, un peu sensible</p>
-          </div>
-        </div>
-        <div class="porte-pied">
-          <h3>Assistant compte rendu</h3>
-        </div>
-      </article>
-      <article class="porte porte-mesure">
-        <h2>« Le tableur a encore cassé. »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-tableur">
-            <i></i><i>A</i><i>B</i><i>C</i>
-            <i>1</i><u>Client</u><u>Qui ?</u><u>Payé</u>
-            <i>2</i><u>Morel</u><u class="jaune">voir Marc</u><u>oui</u>
-            <i>3</i><u>Petit</u><u>???</u><u class="erreur">#REF!</u>
-            <i>4</i><u class="rose">NE PAS TOUCHER</u><u></u><u class="erreur">#REF!</u>
-          </div>
-        </div>
-        <div class="porte-pied">
-          <h3>Outil sur mesure</h3>
-        </div>
-      </article>
-      <article class="porte porte-sites">
-        <h2>« Notre site date de 2011. »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-site">
-            <div class="mini-vieux"><b>Bienvenue sur notre site !</b><span>014582</span></div>
-            <div class="mini-tel"><img src="../site/assets/img/exemple/ecran-telephone.webp" alt="" width="540" height="4431"></div>
-          </div>
-        </div>
-        <div class="porte-pied">
-          <h3>Site web</h3>
-        </div>
-      </article>
-    </section>
 </body>
 </html>

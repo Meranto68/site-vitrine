@@ -18,7 +18,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Qu'est-ce qui vous fait perdre du temps ? Les quatre activités de Meranto Studio : HarmoVet, assistant compte rendu, outil sur mesure, site web">
+  <meta property="og:image:alt" content="Le désordre, on s'en occupe. Logiciels, outils sur mesure et sites web, Meranto Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -29,16 +29,14 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
-  <link rel="stylesheet" href="assets/css/styles.css?v=f7e49f4e">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1f5e7df8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7e5efeac">
+  <link rel="stylesheet" href="assets/css/pages.css?v=7336fd4b">
   <link rel="stylesheet" href="assets/css/mue.css?v=3b768e38">
-  <link rel="stylesheet" href="assets/css/atelier.css?v=82bb29df">
-  <link rel="stylesheet" href="assets/css/tableur.css?v=c0ff7129">
-  <link rel="stylesheet" href="assets/css/produits.css?v=c898e092">
-  <script src="assets/js/preferences.js?v=f85eefb0"></script>
+  <link rel="stylesheet" href="assets/css/tableur.css?v=a11f4cda">
+  <script src="assets/js/preferences.js?v=316139b7"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Sur mesure","item":"https://meranto-studio.com/sur-mesure.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Développement de logiciels et d'outils sur mesure","description":"Une application, un outil interne ou une automatisation conçus pour votre métier. Devis détaillé sous 48 heures ouvrées, sans engagement avant signature.","url":"https://meranto-studio.com/sur-mesure.html","areaServed":{"@type":"Country","name":"France"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://meranto-studio.com/contact.html"},"provider":{"@type":"Organization","@id":"https://meranto-studio.com/#organisation","name":"Meranto Studio","url":"https://meranto-studio.com/"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien coûte un outil sur mesure ?","acceptedAnswer":{"@type":"Answer","text":"Le prix dépend de ce que l'outil doit faire. Vous recevez un devis détaillé sous 48 heures ouvrées, et il ne vous engage à rien avant signature."}},{"@type":"Question","name":"Travaillez-vous seulement pour les vétérinaires ?","acceptedAnswer":{"@type":"Answer","text":"Non. HarmoVet est né dans une clinique vétérinaire, mais nous construisons des outils pour tous les métiers : suivi de chantiers, matériel loué, tournées, réservations."}},{"@type":"Question","name":"Faut-il se déplacer ou prendre rendez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tout se fait par écrit, partout en France : vous décrivez votre besoin, nous répondons sous 24 heures ouvrées."}},{"@type":"Question","name":"Pouvez-vous améliorer un logiciel que nous avons déjà ?","acceptedAnswer":{"@type":"Answer","text":"Oui, quand ce logiciel le permet : nous ajoutons une fonction, ou nous le relions à un autre pour éviter la ressaisie. Le devis vous dit d'abord si c'est possible."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -53,17 +51,13 @@
       </button>
       <nav class="main-nav" id="menuPrincipal" aria-label="Navigation principale">
         <a href="harmovet.html" data-nav="harmovet">HarmoVet</a>
-        <a href="assistant-compte-rendu.html" data-nav="assistant">Compte rendu</a>
+        <a href="assistant-compte-rendu.html" data-nav="assistant">Assistant</a>
         <a href="sur-mesure.html" data-nav="surmesure" aria-current="page">Sur mesure</a>
         <a href="offres.html" data-nav="sites">Sites web</a>
         <a href="tarifs.html" data-nav="tarifs">Tarifs</a>
         <a href="contact.html" class="nav-cta" data-nav="contact">Nous écrire</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Changer de thème" title="Changer de thème">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
-        </button>
         <button class="icon-button access-bouton" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Adapter l'affichage" title="Adapter l'affichage">
           <span class="access-aa" aria-hidden="true">Aa</span><span class="access-compte" id="accessCompte" hidden></span>
         </button>
@@ -122,14 +116,14 @@
   </section>
 
   <main id="contenu">
-<section class="papier" aria-labelledby="titrePage">
-      <div class="container papier-grille">
+<section class="tete tete-feuille" aria-labelledby="titrePage">
+      <div class="container tete-grille">
         <div>
-          <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Sur mesure</p>
           <h1 id="titrePage">Votre tableur a fait ce qu'il a pu.</h1>
-          <p class="hero-lead">Nous construisons l'outil qui prend la suite : une application faite pour votre métier, sur ordinateur et sur téléphone. HarmoVet a commencé comme ça.</p>
+          <p>On construit l'outil qui prend la suite, pour votre métier, sur ordinateur et sur téléphone.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="contact.html?sujet=sur-mesure">Décrire mon besoin</a>
+            <strong>Sur devis</strong>
           </div>
         </div>
         <figure class="mue" data-mue data-cote="apres">
@@ -140,7 +134,7 @@
             </div>
             <div class="mue-corps">
               <div class="mue-ecran" aria-hidden="true">
-              <div class="mini mini-avant tableur" data-metier="chantiers"><div class="tb-ruban"><b>Fichier</b><span>Accueil</span><span>Insertion</span><span>Formules</span></div><div class="tb-formule"><i>fx</i>=SI(ESTERREUR(RECHERCHEV(A2;Feuil3!$B:$F;4;FAUX));"voir Marc";F2)</div><div class="tb-grille"><i></i><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i><i>1</i><u>Client</u><u>Adresse</u><u>Début</u><u>Qui</u><u>Devis</u><u>Payé</u><i>2</i><u>Morel</u><u>rue des Lilas</u><u>3/4 ou 4/3</u><u class="jaune">voir Marc</u><u>4 200</u><u>oui</u><i>3</i><u>Petit</u><u>???</u><u>lundi</u><u>Marc</u><u>1850</u><u class="erreur">#REF!</u><i>4</i><u>Garnier</u><u>voir mail</u><u></u><u>Sofiane</u><u class="erreur">#REF!</u><u>non</u><i>5</i><u class="rose">NE PAS TOUCHER CETTE LIGNE</u><u></u><u></u><u></u><u></u><u></u><i>6</i><u>Morel (bis)</u><u>rue des Lilas</u><u>3/4</u><u>Marc ?</u><u>4 200</u><u>oui ?</u><i>7</i><u>Roche</u><u>Zone nord</u><u>mars</u><u class="jaune">absent</u><u>960</u><u>50 %</u><i>8</i><u></u><u></u><u></u><u></u><u>TOTAL</u><u class="erreur">#VALEUR!</u><i>9</i><u class="jaune">copie de lundi, garder</u><u></u><u></u><u></u><u></u><u></u><i>10</i><u>Petit</u><u>imp. du Four</u><u>mardi</u><u>Marc</u><u>1 850</u><u>non</u><i>11</i><u>Klein</u><u></u><u>à voir</u><u></u><u></u><u></u><i>12</i><u></u><u></u><u></u><u></u><u></u><u></u><i>13</i><u></u><u></u><u></u><u></u><u></u><u></u><i>14</i><u></u><u></u><u></u><u></u><u></u><u></u></div><div class="tb-onglets"><b>Feuil1</b><span>Feuil1 (2)</span><span>NE PAS SUPPRIMER</span><span>Feuil3</span></div></div>
+              <div class="mini mini-avant tableur" data-metier="chantiers"><div class="tb-ruban"><b>Fichier</b><span>Accueil</span><span>Insertion</span><span>Formules</span></div><div class="tb-formule"><i>fx</i>=SI(ESTERREUR(RECHERCHEV(A2;Feuil3!$B:$F;4;FAUX));"voir Marc";F2)</div><div class="tb-grille"><i></i><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i><i>1</i><u>Client</u><u>Adresse</u><u>Début</u><u>Qui</u><u>Devis</u><u>Payé</u><i>2</i><u>Morel</u><u>rue des Lilas</u><u>3/4 ou 4/3</u><u class="jaune">voir Marc</u><u>4 200</u><u>oui</u><i>3</i><u>Petit</u><u>???</u><u>lundi</u><u>Marc</u><u>1850</u><u class="erreur">#REF!</u><i>4</i><u>Garnier</u><u>voir mail</u><u></u><u>Sofiane</u><u class="erreur">#REF!</u><u>non</u><i>5</i><u class="rose">NE PAS TOUCHER CETTE LIGNE</u><u></u><u></u><u></u><u></u><u></u><i>6</i><u>Morel (bis)</u><u>rue des Lilas</u><u>3/4</u><u>Marc ?</u><u>4 200</u><u>oui ?</u><i>7</i><u>Roche</u><u>Zone nord</u><u>mars</u><u class="jaune">absent</u><u>960</u><u>50 %</u><i>8</i><u></u><u></u><u></u><u></u><u>TOTAL</u><u class="erreur">#VALEUR!</u><i>9</i><u class="jaune">copie de lundi, garder</u><u></u><u></u><u></u><u></u><u></u><i>10</i><u>Petit</u><u>imp. du Four</u><u>mardi</u><u>Marc</u><u>1 850</u><u>non</u><i>11</i><u>Klein</u><u></u><u>à voir</u><u></u><u></u><u></u><i>12</i><u></u><u></u><u></u><u></u><u></u><u></u><i>13</i><u></u><u></u><u></u><u></u><u></u><u></u><i>14</i><u></u><u></u><u></u><u></u><u></u><u></u></div><div class="tb-onglets"><b>Feuil1</b><span>Feuil1 (2)</span><span>NE PAS SUPPRIMER</span><span>Feuil3</span></div></div>
               <div class="mini mini-apres outil" data-metier="chantiers"><div class="ou-tete"><b>Chantiers</b><span><span>Semaine</span><span>Clients</span><span>Factures</span></span><em>Nouveau</em></div><p class="ou-titre">Mardi, trois chantiers.</p><ul class="ou-liste"><li><b>8 h</b><span>Toiture, rue des Lilas</span><em>Marc et Sofiane</em></li><li><b>10 h</b><span>Devis, impasse du Four</span><em>Sofiane</em></li><li><b>14 h</b><span>Gouttière, zone nord</span><em>Marc</em></li></ul></div>
                 <span class="mue-ligne"></span>
               </div>
@@ -164,118 +158,60 @@
       </div>
     </section>
 
-    <section class="section container deux-colonnes" aria-labelledby="signesTitre">
-      <header class="tete-section">
-        <h2 id="signesTitre">À quoi on reconnaît qu'il est temps</h2>
-        <p>Deux de ces phrases vous parlent ? Écrivez-nous.</p>
-      </header>
-      <ul class="signes">
-        <li>Le fichier s'appelle « FINAL », et il y en a trois.</li>
-        <li>Une seule personne sait s'en servir. Elle part en vacances vendredi.</li>
-        <li>On l'imprime pour le remplir à la main, puis on recopie.</li>
-        <li>Quelqu'un a trié une colonne, et plus rien ne correspond.</li>
-        <li>Pour connaître un chiffre, il faut ouvrir quatre fichiers.</li>
+    <section class="section container" aria-labelledby="quoiTitre">
+      <h2 id="quoiTitre" class="grand">Parfois, un petit outil suffit.</h2>
+      <ul class="idees">
+        <li><strong>Une application</strong>Planning, suivi, réservations, avec un accès pour chacun.</li>
+        <li><strong>Une automatisation</strong>Le document se remplit, l'e-mail part au bon moment.</li>
+        <li><strong>Un lien entre deux logiciels</strong>Plus rien à recopier de l'un à l'autre.</li>
+        <li><strong>Un complément</strong>Une fonction de plus dans un logiciel que vous gardez.</li>
       </ul>
     </section>
 
-    <section class="section section-contraste" aria-labelledby="quoiTitre">
+    <section class="section section-contraste" aria-labelledby="deroulTitre">
       <div class="container">
-        <header class="tete-section">
-          <h2 id="quoiTitre">Ce que nous construisons</h2>
-          <p>Pas toujours une grande application. Parfois, un petit outil bien placé suffit.</p>
-        </header>
-        <ul class="options options-paire">
-          <li><strong>Une application métier</strong><span>Planning, suivi, réservations, fiches, avec un accès pour chacun.</span></li>
-          <li><strong>Une automatisation</strong><span>Un document rempli tout seul, un e-mail envoyé au bon moment, un rapport prêt chaque matin.</span></li>
-          <li><strong>Un lien entre deux logiciels</strong><span>Les informations passent de l'un à l'autre, sans ressaisie.</span></li>
-          <li><strong>Un complément</strong><span>Une fonction ajoutée à un logiciel que vous gardez, quand il le permet.</span></li>
-        </ul>
+        <h2 id="deroulTitre" class="grand">Quatre étapes, tout par écrit.</h2>
+        <ol class="etapes">
+          <li><strong>Vous racontez</strong>Ce qui coince, et qui s'en sert.</li>
+          <li><strong>Vous recevez un devis</strong>Sous 48 heures ouvrées, sans engagement.</li>
+          <li><strong>Vous essayez</strong>Une première version, avec vos vrais cas.</li>
+          <li><strong>Vous l'utilisez</strong>Avec une notice simple.</li>
+        </ol>
       </div>
     </section>
 
-    <section class="section container deux-colonnes" aria-labelledby="deroulTitre">
-      <header class="tete-section">
-        <h2 id="deroulTitre">Comment ça se passe</h2>
-        <p>Tout par écrit, et rien ne commence sans votre accord.</p>
-      </header>
-      <ol class="deroule">
-        <li><strong>Vous racontez.</strong> Ce qui coince, qui s'en sert, et le tableur lui-même si vous voulez. Réponse sous 24 heures ouvrées.</li>
-        <li><strong>Vous recevez un devis.</strong> Ce qui sera fait, le prix, le délai, sous 48 heures ouvrées. Il ne vous engage à rien avant signature.</li>
-        <li><strong>Vous essayez une première version.</strong> Sur un lien privé, avec vos vrais cas. On ajuste.</li>
-        <li><strong>Vous l'utilisez.</strong> Avec une notice simple. Le suivi et l'hébergement sont écrits dans le devis.</li>
-      </ol>
-    </section>
-
-    <section class="section container" aria-labelledby="questionsTitre">
-      <div class="faq faq-produit">
-        <h2 id="questionsTitre">Questions fréquentes</h2>
-        <details>
-          <summary>Combien coûte un outil sur mesure ?</summary>
-          <div><p>Le prix dépend de ce que l'outil doit faire. Vous recevez un devis détaillé sous 48 heures ouvrées, et il ne vous engage à rien avant signature.</p></div>
-        </details>
-        <details>
-          <summary>Travaillez-vous seulement pour les vétérinaires ?</summary>
-          <div><p>Non. HarmoVet est né dans une clinique vétérinaire, mais nous construisons des outils pour tous les métiers : suivi de chantiers, matériel loué, tournées, réservations.</p></div>
-        </details>
-        <details>
-          <summary>Faut-il se déplacer ou prendre rendez-vous ?</summary>
-          <div><p>Non. Tout se fait par écrit, partout en France : vous décrivez votre besoin, nous répondons sous 24 heures ouvrées.</p></div>
-        </details>
-        <details>
-          <summary>Pouvez-vous améliorer un logiciel que nous avons déjà ?</summary>
-          <div><p>Oui, quand ce logiciel le permet : nous ajoutons une fonction, ou nous le relions à un autre pour éviter la ressaisie. Le devis vous dit d'abord si c'est possible.</p></div>
-        </details>
-      </div>
-    </section>
-
-    <section class="fin" aria-labelledby="appelTitre">
-      <div class="container">
-        <h2 id="appelTitre">Montrez-nous le tableur.</h2>
-        <p>Décrivez ce qu'il fait et ce qu'il ne fait plus. Le prix dépend de l'outil : vous le connaissez avant de vous engager.</p>
-        <a class="button button-primary" href="contact.html?sujet=sur-mesure">Décrire mon besoin</a>
+    <section class="fin" aria-labelledby="finTitre">
+      <div class="container fin-grille">
+        <div>
+          <h2 id="finTitre">Montrez-nous le tableur.</h2>
+          <p>Dites ce qu'il fait, et ce qu'il ne fait plus. Réponse écrite sous 24 heures ouvrées.</p>
+          <a class="button button-primary" href="contact.html?sujet=sur-mesure">Décrire mon besoin</a>
+        </div>
+        <img src="assets/img/accueil/clavier.webp" alt="" width="1200" height="600" loading="lazy">
       </div>
     </section>
 
   </main>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-marque">
+    <div class="container pied">
+      <a class="pied-marque" href="./" aria-label="Meranto Studio, accueil">
         <img src="assets/logos/logo-horizontal-fond-sombre.svg" class="logo logo-dark" alt="Meranto Studio" width="170" height="50" loading="lazy">
         <img src="assets/logos/logo-horizontal-fond-clair.svg" class="logo logo-light" alt="Meranto Studio" width="170" height="50" loading="lazy">
-        <p>Des logiciels et des sites, pour les cliniques vétérinaires et les petites entreprises. Tout se fait par écrit.</p>
-      </div>
-      <nav aria-label="Logiciels">
-        <h2 class="footer-titre">Logiciels</h2>
-        <ul>
+      </a>
+      <nav aria-label="Toutes les pages">
+        <ul class="pied-liens">
           <li><a href="harmovet.html">HarmoVet</a></li>
-          <li><a href="demo-harmovet.html">Démo d'HarmoVet</a></li>
-          <li><a href="assistant-compte-rendu.html">Assistant compte rendu</a></li>
+          <li><a href="assistant-compte-rendu.html">Assistant</a></li>
           <li><a href="sur-mesure.html">Sur mesure</a></li>
-          <li><a href="tarifs.html">Tarifs</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Sites web">
-        <h2 class="footer-titre">Sites web</h2>
-        <ul>
-          <li><a href="offres.html">Formules</a></li>
-          <li><a href="methode.html">Méthode</a></li>
+          <li><a href="offres.html">Sites web</a></li>
           <li><a href="exemple.html">Réalisation</a></li>
-          <li><a href="site-web-veterinaire.html">Cliniques vétérinaires</a></li>
+          <li><a href="site-web-veterinaire.html">Sites de cliniques</a></li>
           <li><a href="tester-mon-site.html">Tester mon site</a></li>
-          <li><a href="faq.html">Questions fréquentes</a></li>
+          <li><a href="tarifs.html">Tarifs</a></li>
+          <li><a href="faq.html">Questions</a></li>
         </ul>
-      </nav>
-      <div>
-        <h2 class="footer-titre">Nous écrire</h2>
-        <ul>
+        <ul class="pied-liens pied-petits">
           <li><a href="mailto:contact@meranto-studio.com">contact@meranto-studio.com</a></li>
-          <li><a href="contact.html">Formulaire de demande</a></li>
-          <li class="footer-note">Réponse sous 24 heures ouvrées</li>
-        </ul>
-      </div>
-      <nav aria-label="Informations légales">
-        <h2 class="footer-titre">Informations</h2>
-        <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="accessibilite.html">Accessibilité</a></li>
@@ -283,14 +219,10 @@
         </ul>
       </nav>
     </div>
-    <div class="container footer-bas">
-      <p>© Meranto Studio</p>
-      <p>Aucun cookie, aucun suivi des visites, <a href="confidentialite.html#audience">en savoir plus</a>.</p>
-    </div>
   </footer>
 
   <script src="assets/js/config.js?v=318bf4c0" defer></script>
-  <script src="assets/js/app.js?v=507205bb" defer></script>
+  <script src="assets/js/app.js?v=c7588f37" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
   <script src="assets/js/etoile3d.js?v=e716a773" defer></script>
   <script src="assets/js/mue.js?v=e295e996" defer></script>

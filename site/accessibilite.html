@@ -18,7 +18,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Qu'est-ce qui vous fait perdre du temps ? Les quatre activités de Meranto Studio : HarmoVet, assistant compte rendu, outil sur mesure, site web">
+  <meta property="og:image:alt" content="Le désordre, on s'en occupe. Logiciels, outils sur mesure et sites web, Meranto Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -29,10 +29,10 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
-  <link rel="stylesheet" href="assets/css/styles.css?v=f7e49f4e">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1f5e7df8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7e5efeac">
   
-  <script src="assets/js/preferences.js?v=f85eefb0"></script>
+  <script src="assets/js/preferences.js?v=316139b7"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Accessibilité","item":"https://meranto-studio.com/accessibilite.html"}]}</script>
 </head>
 <body>
@@ -48,17 +48,13 @@
       </button>
       <nav class="main-nav" id="menuPrincipal" aria-label="Navigation principale">
         <a href="harmovet.html" data-nav="harmovet">HarmoVet</a>
-        <a href="assistant-compte-rendu.html" data-nav="assistant">Compte rendu</a>
+        <a href="assistant-compte-rendu.html" data-nav="assistant">Assistant</a>
         <a href="sur-mesure.html" data-nav="surmesure">Sur mesure</a>
         <a href="offres.html" data-nav="sites">Sites web</a>
         <a href="tarifs.html" data-nav="tarifs">Tarifs</a>
         <a href="contact.html" class="nav-cta" data-nav="contact">Nous écrire</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Changer de thème" title="Changer de thème">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
-        </button>
         <button class="icon-button access-bouton" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Adapter l'affichage" title="Adapter l'affichage">
           <span class="access-aa" aria-hidden="true">Aa</span><span class="access-compte" id="accessCompte" hidden></span>
         </button>
@@ -118,7 +114,6 @@
 
   <main id="contenu">
 <section class="page-tete container" aria-labelledby="titrePage">
-      <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Accessibilité</p>
       <h1 id="titrePage">Accessibilité</h1>
       <p class="hero-lead">Un site utilisable par tous : ce que nous avons prévu, et comment nous signaler un problème.</p>
     </section>
@@ -129,9 +124,9 @@
         <li>Navigation complète au clavier, avec un repère visible sur l'élément actif.</li>
         <li>Lien « Aller au contenu principal » en haut de chaque page.</li>
         <li>Couleurs choisies pour des contrastes suffisants, en thème clair comme en thème sombre.</li>
-        <li>Panneau « Accessibilité » : texte jusqu'à 200 % (la mise en page s'adapte), contraste renforcé, espacement du texte, animations réduites.</li>
+        <li>Panneau « Adapter l'affichage » (bouton « Aa ») : texte jusqu'à 200 %, thème clair ou sombre, contraste renforcé, texte aéré, lettres plus simples, animations coupées.</li>
         <li>Images décrites, titres hiérarchisés, formulaire avec des messages d'erreur explicites.</li>
-        <li>Respect du réglage « réduire les animations » de votre appareil.</li>
+        <li>Respect du réglage « réduire les animations » de votre appareil : la scène 3D de l'accueil devient une suite d'images fixes.</li>
       </ul>
       <h2>Un problème ?</h2>
       <p>Si un contenu vous est inaccessible, écrivez-nous à <a href="mailto:contact@meranto-studio.com">contact@meranto-studio.com</a> : nous vous répondons par écrit et vous transmettons l'information sous une autre forme.</p>
@@ -139,44 +134,25 @@
 
   </main>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-marque">
+    <div class="container pied">
+      <a class="pied-marque" href="./" aria-label="Meranto Studio, accueil">
         <img src="assets/logos/logo-horizontal-fond-sombre.svg" class="logo logo-dark" alt="Meranto Studio" width="170" height="50" loading="lazy">
         <img src="assets/logos/logo-horizontal-fond-clair.svg" class="logo logo-light" alt="Meranto Studio" width="170" height="50" loading="lazy">
-        <p>Des logiciels et des sites, pour les cliniques vétérinaires et les petites entreprises. Tout se fait par écrit.</p>
-      </div>
-      <nav aria-label="Logiciels">
-        <h2 class="footer-titre">Logiciels</h2>
-        <ul>
+      </a>
+      <nav aria-label="Toutes les pages">
+        <ul class="pied-liens">
           <li><a href="harmovet.html">HarmoVet</a></li>
-          <li><a href="demo-harmovet.html">Démo d'HarmoVet</a></li>
-          <li><a href="assistant-compte-rendu.html">Assistant compte rendu</a></li>
+          <li><a href="assistant-compte-rendu.html">Assistant</a></li>
           <li><a href="sur-mesure.html">Sur mesure</a></li>
-          <li><a href="tarifs.html">Tarifs</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Sites web">
-        <h2 class="footer-titre">Sites web</h2>
-        <ul>
-          <li><a href="offres.html">Formules</a></li>
-          <li><a href="methode.html">Méthode</a></li>
+          <li><a href="offres.html">Sites web</a></li>
           <li><a href="exemple.html">Réalisation</a></li>
-          <li><a href="site-web-veterinaire.html">Cliniques vétérinaires</a></li>
+          <li><a href="site-web-veterinaire.html">Sites de cliniques</a></li>
           <li><a href="tester-mon-site.html">Tester mon site</a></li>
-          <li><a href="faq.html">Questions fréquentes</a></li>
+          <li><a href="tarifs.html">Tarifs</a></li>
+          <li><a href="faq.html">Questions</a></li>
         </ul>
-      </nav>
-      <div>
-        <h2 class="footer-titre">Nous écrire</h2>
-        <ul>
+        <ul class="pied-liens pied-petits">
           <li><a href="mailto:contact@meranto-studio.com">contact@meranto-studio.com</a></li>
-          <li><a href="contact.html">Formulaire de demande</a></li>
-          <li class="footer-note">Réponse sous 24 heures ouvrées</li>
-        </ul>
-      </div>
-      <nav aria-label="Informations légales">
-        <h2 class="footer-titre">Informations</h2>
-        <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="accessibilite.html">Accessibilité</a></li>
@@ -184,14 +160,10 @@
         </ul>
       </nav>
     </div>
-    <div class="container footer-bas">
-      <p>© Meranto Studio</p>
-      <p>Aucun cookie, aucun suivi des visites, <a href="confidentialite.html#audience">en savoir plus</a>.</p>
-    </div>
   </footer>
 
   <script src="assets/js/config.js?v=318bf4c0" defer></script>
-  <script src="assets/js/app.js?v=507205bb" defer></script>
+  <script src="assets/js/app.js?v=c7588f37" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
   
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>

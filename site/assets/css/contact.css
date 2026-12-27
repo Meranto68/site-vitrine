@@ -1,0 +1,108 @@
+/* Page « Nous écrire » : à gauche ce qui se passe ensuite, à droite le formulaire. */
+
+.contact-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; gap: 2.4rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.4rem, 5vw, 4.6rem) 2rem; }
+.contact-mots { position: sticky; top: 7.5rem; }
+.contact-suite { display: grid; gap: 1rem; padding: 0; margin: 2.2rem 0 0; list-style: none; }
+.contact-suite li { padding-left: 1.2rem; border-left: 4px solid var(--brand-cyan); line-height: 1.4; }
+.contact-suite li:last-child { border-color: var(--brand-teal); }
+.contact-suite strong { display: block; font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -.02em; }
+.contact-suite span { color: var(--muted); }
+.contact-mots > .contact-mail { margin-top: 2rem; font-size: 1.05rem; }
+.contact-donnees { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.contact-donnees p { max-width: 52rem; margin: 0; }
+
+/* ---------- Formulaire ---------- */
+
+.formulaire {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.champ { display: flex; flex-direction: column; gap: .4rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.champ-large { grid-column: 1 / -1; }
+
+.champ label,
+.champ legend { padding: 0; font-weight: 700; }
+
+.requis { color: var(--muted); font-size: .82rem; font-weight: 500; }
+
+.champ input[type="text"],
+.champ input[type="email"],
+.champ input[type="url"],
+.champ textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: .75rem .95rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.champ input::placeholder,
+.champ textarea::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
+.champ textarea { resize: vertical; }
+
+.champ input:focus-visible,
+.champ textarea:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 35%, transparent);
+}
+
+.champ [aria-invalid="true"] { border-color: var(--error); }
+.champ-repris { margin: 0; color: var(--accent-text); font-size: .95rem; font-weight: 600; }
+.champ-aide { margin: 0; color: var(--muted); font-size: .9rem; }
+.champ-erreur { margin: 0; color: var(--error); font-size: .92rem; font-weight: 600; }
+.choix { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+
+.choix label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .4rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.choix input { accent-color: var(--action); }
+.choix label:has(input:checked) { border-color: var(--action); background: color-mix(in srgb, var(--action) 12%, transparent); }
+.choix label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.consentement { align-items: flex-start; font-weight: 500; }
+.consentement input { margin-top: .25rem; }
+.champ-piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.formulaire-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+
+.formulaire-retour {
+  grid-column: 1 / -1;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--live-soft);
+  color: var(--ink);
+}
+
+.formulaire-retour.erreur { background: color-mix(in srgb, var(--error) 14%, transparent); }
+.formulaire-retour strong { display: block; font-size: 1.1rem; }
+.formulaire-retour p { margin: .3rem 0 0; }
+
+@container page (width <= 61.25rem) {
+  .contact-grille { grid-template-columns: minmax(0, 1fr); }
+  .contact-mots { position: static; }
+}
+
+@container page (width <= 43.75rem) {
+  .formulaire { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container page (width <= 17rem) {
+  .formulaire { padding-inline: 1rem; }
+}

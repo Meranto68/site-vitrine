@@ -1,0 +1,232 @@
+/* Page Sites web : les deux formules et leur pile de pages, le tableau replié, les dates calculées. */
+
+.formules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+
+.formule {
+  --plein: var(--surface);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: .3rem 1rem;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  border-radius: 28px;
+  background: var(--plein);
+  box-shadow: inset 0 0 0 1px var(--line), 0 .6rem 0 color-mix(in srgb, var(--plein) 80%, #4A5E8C), 0 2.4rem 3rem -1.6rem rgb(8 14 36 / 40%);
+}
+
+.formule > * { grid-column: 1; margin: 0; }
+.formule-b { --plein: var(--cobalt); color: #fff; box-shadow: 0 .6rem 0 color-mix(in srgb, var(--plein) 70%, #000), 0 2.4rem 3rem -1.6rem rgb(8 14 36 / 50%); }
+.formule h3 { font-size: 1.35rem; }
+.formule p { font-size: 1.1rem; }
+.formule .formule-delai { margin: .4rem 0 .6rem; font-weight: 600; }
+.formule-delai b { display: block; margin-bottom: .5rem; font-family: var(--font-display); font-size: clamp(3.2rem, 6.4vw, 5.4rem); line-height: .92; letter-spacing: -.055em; white-space: nowrap; }
+.formule .button { justify-self: start; margin-top: 1.4rem; background: var(--action); color: var(--action-text); }
+.formule-b .button { background: #fff; color: #0A1A3F; }
+.formule-b :focus-visible { outline-color: #fff; }
+.formules + .a-cote { margin-top: 2.6rem; }
+
+/* Pile de feuilles : chaque feuille est soulevée d'un cran, puis la pile est inclinée en perspective. */
+.pile {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  position: relative;
+  align-self: center;
+  width: clamp(6.5rem, 12vw, 11rem);
+  aspect-ratio: 1;
+  perspective: 640px;
+}
+
+.pile > span {
+  --i: 0;
+
+  position: absolute;
+  inset: 48% 14% 3%;
+  border-radius: .4rem;
+  background: color-mix(in srgb, var(--brand-sky) calc(10% + var(--i) * 3%), var(--surface-soft));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-cyan) 40%, transparent);
+  transform: rotateX(58deg) rotateZ(-38deg) translateZ(calc(var(--i) * .5rem));
+}
+
+.pile > span:nth-child(2) { --i: 1; }
+.pile > span:nth-child(3) { --i: 2; }
+.pile > span:nth-child(4) { --i: 3; }
+.pile > span:nth-child(5) { --i: 4; }
+.pile > span:nth-child(6) { --i: 5; }
+.pile > span:nth-child(7) { --i: 6; }
+.pile > span:nth-child(8) { --i: 7; }
+.pile > span:nth-child(9) { --i: 8; }
+.pile > span:nth-child(10) { --i: 9; }
+
+/* La feuille du dessus : une page de site en miniature (titre, deux lignes de texte, bouton). */
+.pile > span:last-child {
+  background:
+    linear-gradient(90deg, var(--brand-blue), var(--brand-teal)) 14% 18% / 48% 11% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--muted) 45%, transparent) 0 0) 14% 44% / 72% 7% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--muted) 45%, transparent) 0 0) 14% 58% / 56% 7% no-repeat,
+    linear-gradient(var(--action) 0 0) 14% 84% / 32% 13% no-repeat,
+    var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-cyan) 60%, transparent);
+}
+
+.formule-b .pile > span { background: color-mix(in srgb, #fff calc(62% + var(--i) * 3%), var(--brand-sky)); }
+.formule-b .pile > span:last-child { --surface: #fff; --muted: #46557A; --action: #2159E6; }
+
+.deplis { margin-top: clamp(2rem, 4vw, 3rem); }
+.liste-options { display: grid; gap: .7rem; padding: 0; margin: 0; list-style: none; }
+.liste-options strong { color: var(--ink); }
+
+/* ---------- Le tableau, ligne par ligne ---------- */
+
+.comparatif-cadre {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.comparatif {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1rem;
+}
+
+.comparatif th,
+.comparatif td {
+  padding: .95rem 1.3rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparatif tbody th[scope="row"],
+.comparatif thead td,
+.comparatif tfoot td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 34%;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.comparatif thead th { padding-top: 1.5rem; vertical-align: bottom; }
+.comparatif thead th > span { display: block; }
+.comparatif-nom { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; }
+.comparatif .mise { background: color-mix(in srgb, var(--live) 7%, var(--surface)); }
+.comparatif thead th.mise { box-shadow: inset 0 3px 0 var(--live); }
+
+.comparatif tr.groupe th {
+  padding-block: .55rem;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.comparatif tfoot td { border-bottom: 0; padding-block: 1.3rem; }
+.comparatif tfoot .button { width: 100%; }
+
+.oui,
+.option { display: inline-flex; align-items: flex-start; gap: .45rem; }
+
+.precision { display: block; margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+
+.oui::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  margin-top: .22em;
+  border-radius: 50%;
+  background: var(--live) var(--coche) center / 80% no-repeat;
+}
+
+.option { color: var(--muted); }
+
+.option::before {
+  content: "+";
+  flex: 0 0 auto;
+  margin-top: .22em;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  font-size: .85rem;
+  line-height: 1;
+}
+
+
+/* ---------- Les dates ---------- */
+
+#datesTitre { max-width: 21ch; }
+.dates-choix { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.5rem; }
+.dates-choix[hidden] { display: none; }
+.dates-choix fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
+.dates-rythme { flex: 1 1 min(100%, 20rem); min-width: 0; max-width: 34rem; font-weight: 600; }
+.dates-rythme span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.dates-rythme input { flex: 1 1 8rem; min-width: 0; min-height: 44px; accent-color: var(--action); cursor: pointer; }
+.dates-rythme output { min-width: 8.4rem; font-variant-numeric: tabular-nums; }
+.dates-choix + .etapes { margin-top: 2.6rem; }
+#dates .note { margin: 2rem 0 0; font-size: 1rem; }
+
+@container page (width <= 61.25rem) {
+  .formules { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+}
+
+@container page (width <= 43.75rem) {
+  /* Le tableau des formules : chaque ligne devient une fiche, A et B côte à côte, sans défilement horizontal. */
+  .comparatif-cadre { overflow: visible; }
+
+  .comparatif,
+  .comparatif tbody,
+  .comparatif tfoot { display: block; min-width: 0; }
+
+  .comparatif thead { display: none; }
+  .comparatif tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .comparatif tbody th[scope="row"] { grid-column: 1 / -1; position: static; width: auto; padding: 1rem 1.1rem .15rem; border-bottom: 0; background: none; }
+  .comparatif tr.groupe th { grid-column: 1 / -1; }
+  .comparatif tbody td { padding: .4rem 1.1rem .95rem; }
+  .comparatif tbody td::before { content: "Formule A"; display: block; margin-bottom: .1rem; color: var(--accent-text); font-size: .78rem; font-weight: 700; }
+  .comparatif tbody td.mise::before { content: "Formule B"; }
+  .comparatif tfoot td:first-child { display: none; }
+  .comparatif tfoot td { padding: 1rem .6rem; }
+  .comparatif tfoot .button { padding-inline: .7rem; }
+  .formule .pile { width: 6rem; }
+  .formule .button { grid-column: 1 / -1; justify-self: stretch; }
+}
+
+@container page (width <= 24rem) {
+  .formule .pile { display: none; }
+}
+
+@container page (width <= 17rem) {
+  .comparatif tr { grid-template-columns: 1fr; }
+  .formule-delai b { font-size: 2.2rem; }
+}
+
+/* Sur grand écran, l'en-tête du tableau des formules reste visible pendant le défilement. */
+@container page (width > 43.75rem) {
+  .comparatif-cadre { overflow: visible; }
+
+  .comparatif thead th,
+  .comparatif thead td {
+    position: sticky;
+    top: 4.75rem;
+    z-index: 2;
+    background: var(--surface);
+    border-bottom: 2px solid var(--line);
+  }
+
+  .comparatif thead th.mise { background: color-mix(in srgb, var(--live) 7%, var(--surface)); }
+  .comparatif thead td:first-child { border-top-left-radius: var(--radius-lg); }
+  .comparatif thead th:last-child { border-top-right-radius: var(--radius-lg); }
+}
+
+:root[data-contrast="high"] .formule { border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: none; }
+:root[data-contrast="high"] .formule .button { background: var(--action); color: var(--action-text); }
+:root[data-contrast="high"] .formule :focus-visible { outline-color: var(--focus); }

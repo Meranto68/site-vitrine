@@ -1,173 +1,93 @@
-<!--meta {"titre": "HarmoVet, logiciel de planning pour clinique vétérinaire", "description": "Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.", "nav": "harmovet", "faq": true, "service": "HarmoVet, logiciel de gestion d'équipe pour cliniques vétérinaires", "styles": ["atelier.css", "demo.css", "produits.css"], "scripts": ["demo.js", "calcul.js"], "fil": "HarmoVet", "logiciel": "harmovet"} -->
-    <section class="plein plein-corail produit-tete tete-harmovet" aria-labelledby="titrePage">
-      <div class="container">
-        <p class="produit-logo"><img src="assets/img/logiciels/harmovet-blanc.svg" alt="HarmoVet" width="371" height="96"></p>
-        <div class="produit-tete-grille">
-          <h1 id="titrePage">Qui travaille mardi ?</h1>
-          <div>
-            <p>Toute l'équipe a la réponse dans sa poche. HarmoVet est l'application d'équipe des cliniques vétérinaires : elle remplace le tableur du planning, les congés sur papier et le classeur de procédures.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="demo-harmovet.html">Ouvrir la démo en grand</a>
-              <a class="button button-secondary" href="#tarifs">Voir les tarifs</a>
-            </div>
-          </div>
+<!--meta {"titre": "HarmoVet, logiciel de planning pour clinique vétérinaire", "description": "Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.", "nav": "harmovet", "service": "HarmoVet, logiciel de gestion d'équipe pour cliniques vétérinaires", "styles": ["pages.css", "demo.css"], "scripts": ["demo.js", "calcul.js"], "fil": "HarmoVet", "logiciel": "harmovet", "fin": {"titre": "Dites-nous combien vous êtes.", "texte": "Une personne vous répond par écrit, sous 24 heures ouvrées.", "lien": "contact.html?sujet=harmovet", "bouton": "Nous écrire"}} -->
+    <section class="tete tete-corail" aria-labelledby="titrePage">
+      <div class="container tete-demo">
+        <div>
+          <img class="tete-logo" src="assets/img/logiciels/harmovet-blanc.svg" alt="HarmoVet" width="371" height="96">
+          <h1 id="titrePage">Le planning de la clinique, et tout le reste.</h1>
         </div>
+        <p>Voici l'appli, la vraie. Cliquez partout : sans compte, et rien n'est enregistré.</p>
       </div>
     </section>
 
-    <section class="demo-accroche" id="demo" aria-labelledby="demoTitre">
+    <section class="demo-accroche" id="demo" aria-label="Démo d'HarmoVet">
       <div class="container">
-        <div class="demo-invite">
-          <h2 id="demoTitre">Ceci n'est pas une image, c'est l'appli.</h2>
-          <p>Passez d'une formule à l'autre et cliquez partout. Sans compte, et rien n'est enregistré.</p>
-        </div>
         {{demo}}
-        <p class="note">La vraie application, avec une clinique, une équipe et des produits imaginaires.</p>
-      </div>
-    </section>
-
-    <section class="section container naissance" aria-labelledby="naissanceTitre">
-      <div class="naissance-texte">
-        <h2 id="naissanceTitre">Il y avait un tableur pour tout.</h2>
-        <p>Ma conjointe devenait responsable dans une clinique vétérinaire. Elle avait fait un tableur pour chaque sujet : le planning, les tâches, les objectifs.</p>
-        <p>Tout suivre était compliqué, pour elle comme pour ses collaborateurs. J'ai créé HarmoVet pour que tout soit au même endroit, et que chacun y trouve ce qui le concerne.</p>
-        <p class="naissance-qui">Nicolas, Meranto Studio</p>
-      </div>
-      <div class="naissance-image" aria-hidden="true">
-        <div class="feuille"><b>Planning</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="feuille"><b>Tâches</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="feuille"><b>Objectifs</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="reuni"><img src="assets/img/logiciels/harmovet-blanc.svg" alt="" width="371" height="96"><span>Planning</span><span>Tâches</span><span>Objectifs</span></div>
-      </div>
-    </section>
-
-    <section class="section container" aria-labelledby="journeeTitre">
-      <h2 id="journeeTitre" class="titre-large">Une journée où personne ne cherche Claire</h2>
-      <ol class="journee">
-        <li><time datetime="07:50">7 h 50</time><p>Léa regarde son téléphone avant de partir. Elle est en chirurgie, pas à l'accueil.</p>
-          <div class="bout bout-chir" aria-hidden="true"><b>Aujourd'hui</b>Chirurgie<span>8h–12h, 14h–18h</span></div></li>
-        <li><time datetime="10:15">10 h 15</time><p>Hugo demande son vendredi entre deux clients. Pas de papier à faire signer.</p>
-          <div class="bout" aria-hidden="true"><b>Demande envoyée</b>Vendredi, congés payés<span>Solde calculé tout seul</span></div></li>
-        <li><time datetime="12:40">12 h 40</time><p>Claire, la responsable, valide depuis sa pause. Le planning se met à jour sans elle.</p>
-          <div class="bout bout-ok" aria-hidden="true"><b>Validée</b>Hugo, vendredi<span>Inscrit dans le planning</span></div></li>
-        <li><time datetime="16:05">16 h 05</time><p>Trois doses de vaccin périment ce mois-ci. On les utilise d'abord, au lieu de les jeter.</p>
-          <div class="bout bout-alerte" aria-hidden="true"><b>Périme bientôt</b>Vaccin chien<span>3 en stock</span></div></li>
-        <li><time datetime="19:10">19 h 10</time><p>Nora ferme la clinique pour la première fois. La procédure lui dit quoi faire, dans l'ordre.</p>
-          <div class="bout" aria-hidden="true"><b>Fermer la clinique</b>4. Basculer le téléphone<span>Sur le numéro de garde</span></div></li>
-      </ol>
-      <p class="note">Une journée imaginée, avec l'équipe de la démo.</p>
-    </section>
-
-    <section class="section section-contraste" id="modules" aria-labelledby="modulesTitre">
-      <div class="container">
-        <header class="tete-section">
-          <h2 id="modulesTitre">Les 22 modules</h2>
-          <p>Neuf dans la formule Essentiel, tous dans la formule Clinique. Vous masquez ceux dont vous ne vous servez pas.</p>
-        </header>
-        <div class="modules">
-          <div>
-            <h3>Dans les deux formules</h3>
-            <p><strong>Planning</strong>, avec semaines types et impression. <strong>Hospit</strong>, soins du week-end compris. <strong>Congés et absences</strong>, soldes et crédit mensuel. <strong>Heures supp et récup</strong>. <strong>Tâches</strong>, récurrentes ou confiées. <strong>Objectifs</strong> et leurs étapes. <strong>Statistiques</strong>, export Excel et PDF. <strong>Messages</strong> entre collègues. <strong>Anniversaires</strong>, sans jamais afficher l'âge.</p>
-          </div>
-          <div>
-            <h3>En plus avec Clinique</h3>
-            <p><strong>Pharmacie</strong>, péremptions, retraits et pertes en euros. <strong>Pharmacie humaine</strong>. <strong>Stock</strong> des consommables. <strong>Procédures</strong>, validées puis imprimées. <strong>Réclamations clients</strong>. <strong>Incidents</strong>, registre confidentiel. <strong>Réunions et entretiens</strong>. <strong>Demandes de 1:1</strong>. <strong>Humeur du jour</strong>, coupée au départ. <strong>Réseaux sociaux</strong>. <strong>Boîte à idées</strong>. <strong>Recrutement</strong>. <strong>Stagiaires</strong>.</p>
-          </div>
-        </div>
       </div>
     </section>
 
     <section class="section container" id="tarifs" aria-labelledby="tarifsTitre">
-      <header class="tete-section">
-        <h2 id="tarifsTitre">Votre prix, maintenant</h2>
-        <p>Cinq utilisateurs sont compris. Au-delà, chaque groupe de cinq ajoute 10 € par mois. Prix TTC.</p>
-      </header>
-        <form class="calcul" data-calcul="harmovet">
-          <div class="calcul-choix">
-            <fieldset>
-              <legend>Quelle formule ?</legend>
-              <div class="calcul-options">
-                <label><input type="radio" name="formule" value="essentiel"><strong>Essentiel, 49 €</strong><small>Planning, hospit, congés, heures, tâches, objectifs, statistiques, messages.</small></label>
-                <label><input type="radio" name="formule" value="clinique" checked><strong>Clinique, 89 €</strong><small>Les 22 modules : pharmacie, procédures, réunions, recrutement et le reste.</small></label>
-              </div>
-            </fieldset>
-            <div>
-              <label class="calcul-question" for="nbPersonnes">Combien êtes-vous ?</label>
-              <div class="compteur">
-                <button type="button" data-pas="-1" aria-label="Une personne de moins">−</button>
-                <input id="nbPersonnes" name="nombre" type="number" inputmode="numeric" min="1" max="60" value="12">
-                <button type="button" data-pas="1" aria-label="Une personne de plus">+</button>
-              </div>
-              <ul class="equipe" aria-hidden="true"></ul>
+      <h2 id="tarifsTitre" class="grand">Prenez ce qu'il vous faut.</h2>
+      <form class="calcul" data-calcul="harmovet">
+        <div>
+          <fieldset>
+            <legend class="visually-hidden">Formule</legend>
+            <div class="deux-choix">
+              <label><input type="radio" name="formule" value="essentiel"><span>Essentiel<small>9 modules</small></span></label>
+              <label><input type="radio" name="formule" value="clinique" checked><span>Clinique<small>22 modules</small></span></label>
             </div>
-          </div>
-          <div class="calcul-total" aria-live="polite">
-            <p class="calcul-somme" data-somme>109 €</p>
-            <p class="calcul-unite">TTC par mois, pour la clinique</p>
-            <ul class="calcul-lignes" data-lignes>
-              <li><span>Formule Clinique, 5 utilisateurs compris</span><b>89 €</b></li>
-              <li><span>7 personnes de plus : 2 groupes de 5</span><b>20 €</b></li>
-            </ul>
-            <p class="calcul-note" data-note>La formule payée à l'année coûte 890 € au lieu de 1 068 €.</p>
-            <a class="button button-primary" href="contact.html?sujet=harmovet">Demander HarmoVet</a>
-          </div>
-        </form>
-        <dl class="affiche affiche-plus">
-          <div><dt>Mise en place <span>Installation de votre clinique et import de l'équipe</span></dt><dd>300 € <small>une fois</small></dd></div>
-          <div><dt>À vos couleurs <span>Votre logo et vos couleurs dans l'appli, en option</span></dt><dd>200 € <small>une fois</small></dd></div>
-          <div><dt>Plusieurs cliniques <span>Prix dégressif selon le nombre de sites</span></dt><dd>sur devis</dd></div>
-        </dl>
-    </section>
-
-    <section class="section container" aria-labelledby="questionsTitre">
-      <div class="faq faq-produit">
-        <h2 id="questionsTitre">Questions fréquentes</h2>
-        <details>
-          <summary>HarmoVet, c'est quoi exactement ?</summary>
-          <div><p>Une application en ligne pour gérer l'équipe d'une clinique vétérinaire : planning, congés, heures supplémentaires, pharmacie, procédures, tâches et messages, soit 22 modules. Elle est née dans une clinique vétérinaire d'Alsace, qui s'en sert. Meranto Studio la développe et l'installe.</p></div>
-        </details>
-        <details>
-          <summary>Combien coûte HarmoVet ?</summary>
-          <div><p>49 € TTC par mois en formule Essentiel, 89 € en formule Clinique, avec cinq utilisateurs compris. Chaque groupe de cinq personnes en plus coûte 10 € par mois. La mise en place coûte 300 €, une seule fois. Exemple : une clinique de 12 personnes en formule Clinique paie 109 € par mois.</p></div>
-        </details>
-        <details>
-          <summary>Peut-on l'essayer avant ?</summary>
-          <div><p>Oui, tout de suite et sans compte : la <a href="demo-harmovet.html">démo</a> s'ouvre dans votre navigateur avec une clinique imaginaire. C'est la vraie application, dans la formule de votre choix : Essentiel ou Clinique. Seuls les e-mails et les notifications n'y partent pas.</p></div>
-        </details>
-        <details>
-          <summary>Qui voit les données de ma clinique ?</summary>
-          <div><p>Seuls les comptes de votre clinique. Chaque clinique a son propre espace, avec ses comptes, sa base de données et ses règles d'accès : rien n'est partagé entre deux clientes. Les données de votre équipe vous appartiennent.</p></div>
-        </details>
-        <details>
-          <summary>Où sont hébergées les données ?</summary>
-          <div><p>La base de données de votre clinique est hébergée à Paris, chez Google Cloud (Firebase). La connexion aux comptes passe par le service de connexion de Google, qui peut traiter ces informations hors d'Europe : c'est précisé dans votre contrat.</p></div>
-        </details>
-        <details>
-          <summary>Faut-il installer quelque chose ?</summary>
-          <div><p>Non. HarmoVet s'ouvre dans le navigateur, sur ordinateur, tablette ou téléphone. Sur téléphone, il s'ajoute à l'écran d'accueil comme une application.</p></div>
-        </details>
-        <details>
-          <summary>HarmoVet remplace-t-il mon logiciel vétérinaire ?</summary>
-          <div><p>Non. Les dossiers des animaux, les rendez-vous et la facturation restent dans votre logiciel métier. HarmoVet s'occupe de l'équipe et du fonctionnement de la clinique.</p></div>
-        </details>
-        <details>
-          <summary>Comment compter les utilisateurs ?</summary>
-          <div><p>Un utilisateur est une personne qui a un compte dans HarmoVet. Cinq sont compris ; au-delà, chaque groupe de cinq coûte 10 € par mois. Avec 6 à 10 personnes, vous payez donc 10 € de plus, avec 11 à 15 personnes, 20 € de plus.</p></div>
-        </details>
-        <details>
-          <summary>Puis-je changer de formule ?</summary>
-          <div><p>Oui. Le passage d'Essentiel à Clinique ajoute les modules sans rien perdre de ce qui existe déjà.</p></div>
-        </details>
-      </div>
-    </section>
-
-    <section class="fin" aria-labelledby="appelTitre">
-      <div class="container">
-        <h2 id="appelTitre">Dites-nous combien vous êtes.</h2>
-        <p>Et ce qui vous fait perdre du temps aujourd'hui. Réponse écrite sous 24 heures ouvrées.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="contact.html?sujet=harmovet">Nous écrire</a>
-          <a class="button button-secondary" href="demo-harmovet.html">Reprendre la démo</a>
+          </fieldset>
+          <ul class="modules" aria-label="Les modules : les neuf premiers dans les deux formules, les treize suivants avec Clinique">
+            <li>Planning</li>
+            <li>Hospit</li>
+            <li>Congés et absences</li>
+            <li>Heures supp et récup</li>
+            <li>Tâches</li>
+            <li>Objectifs</li>
+            <li>Statistiques</li>
+            <li>Messages</li>
+            <li>Anniversaires</li>
+            <li class="en-plus">Pharmacie</li>
+            <li class="en-plus">Pharmacie humaine</li>
+            <li class="en-plus">Stock</li>
+            <li class="en-plus">Procédures</li>
+            <li class="en-plus">Réclamations clients</li>
+            <li class="en-plus">Incidents</li>
+            <li class="en-plus">Réunions et entretiens</li>
+            <li class="en-plus">Demandes de 1:1</li>
+            <li class="en-plus">Humeur du jour</li>
+            <li class="en-plus">Réseaux sociaux</li>
+            <li class="en-plus">Boîte à idées</li>
+            <li class="en-plus">Recrutement</li>
+            <li class="en-plus">Stagiaires</li>
+          </ul>
         </div>
-      </div>
+        <div class="calcul-total">
+          <label class="calcul-question" for="nbPersonnes">Combien êtes-vous ?</label>
+          <div class="compteur">
+            <button type="button" data-pas="-1" aria-label="Une personne de moins">−</button>
+            <input id="nbPersonnes" name="nombre" type="number" inputmode="numeric" min="1" max="60" value="12">
+            <button type="button" data-pas="1" aria-label="Une personne de plus">+</button>
+          </div>
+          <div aria-live="polite">
+            <p class="calcul-somme" data-somme>109 €</p>
+            <p class="calcul-unite">TTC par mois, pour toute la clinique</p>
+          </div>
+          <p class="calcul-note">Cinq utilisateurs compris, puis 10 € par groupe de cinq.</p>
+          <a class="button" href="contact.html?sujet=harmovet">Demander HarmoVet</a>
+        </div>
+      </form>
+      <p class="a-cote">Mise en place : 300 €, une seule fois. À l'année, Clinique passe à 890 € au lieu de 1 068 €. À vos couleurs : 200 €, en option. Plusieurs cliniques : sur devis.</p>
+    </section>
+
+    <section class="section container" aria-label="D'où vient HarmoVet">
+      <figure class="mot">
+        <blockquote><p>Ma conjointe devenait responsable dans une clinique, avec un tableur par sujet. J'en ai fait une seule appli.</p></blockquote>
+        <figcaption>Nicolas, Meranto Studio</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container questions-page" aria-label="Questions fréquentes">
+      <details class="deplier">
+        <summary>Qui voit les données de ma clinique ?</summary>
+        <div><p>Seuls les comptes de votre clinique. Chaque clinique a son propre espace, avec sa base de données à Paris, et vos données vous appartiennent.</p></div>
+      </details>
+      <details class="deplier">
+        <summary>Faut-il installer quelque chose ?</summary>
+        <div><p>Non. HarmoVet s'ouvre dans le navigateur, sur ordinateur, tablette ou téléphone.</p></div>
+      </details>
+      <details class="deplier">
+        <summary>Remplace-t-il mon logiciel vétérinaire ?</summary>
+        <div><p>Non. Les dossiers des animaux et la facturation restent dans votre logiciel. HarmoVet s'occupe de l'équipe et de la vie de la clinique.</p></div>
+      </details>
+      <p class="plus-loin"><a class="lien-fort" href="faq.html#harmovet">Toutes les questions sur HarmoVet</a></p>
     </section>

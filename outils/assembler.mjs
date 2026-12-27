@@ -23,7 +23,7 @@ const URL_LOGO = `${URL_SITE}/assets/logos/icone-512.png`;
 const ID_ORGANISATION = `${URL_SITE}/#organisation`;
 // Image de partage par défaut (réseaux sociaux, messageries). Une page peut avoir la sienne : "image" et "imageAlt" dans son bloc meta.
 const IMAGE_DEFAUT = "assets/img/og-image.png";
-const IMAGE_DEFAUT_ALT = "Qu'est-ce qui vous fait perdre du temps ? Les quatre activités de Meranto Studio : HarmoVet, assistant compte rendu, outil sur mesure, site web";
+const IMAGE_DEFAUT_ALT = "Le désordre, on s'en occupe. Logiciels, outils sur mesure et sites web, Meranto Studio";
 
 /** Ajoute « ?v=empreinte » aux feuilles de style et scripts : après une mise à jour, les navigateurs
  *  rechargent les fichiers modifiés au lieu de garder l'ancienne version en cache (7 jours chez l'hébergeur). */
@@ -117,13 +117,9 @@ function donneesStructurees(meta, contenu, chemin, modifie) {
       publisher: { "@id": ID_ORGANISATION },
     });
   }
-  // Fil d'Ariane : repris du fil affiché en haut de la page (Accueil / Nom de la page).
-  // Les pages sans fil affiché donnent son nom dans leur bloc meta ("fil").
-  const fil = meta.fil ? [null, meta.fil] : contenu.match(/<p class="fil"><a href="\.\/">Accueil<\/a>([\s\S]*?)<\/p>/);
-  if (fil && meta.indexer !== false) {
-    const parents = [...fil[1].matchAll(/<a href="([\w-]+\.html)">([^<]+)<\/a>/g)].map((l) => ({ name: texte(l[2]), item: `${URL_SITE}/${l[1]}` }));
-    const nom = texte(fil[1]).split("/").pop().trim();
-    const etapes = [{ name: "Accueil", item: `${URL_SITE}/` }, ...parents, { name: nom, item: `${URL_SITE}/${chemin}` }];
+  // Fil d'Ariane, pour les moteurs seulement : le nom de la page ("fil") et, au besoin, sa page parente ("parent": ["HarmoVet", "harmovet.html"]).
+  if (meta.fil && meta.indexer !== false) {
+    const etapes = [{ name: "Accueil", item: `${URL_SITE}/` }, ...(meta.parent ? [{ name: meta.parent[0], item: `${URL_SITE}/${meta.parent[1]}` }] : []), { name: meta.fil, item: `${URL_SITE}/${chemin}` }];
     blocs.push({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -164,8 +160,22 @@ function donneesStructurees(meta, contenu, chemin, modifie) {
   return blocs.map((b) => `<script type="application/ld+json">${JSON.stringify(b).replace(/</g, "\\u003c")}</script>`).join("\n  ");
 }
 
-/** Espaces insécables du français (avant : ; ? ! » € % et après «), dans le texte seulement, jamais dans les balises ni les scripts. */
-const insecables = (html) => html.replace(/>[^<]+/g, (t) => t.replace(/ ([:;?!»€%])/g, "\u00a0$1").replace(/« /g, "«\u00a0"));
+/** Fin de page, la même partout : une phrase, un bouton, le clavier. Textes dans le bloc meta ("fin": {titre, texte, lien, bouton}). */
+const finDePage = (f) => `
+    <section class="fin" aria-labelledby="finTitre">
+      <div class="container fin-grille">
+        <div>
+          <h2 id="finTitre">${f.titre}</h2>
+          <p>${f.texte}</p>
+          <a class="button button-primary" href="${f.lien}">${f.bouton}</a>
+        </div>
+        <img src="assets/img/accueil/clavier.webp" alt="" width="1200" height="600" loading="lazy">
+      </div>
+    </section>
+`;
+
+/** Espaces insécables du français (avant : ; ? ! » € %, après « et dans « 1 068 »), dans le texte seulement, jamais dans les balises ni les scripts. */
+const insecables = (html) => html.replace(/>[^<]+/g, (t) => t.replace(/ ([:;?!»€%])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (\d{3})(?!\d)/g, "$1\u00a0$2"));
 
 const pages = [];
 for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.endsWith(".html")).sort()) {
@@ -177,7 +187,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
   const modifie = derniereModification(`src/pages/${fichier}`);
   // {{maj}} dans une page : la date de sa dernière modification, écrite en toutes lettres.
   const dateLongue = new Date(`${modifie ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const contenu = insecables(selonAppli(brut.slice(m[0].length)).replaceAll("{{maj}}", dateLongue).replace("{{demo}}", demo));
+  const contenu = insecables(selonAppli(brut.slice(m[0].length)).replaceAll("{{maj}}", dateLongue).replace("{{demo}}", demo) + (meta.fin ? finDePage(meta.fin) : ""));
   // Lien de la page courante dans le menu : aria-current="page".
   const enteteActif = entete.replace(new RegExp(`data-nav="${meta.nav ?? "aucun"}"`, "g"), `data-nav="${meta.nav}" aria-current="page"`);
   const chemin = fichier === "index.html" ? "" : fichier;
@@ -241,7 +251,7 @@ ${["harmovet.html", "demo-harmovet.html", "assistant-compte-rendu.html", "sur-me
 
 ## Sites web
 
-${["offres.html", "methode.html", "exemple.html", "site-web-veterinaire.html", "tester-mon-site.html", "faq.html"].map(lien).join("\n")}
+${["offres.html", "exemple.html", "site-web-veterinaire.html", "tester-mon-site.html", "faq.html"].map(lien).join("\n")}
 
 ## Contact
 

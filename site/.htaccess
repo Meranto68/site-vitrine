@@ -15,6 +15,7 @@ RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^([a-z0-9-]+)/?$ https://meranto-studio.com/$1.html [L,R=301]
 # Anciennes pages : ajouter une ligne ici quand une page change de nom.
 # RewriteRule ^ancienne-page\.html$ https://meranto-studio.com/nouvelle-page.html [L,R=301]
+RewriteRule ^methode(\.html)?/?$ https://meranto-studio.com/offres.html#dates [NE,L,R=301]
 
 AddCharset utf-8 .txt .xml .webmanifest
 

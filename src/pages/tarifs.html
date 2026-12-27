@@ -1,96 +1,21 @@
-<!--meta {"titre": "Tarifs TTC des logiciels et des sites · Meranto Studio", "description": "HarmoVet dès 49 € TTC par mois, assistant compte rendu à 29 € TTC par mois et par poste, sites web et outils sur mesure sur devis. Calculez votre prix.", "nav": "tarifs", "styles": ["atelier.css", "produits.css"], "scripts": ["calcul.js"]} -->
-    <section class="page-tete page-tete-large container" aria-labelledby="titrePage">
-      <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Tarifs</p>
-      <h1 id="titrePage">Les prix, affichés comme en salle d'attente.</h1>
-      <p class="hero-lead">Deux logiciels à prix fixe, TTC. Les sites et les outils sur mesure sont sur devis, parce que chacun est différent.</p>
-      <p class="maj">Prix à jour au {{maj}}.</p>
+<!--meta {"titre": "Tarifs TTC des logiciels et des sites · Meranto Studio", "description": "HarmoVet dès 49 € TTC par mois, assistant compte rendu à 29 € TTC par mois et par poste, sites web et outils sur mesure sur devis. Tous les prix sur une page.", "nav": "tarifs", "styles": ["pages.css", "tarifs.css"], "fil": "Tarifs", "fin": {"titre": "Un doute sur le prix ?", "texte": "Décrivez votre besoin. Réponse écrite sous 24 heures ouvrées, devis sous 48.", "lien": "contact.html", "bouton": "Nous écrire"}} -->
+    <section class="tete tete-seule container" aria-labelledby="titrePage">
+      <h1 id="titrePage">Les prix, comme en salle d'attente.</h1>
+      <p>Tout est TTC. Prix à jour au {{maj}}.</p>
     </section>
 
-    <section class="section container" id="harmovet" aria-labelledby="hvTitre">
-      <header class="tete-section tete-prix">
-        <h2 id="hvTitre">HarmoVet</h2>
-        <p>Pour toute l'équipe de la clinique. Cinq utilisateurs compris, puis 10 € par mois et par groupe de cinq. <a href="harmovet.html#demo">Essayer la démo</a></p>
-      </header>
-        <form class="calcul" data-calcul="harmovet">
-          <div class="calcul-choix">
-            <fieldset>
-              <legend>Quelle formule ?</legend>
-              <div class="calcul-options">
-                <label><input type="radio" name="formule" value="essentiel"><strong>Essentiel, 49 €</strong><small>Planning, hospit, congés, heures, tâches, objectifs, statistiques, messages.</small></label>
-                <label><input type="radio" name="formule" value="clinique" checked><strong>Clinique, 89 €</strong><small>Les 22 modules : pharmacie, procédures, réunions, recrutement et le reste.</small></label>
-              </div>
-            </fieldset>
-            <div>
-              <label class="calcul-question" for="nbPersonnes">Combien êtes-vous ?</label>
-              <div class="compteur">
-                <button type="button" data-pas="-1" aria-label="Une personne de moins">−</button>
-                <input id="nbPersonnes" name="nombre" type="number" inputmode="numeric" min="1" max="60" value="12">
-                <button type="button" data-pas="1" aria-label="Une personne de plus">+</button>
-              </div>
-              <ul class="equipe" aria-hidden="true"></ul>
-            </div>
-          </div>
-          <div class="calcul-total" aria-live="polite">
-            <p class="calcul-somme" data-somme>109 €</p>
-            <p class="calcul-unite">TTC par mois, pour la clinique</p>
-            <ul class="calcul-lignes" data-lignes>
-              <li><span>Formule Clinique, 5 utilisateurs compris</span><b>89 €</b></li>
-              <li><span>7 personnes de plus : 2 groupes de 5</span><b>20 €</b></li>
-            </ul>
-            <p class="calcul-note" data-note>La formule payée à l'année coûte 890 € au lieu de 1 068 €.</p>
-            <a class="button button-primary" href="contact.html?sujet=harmovet">Demander HarmoVet</a>
-          </div>
-        </form>
-        <dl class="affiche affiche-plus">
-          <div><dt>Mise en place <span>Installation de votre clinique et import de l'équipe</span></dt><dd>300 € <small>une fois</small></dd></div>
-          <div><dt>À vos couleurs <span>Votre logo et vos couleurs dans l'appli, en option</span></dt><dd>200 € <small>une fois</small></dd></div>
-          <div><dt>Plusieurs cliniques <span>Prix dégressif selon le nombre de sites</span></dt><dd>sur devis</dd></div>
-        </dl>
-    </section>
-
-    <section class="section container" id="assistant" aria-labelledby="asTitre">
-      <header class="tete-section tete-prix">
-        <h2 id="asTitre">Assistant compte rendu</h2>
-        <p>Une licence par poste. Le compte d'IA que vous utilisez avec n'est pas compris. <a href="assistant-compte-rendu.html">Le voir au travail</a></p>
-      </header>
-        <form class="calcul" data-calcul="assistant">
-          <div class="calcul-choix">
-            <div>
-              <label class="calcul-question" for="nbPostes">Combien de postes ?</label>
-              <div class="compteur">
-                <button type="button" data-pas="-1" aria-label="Un poste de moins">−</button>
-                <input id="nbPostes" name="nombre" type="number" inputmode="numeric" min="1" max="20" value="2">
-                <button type="button" data-pas="1" aria-label="Un poste de plus">+</button>
-              </div>
-              <p class="calcul-aide">Une licence, un PC. Plusieurs vétérinaires peuvent se partager le même.</p>
-            </div>
-            <fieldset>
-              <legend>Comment payer ?</legend>
-              <div class="calcul-options">
-                <label><input type="radio" name="rythme" value="mois"><strong>Au mois, 29 €</strong><small>Par poste, avec un engagement de 6 mois.</small></label>
-                <label><input type="radio" name="rythme" value="an" checked><strong>À l'année, <span class="visually-hidden">au lieu de</span> <s class="avant">348 €</s> 249 € <span class="gagne">−28 %</span></strong><small>Par poste, en un paiement. Le prix barré, c'est 12 mois à 29 €.</small></label>
-              </div>
-            </fieldset>
-          </div>
-          <div class="calcul-total" aria-live="polite">
-            <p class="calcul-somme"><s class="avant" data-avant>696 €</s><span data-somme>498 €</span></p>
-            <p class="calcul-unite" data-unite>TTC par an</p>
-            <ul class="calcul-lignes" data-lignes><li><span>2 postes × 249 €</span><b>498 €</b></li></ul>
-            <p class="calcul-note" data-note>Le prix barré, c'est 12 mois à 29 € : vous gardez 198 €.</p>
-            <a class="button button-primary" href="contact.html?sujet=assistant">Demander l'assistant</a>
-          </div>
-        </form>
-      <p class="note">Essai gratuit d'une heure, avec une licence qui se désactive seule. <a href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Demander mon essai</a></p>
-    </section>
-
-    <section class="section container" id="devis" aria-labelledby="devisTitre">
-      <header class="tete-section">
-        <h2 id="devisTitre">Sur devis</h2>
-        <p>Vous le recevez sous 48 heures ouvrées. Il ne vous engage à rien avant signature.</p>
-      </header>
-      <dl class="affiche">
-        <div><dt><a href="offres.html">Site web, rafraîchissement</a> <span>Jusqu'à 5 pages, prêt en 5 jours ouvrés</span></dt><dd><a class="button button-secondary" href="contact.html?formule=A">Devis formule A</a></dd></div>
-        <div><dt><a href="offres.html">Site web, refonte complète</a> <span>6 à 10 pages, prêt en 10 jours ouvrés</span></dt><dd><a class="button button-secondary" href="contact.html?formule=B">Devis formule B</a></dd></div>
-        <div><dt><a href="sur-mesure.html">Outil sur mesure</a> <span>Le prix dépend de ce que l'outil doit faire</span></dt><dd><a class="button button-secondary" href="contact.html?sujet=sur-mesure">Décrire mon besoin</a></dd></div>
+    <section class="section container" aria-label="Les tarifs">
+      <ul class="tarifs">
+        <li class="tarif-corail"><a href="harmovet.html#tarifs"><h2>HarmoVet</h2><p>Pour toute l'équipe de la clinique</p><p class="tarif-prix"><span>dès</span> 49 € <span>par mois</span></p></a></li>
+        <li class="tarif-vert"><a href="assistant-compte-rendu.html#tarifs"><h2>Assistant compte rendu</h2><p>Une licence par poste, une heure d'essai</p><p class="tarif-prix">29 € <span>par mois</span></p></a></li>
+        <li class="tarif-cobalt"><a href="offres.html#formules"><h2>Site web</h2><p>En ligne en une à deux semaines</p><p class="tarif-prix">sur devis</p></a></li>
+        <li class="tarif-feuille"><a href="sur-mesure.html"><h2>Outil sur mesure</h2><p>Selon ce qu'il doit faire</p><p class="tarif-prix">sur devis</p></a></li>
+      </ul>
+      <dl class="lignes tarifs-detail">
+        <div><dt>HarmoVet Essentiel, 9 modules</dt><dd>49 € par mois</dd></div>
+        <div><dt>HarmoVet Clinique, 22 modules</dt><dd>89 € par mois, ou 890 € par an</dd></div>
+        <div><dt>Au-delà de 5 utilisateurs</dt><dd>10 € par mois et par groupe de 5</dd></div>
+        <div><dt>Mise en place d'HarmoVet</dt><dd>300 €, une fois. À vos couleurs : 200 €, en option</dd></div>
+        <div><dt>Assistant compte rendu</dt><dd>29 € par mois (engagement de 6 mois), ou 249 € par an, par poste</dd></div>
       </dl>
     </section>

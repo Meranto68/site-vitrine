@@ -1,107 +1,73 @@
-// Page « Tester mon site » : le bilan se construit au fil des réponses, dans la page. Rien n'est envoyé ni enregistré.
-// Règle (expliquée en clair au bas de la page) : formule B à partir de 3 points « fond » ou de 6 points au total, sinon formule A.
+// Page « Tester mon site » : une question à la fois, puis le bilan. Tout se passe dans la page, rien n'est envoyé ni enregistré.
+// Règle (écrite sous le bilan) : refonte à partir de 3 points de contenu (« fond ») ou de 6 points au total, sinon rafraîchissement.
+// Sans JavaScript : les dix questions sont affichées, à se poser soi-même.
 (() => {
-  const form = document.getElementById("test");
-  if (!form) return;
+  const jeu = document.getElementById("test");
+  if (!jeu) return;
   const $ = (id) => document.getElementById(id);
-  const questions = [...form.querySelectorAll(".question")];
-  const feuilles = [...document.querySelectorAll(".bilan-pile .pile > span")];
-  const barre = $("bilanBarre");
-  const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+  const questions = [...jeu.querySelectorAll("[data-code]")], reponses = questions.map(() => null);
+  const avance = jeu.querySelector(".test-avance"), barre = jeu.querySelector(".test-barre"), choix = jeu.querySelector(".test-reponses");
+  const liste = jeu.querySelector(".test-questions"), bilan = $("bilan"), retour = choix.querySelector("[data-retour]");
+  const total = questions.length;
+  let ici = 0;
 
-  // Réponse donnée depuis l'accueil (tester-mon-site.html#mobile=oui) : ce qui suit « # » reste dans le navigateur.
-  const recu = new URLSearchParams(location.hash.includes("=") ? location.hash.slice(1) : "");
-  for (const q of questions) {
-    const v = recu.get(q.dataset.code);
-    if (["oui", "non", "ne-sait-pas"].includes(v)) q.querySelector(`input[value="${v}"]`).checked = true;
+  barre.append(...questions.map(() => document.createElement("i")));
+  const etat = (i) => (reponses[i] === null ? "" : reponses[i] === "ne-sait-pas" ? "inconnu" : reponses[i] === questions[i].dataset.mauvais ? "revoir" : "bon");
+
+  function montrer(n, focus) {
+    ici = n;
+    const fini = n >= total;
+    questions.forEach((q, i) => { q.hidden = i !== n; });
+    [...barre.children].forEach((b, i) => { b.className = `${etat(i)}${i === n ? " ici" : ""}`; });
+    avance.hidden = choix.hidden = liste.hidden = fini;
+    bilan.hidden = !fini;
+    if (fini) { conclure(); $("bilanTitre").focus(); return; }
+    avance.querySelector("[data-compte]").textContent = `Question ${n + 1} sur ${total}`;
+    retour.disabled = n === 0;
+    for (const b of choix.querySelectorAll("[data-rep]")) b.setAttribute("aria-pressed", String(b.dataset.rep === reponses[n]));
+    if (focus) questions[n].querySelector("h2").focus({ preventScroll: true });
   }
 
-  function remplir(zone, liste) {
-    zone.hidden = liste.length === 0;
-    zone.querySelector("ul").replaceChildren(...liste.map((q) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = `#${q.id}`;
-      a.textContent = q.dataset.court;
-      li.append(a);
-      return li;
-    }));
-  }
-
-  function calculer() {
-    const revoir = [], inconnus = [];
-    let repondues = 0;
-    questions.forEach((q, i) => {
-      const choix = q.querySelector("input:checked");
-      const pourquoi = q.querySelector(".question-pourquoi");
-      let etat = "";
-      if (choix) {
-        repondues++;
-        etat = choix.value === "ne-sait-pas" ? "inconnu" : choix.value === q.dataset.mauvais ? "revoir" : "bon";
-      }
-      if (etat === "revoir") revoir.push(q);
-      if (etat === "inconnu") inconnus.push(q);
-      pourquoi.hidden = etat !== "revoir";
-      if (etat) feuilles[i].dataset.etat = etat; else delete feuilles[i].dataset.etat;
-    });
-
-    const total = questions.length;
-    const fini = repondues === total;
-    const fond = revoir.filter((q) => q.dataset.nature === "fond").length;
-    const formule = fond >= 3 || revoir.length >= 6 ? "B" : "A";
-
-    $("bilanCompte").textContent = repondues === 0
-      ? "Aucune réponse pour l'instant"
-      : `${pluriel(repondues, "réponse")} sur ${total}${revoir.length ? `, ${pluriel(revoir.length, "point")} à revoir` : ""}`;
-
-    let titre = "Votre bilan";
-    let texte = "Il se construit au fil de vos réponses. Chaque question est une feuille de la pile\u00a0: elle se décale quand il y a quelque chose à revoir.";
-    if (fini && revoir.length === 0 && inconnus.length === 0) {
-      titre = "Votre site tient la route";
-      texte = "Rien à refaire. Gardez-le, et continuez à le mettre à jour. Si le temps vous manque, le suivi mensuel est là pour cela.";
-    } else if (fini && revoir.length === 0) {
-      titre = "Rien d'alarmant";
-      texte = `Il reste ${pluriel(inconnus.length, "point")} à vérifier. Envoyez-nous l'adresse de votre site\u00a0: nous regardons pour vous.`;
-    } else if (fini && formule === "A") {
-      titre = "Un rafraîchissement devrait suffire";
-      texte = "Le fond de votre site tient encore. Design modernisé, textes mis à jour, corrections techniques\u00a0: c'est la formule A, prête en 5 jours ouvrés.";
-    } else if (fini) {
-      titre = "Une refonte serait plus efficace";
-      texte = "Trop de points se cumulent pour les corriger un par un. Mieux vaut repartir de vos besoins\u00a0: c'est la formule B, prête en 10 jours ouvrés.";
-    } else if (repondues > 0) {
-      titre = "Votre bilan prend forme";
-      texte = revoir.length ? "Continuez\u00a0: le conseil s'affiche à la dixième réponse." : "Rien à signaler pour l'instant. Continuez\u00a0!";
+  function conclure() {
+    const revoir = questions.filter((_, i) => etat(i) === "revoir"), inconnus = questions.filter((_, i) => etat(i) === "inconnu");
+    const formule = revoir.filter((q) => q.dataset.nature === "fond").length >= 3 || revoir.length >= 6 ? "B" : "A";
+    const pluriel = (n) => `${n} point${n > 1 ? "s" : ""}`;
+    let titre = "Votre site tient la route.", texte = "Rien à refaire. Gardez-le, et continuez à le mettre à jour.";
+    if (!revoir.length && inconnus.length) {
+      titre = "Rien d'alarmant.";
+      texte = `Il reste ${pluriel(inconnus.length)} à vérifier. Envoyez-nous son adresse\u00a0: nous regardons pour vous.`;
+    } else if (revoir.length && formule === "A") {
+      titre = "Un rafraîchissement suffit.";
+      texte = `${pluriel(revoir.length)} à revoir, le fond tient encore. Prêt en 5 jours ouvrés.`;
+    } else if (revoir.length) {
+      titre = "Mieux vaut le refaire.";
+      texte = `${pluriel(revoir.length)} à revoir\u00a0: trop pour les corriger un par un. Prêt en 10 jours ouvrés.`;
     }
     $("bilanTitre").textContent = titre;
     $("bilanTexte").textContent = texte;
-    remplir($("bilanRevoir"), revoir);
-    remplir($("bilanVerifier"), inconnus);
-
-    // Lien vers le formulaire : des codes connus, placés après « # » (non transmis au serveur), traduits en phrases par contact.js.
-    const suite = $("bilanAction");
-    suite.hidden = !(revoir.length || inconnus.length);
-    const lien = suite.querySelector("a");
+    $("bilanPoints").replaceChildren(...[...revoir, ...inconnus].map((q) => {
+      const li = document.createElement("li"), nom = document.createElement("strong");
+      nom.textContent = q.dataset.court;
+      li.append(nom);
+      if (inconnus.includes(q)) { li.className = "inconnu"; li.append("À vérifier."); } else li.append(...q.querySelector(".pourquoi").cloneNode(true).childNodes);
+      return li;
+    }));
+    // Lien vers le formulaire : des codes connus, après « # » (non transmis au serveur), traduits en phrases par contact.js.
     const p = new URLSearchParams();
-    if (fini && revoir.length) p.set("formule", formule);
-    if (revoir.length) p.set("points", revoir.map((q) => q.dataset.code).join(","));
+    if (revoir.length) { p.set("formule", formule); p.set("points", revoir.map((q) => q.dataset.code).join(",")); }
     if (inconnus.length) p.set("verifier", inconnus.map((q) => q.dataset.code).join(","));
+    const lien = $("bilanLien");
+    lien.hidden = !(revoir.length || inconnus.length);
     lien.href = `contact.html#${p.toString().replaceAll("%2C", ",")}`;
     lien.textContent = revoir.length ? "Demander un devis avec ces points" : "Faire vérifier mon site";
-    $("bilanNote").hidden = !fini;
-
-    barre.hidden = repondues === 0;
-    barre.querySelector("span").textContent = `${repondues} sur ${total}${revoir.length ? ` · ${revoir.length} à revoir` : ""}`;
   }
 
-  form.addEventListener("change", calculer);
-  form.addEventListener("reset", () => setTimeout(calculer));
-  form.addEventListener("submit", (e) => e.preventDefault());
-  calculer();
-  // Première question déjà répondue depuis l'accueil : on arrive directement sur la suivante.
-  if ([...recu].length) questions.find((q) => !q.querySelector("input:checked"))?.scrollIntoView({ behavior: "instant" });
-
-  // La barre du bas (téléphone) s'efface quand le bilan est à l'écran.
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((e) => { barre.style.visibility = e[e.length - 1].isIntersecting ? "hidden" : ""; }).observe($("bilan"));
-  }
+  choix.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rep]");
+    if (b) { reponses[ici] = b.dataset.rep; montrer(ici + 1, true); }
+  });
+  retour.addEventListener("click", () => montrer(ici - 1, true));
+  jeu.querySelector("[data-refaire]").addEventListener("click", () => { reponses.fill(null); montrer(0, true); });
+  jeu.classList.add("pas-a-pas");
+  montrer(0, false);
 })();

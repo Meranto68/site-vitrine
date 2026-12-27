@@ -25,7 +25,7 @@
   --radius-md: 18px;
   --radius-lg: 28px;
   --content: 76rem;
-  --section: clamp(4rem, 7.5vw, 6.5rem);
+  --section: clamp(4.5rem, 9vw, 8rem);
   --ease-out: cubic-bezier(.215, .61, .355, 1);
   --ease-in-out: cubic-bezier(.645, .045, .355, 1);
 
@@ -37,6 +37,14 @@
   --brand-teal: #1FE0BC;
   --brand-star: #EEF2F8;
   --ruban: linear-gradient(100deg, var(--brand-blue), var(--brand-sky) 38%, var(--brand-cyan) 62%, var(--brand-teal));
+
+  /* Une couleur par activité : corail (HarmoVet), vert (assistant), feuille de tableur (sur mesure), cobalt (sites) */
+  --corail: #B23A24;
+  --vert: #0A5D51;
+  --cobalt: #1D4CCB;
+  --feuille: #E9EEF7;
+  --feuille-trait: #C2CCDD;
+  --feuille-encre: #0A1A3F;
 
   /* Thème sombre (par défaut) */
   --paper: #071430;
@@ -67,6 +75,11 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
+  --corail: #C5432B;
+  --vert: #0B6B5D;
+  --cobalt: #2257E7;
+  --feuille: #FFFFFF;
+  --feuille-trait: #D3DAE6;
   --paper: #F3F6FC;
   --surface: #FFFFFF;
   --surface-soft: #E6EDF8;

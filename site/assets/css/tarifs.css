@@ -1,0 +1,40 @@
+/* Page Tarifs : quatre grandes cartes à la couleur de chaque activité, puis le détail. */
+
+.tarifs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.4rem; padding: 0; margin: 0; list-style: none; }
+
+.tarifs a {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  height: 100%;
+  min-height: clamp(14rem, 21vw, 19rem);
+  padding: clamp(1.5rem, 2.8vw, 2.4rem);
+  border-radius: 28px;
+  background: var(--plein);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 .6rem 0 color-mix(in srgb, var(--plein) 70%, #000), 0 2.2rem 2.8rem -1.5rem rgb(8 14 36 / 45%);
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+
+.tarif-corail { --plein: var(--corail); }
+.tarif-vert { --plein: var(--vert); }
+.tarif-cobalt { --plein: var(--cobalt); }
+.tarif-feuille { --plein: var(--feuille); }
+.tarifs .tarif-feuille a { background: linear-gradient(var(--feuille-trait) 1px, transparent 1px) 0 -1px / 100% 2.6rem, linear-gradient(90deg, var(--feuille-trait) 1px, transparent 1px) -1px 0 / 8rem 100%, var(--feuille); color: var(--feuille-encre); box-shadow: inset 0 0 0 1px var(--feuille-trait), 0 .6rem 0 #BCC8DE, 0 2.2rem 2.8rem -1.5rem rgb(8 14 36 / 40%); }
+.tarifs h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.tarifs p { margin: .3rem 0 0; font-size: 1.08rem; }
+.tarifs .tarif-prix { align-self: end; margin-top: 1.4rem; font-family: var(--font-display); font-size: clamp(3rem, 6.6vw, 5.6rem); font-weight: 700; line-height: .95; letter-spacing: -.055em; }
+.tarif-prix span { font-family: var(--font-body); font-size: 1.2rem; font-weight: 600; letter-spacing: 0; }
+.tarifs a:active { transform: translateY(.35rem); box-shadow: 0 .25rem 0 color-mix(in srgb, var(--plein) 70%, #000), 0 1.4rem 2rem -1.2rem rgb(8 14 36 / 45%); }
+.tarifs-detail { margin-top: clamp(3.4rem, 6vw, 5rem); }
+
+@media (hover: hover) {
+  .tarifs a:hover { transform: translateY(-.3rem); }
+}
+
+@container page (width <= 43.75rem) {
+  .tarifs { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
+  .tarifs a { min-height: 0; }
+}
+
+:root[data-contrast="high"] .tarifs a { border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: none; }

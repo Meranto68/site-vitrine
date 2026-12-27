@@ -18,7 +18,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Qu'est-ce qui vous fait perdre du temps ? Les quatre activités de Meranto Studio : HarmoVet, assistant compte rendu, outil sur mesure, site web">
+  <meta property="og:image:alt" content="Le désordre, on s'en occupe. Logiciels, outils sur mesure et sites web, Meranto Studio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F3F6FC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071430" media="(prefers-color-scheme: dark)">
@@ -29,11 +29,10 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
-  <link rel="stylesheet" href="assets/css/styles.css?v=f7e49f4e">
-  <link rel="stylesheet" href="assets/css/atelier.css?v=82bb29df">
-  <link rel="stylesheet" href="assets/css/accueil.css?v=5242193a">
-  <script src="assets/js/preferences.js?v=f85eefb0"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1f5e7df8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7e5efeac">
+  <link rel="stylesheet" href="assets/css/accueil.css?v=2049d826">
+  <script src="assets/js/preferences.js?v=316139b7"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://meranto-studio.com/#organisation","name":"Meranto Studio","url":"https://meranto-studio.com/","logo":"https://meranto-studio.com/assets/logos/icone-512.png","email":"contact@meranto-studio.com","description":"Meranto Studio fabrique des logiciels pour les cliniques vétérinaires (HarmoVet, assistant compte rendu), des outils sur mesure et des sites web.","areaServed":{"@type":"Country","name":"France"},"knowsAbout":["Logiciel de planning pour clinique vétérinaire","Compte rendu de consultation vétérinaire","Application métier sur mesure","Création et refonte de sites web"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"contact@meranto-studio.com","availableLanguage":"French"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meranto Studio","url":"https://meranto-studio.com/","inLanguage":"fr-FR","publisher":{"@id":"https://meranto-studio.com/#organisation"}}</script>
 </head>
@@ -50,17 +49,13 @@
       </button>
       <nav class="main-nav" id="menuPrincipal" aria-label="Navigation principale">
         <a href="harmovet.html" data-nav="harmovet">HarmoVet</a>
-        <a href="assistant-compte-rendu.html" data-nav="assistant">Compte rendu</a>
+        <a href="assistant-compte-rendu.html" data-nav="assistant">Assistant</a>
         <a href="sur-mesure.html" data-nav="surmesure">Sur mesure</a>
         <a href="offres.html" data-nav="sites">Sites web</a>
         <a href="tarifs.html" data-nav="tarifs">Tarifs</a>
         <a href="contact.html" class="nav-cta" data-nav="contact">Nous écrire</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Changer de thème" title="Changer de thème">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
-        </button>
         <button class="icon-button access-bouton" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Adapter l'affichage" title="Adapter l'affichage">
           <span class="access-aa" aria-hidden="true">Aa</span><span class="access-compte" id="accessCompte" hidden></span>
         </button>
@@ -119,187 +114,97 @@
   </section>
 
   <main id="contenu">
-<section class="question container" aria-labelledby="heroTitle">
-      <h1 id="heroTitle">Qu'est-ce qui vous fait perdre du temps ?</h1>
-      <p>Meranto Studio fabrique des logiciels, des outils sur mesure et des sites web. Prenez la porte qui vous ressemble.</p>
-    </section>
+<div class="rangement" data-rangement>
+      <div class="rangement-scene" aria-hidden="true"></div>
 
-    <section class="portes" aria-label="Nos quatre activités">
-      <article class="porte porte-harmovet">
-        <h2>« Qui travaille mardi ? »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-planning">
-            <span></span><i>lun.</i><i>mar.</i><i>mer.</i><i>jeu.</i>
-            <b>Paul</b><u class="chir">Chirurgie</u><u class="cons">Consult.</u><u class="rep"></u><u class="cons">Consult.</u>
-            <b>Inès</b><u class="cons">Consult.</u><u class="chir">Chirurgie</u><u class="cons">Consult.</u><u class="rep"></u>
-            <b>Hugo</b><u class="acc">Accueil</u><u class="conge">Congés</u><u class="chir">Chirurgie</u><u class="acc">Accueil</u>
-            <b>Léa</b><u class="rep"></u><u class="acc">Accueil</u><u class="acc">Accueil</u><u class="hosp">Hospit</u>
+      <section class="arret arret-vrac" data-arret aria-labelledby="heroTitle">
+        <div class="arret-ecran">
+          <div class="arret-mots">
+            <h1 id="heroTitle">Le désordre, on s'en occupe.</h1>
+            <p>Logiciels, outils sur mesure et sites web pour les vétérinaires et les petites équipes.</p>
+            <div class="arret-suite"><a class="button button-primary" href="#harmovet">Ranger tout ça</a></div>
           </div>
+          <img class="arret-image" src="assets/img/accueil/vrac.webp" alt="" width="1100" height="980" loading="lazy">
         </div>
-        <div class="porte-pied">
-          <h3>HarmoVet</h3>
-          <p>Planning, congés, pharmacie et procédures d'une clinique vétérinaire, dans une seule appli.</p>
-          <p class="porte-prix">Dès 49 € TTC par mois</p>
-          <p class="porte-liens"><a class="porte-lien" href="harmovet.html">Voir HarmoVet</a><a class="porte-lien-2" href="harmovet.html#demo">Essayer la démo</a></p>
-        </div>
-      </article>
+      </section>
 
-      <article class="porte porte-assistant">
-        <h2>« Je finirai mes comptes rendus ce soir. »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-ecoute">
-            <p class="mini-barre"><span class="voyant"><i></i><i></i><i></i><i></i><i></i></span>J'écoute</p>
-            <p>Poids 13,8 kg</p>
-            <p>Muqueuses rose pâle</p>
-            <p>Abdomen souple, un peu sensible</p>
+      <section class="arret arret-harmovet" id="harmovet" data-arret aria-labelledby="harmovetTitre">
+        <div class="arret-ecran">
+          <div class="arret-mots">
+            <h2 id="harmovetTitre">Qui travaille mardi ?</h2>
+            <p>HarmoVet range toute la vie de la clinique : planning, congés, pharmacie, procédures.</p>
+            <div class="arret-suite"><a class="button" href="harmovet.html">Voir HarmoVet</a><strong>Dès 49 € TTC par mois</strong></div>
           </div>
+          <img class="arret-image" src="assets/img/accueil/planning.webp" alt="" width="1100" height="860" loading="lazy">
         </div>
-        <div class="porte-pied">
-          <h3>Assistant compte rendu</h3>
-          <p>Il écoute la consultation et remplit la fiche. Le vétérinaire relit et valide.</p>
-          <p class="porte-prix">29 € TTC par mois, ou 249 € par an</p>
-          <p class="porte-liens"><a class="porte-lien" href="assistant-compte-rendu.html">Voir l'assistant au travail</a></p>
-        </div>
-      </article>
+      </section>
 
-      <article class="porte porte-mesure">
-        <h2>« Le tableur a encore cassé. »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-tableur">
-            <i></i><i>A</i><i>B</i><i>C</i>
-            <i>1</i><u>Client</u><u>Qui ?</u><u>Payé</u>
-            <i>2</i><u>Morel</u><u class="jaune">voir Marc</u><u>oui</u>
-            <i>3</i><u>Petit</u><u>???</u><u class="erreur">#REF!</u>
-            <i>4</i><u class="rose">NE PAS TOUCHER</u><u></u><u class="erreur">#REF!</u>
+      <section class="arret arret-assistant" id="assistant" data-arret aria-labelledby="assistantTitre">
+        <div class="arret-ecran">
+          <div class="arret-mots">
+            <h2 id="assistantTitre">Gardez les mains sur l'animal.</h2>
+            <p>Notre assistant écoute la consultation et remplit la fiche. Vous relisez, vous validez.</p>
+            <div class="arret-suite"><a class="button" href="assistant-compte-rendu.html">Voir l'assistant</a><strong>29 € TTC par mois</strong></div>
           </div>
+          <img class="arret-image" src="assets/img/accueil/fiche.webp" alt="" width="1000" height="1040" loading="lazy">
         </div>
-        <div class="porte-pied">
-          <h3>Outil sur mesure</h3>
-          <p>L'application qui n'existe pas encore pour votre métier, vétérinaire ou non.</p>
-          <p class="porte-prix">Sur devis, sous 48 h ouvrées</p>
-          <p class="porte-liens"><a class="porte-lien" href="sur-mesure.html">Remplacer un tableur</a></p>
-        </div>
-      </article>
+      </section>
 
-      <article class="porte porte-sites">
-        <h2>« Notre site date de 2011. »</h2>
-        <div class="porte-scene" aria-hidden="true">
-          <div class="mini-site">
-            <div class="mini-vieux"><b>Bienvenue sur notre site !</b><span>014582</span></div>
-            <div class="mini-tel"><img src="assets/img/exemple/ecran-telephone.webp" alt="" width="540" height="4431"></div>
+      <section class="arret arret-mesure" id="sur-mesure" data-arret aria-labelledby="mesureTitre">
+        <div class="arret-ecran">
+          <div class="arret-mots">
+            <h2 id="mesureTitre">Le tableur a encore cassé ?</h2>
+            <p>On construit l'outil qui prend la suite, pour votre métier.</p>
+            <div class="arret-suite"><a class="button" href="sur-mesure.html">Voir le sur mesure</a><strong>Sur devis</strong></div>
           </div>
+          <img class="arret-image" src="assets/img/accueil/outil.webp" alt="" width="1100" height="840" loading="lazy">
         </div>
-        <div class="porte-pied">
-          <h3>Site web</h3>
-          <p>Création ou refonte, en ligne en une à deux semaines, sur votre nom de domaine.</p>
-          <p class="porte-prix">Sur devis, sous 48 h ouvrées</p>
-          <p class="porte-liens"><a class="porte-lien" href="offres.html">Voir nos sites web</a></p>
-        </div>
-      </article>
-    </section>
+      </section>
 
-    <section class="section" aria-labelledby="origineTitre">
-      <div class="container vitrine-grille">
-        <div class="vitrine-texte">
-          <h2 id="origineTitre">Tout a commencé par des tableurs.</h2>
-          <p>Ma conjointe devenait responsable dans une clinique vétérinaire, avec un tableur pour le planning, un pour les tâches, un pour les objectifs. J'en ai fait une seule application : <a href="harmovet.html">HarmoVet</a>.</p>
-          <p>Les sites web, c'est le même travail : partir de l'existant et le rendre simple. Voici celui de la Clinique vétérinaire de la Maison Bleue, à Altkirch : le site actuel, puis notre maquette, pas encore en ligne.</p>
-          <div class="bascule" role="group" aria-label="Version affichée sur les écrans">
-            <button type="button" class="bascule-bouton" aria-pressed="false" data-version="avant">Avant</button>
-            <button type="button" class="bascule-bouton" aria-pressed="true" data-version="apres">Après</button>
+      <section class="arret arret-sites" id="sites" data-arret aria-labelledby="sitesTitre">
+        <div class="arret-ecran">
+          <div class="arret-mots">
+            <h2 id="sitesTitre">Votre site date ?</h2>
+            <p>On le refait en une à deux semaines. Ici, notre maquette pour une clinique d'Altkirch.</p>
+            <div class="arret-suite"><a class="button" href="offres.html">Voir les sites web</a><strong>Sur devis</strong></div>
           </div>
-          <p><a class="lien-fort" href="exemple.html">Tout ce qui a changé sur le site</a></p>
+          <img class="arret-image" src="assets/img/accueil/site.webp" alt="" width="1100" height="760" loading="lazy">
         </div>
+      </section>
 
-        <div class="scene" data-scene data-version="apres">
-          <div class="scene-inner">
-            <div class="ordinateur">
-              <div class="ordinateur-ecran">
-                <div class="ecran">
-                  <img class="vue vue-apres" src="assets/img/exemple/ecran-ordinateur.webp" alt="Nouveau site de la clinique sur ordinateur : bandeau « Ouvert actuellement », bouton Prendre rendez-vous en ligne, façade de la clinique dans la forme de maison du logo" width="1024" height="3840" loading="lazy">
-                  <img class="vue vue-avant" src="assets/img/exemple/avant-ordinateur-long.webp" alt="Ancien site de la clinique sur ordinateur : grande photo d'en-tête, trois onglets, adresse de réservation écrite en toutes lettres" width="960" height="3139" loading="lazy">
-                </div>
-              </div>
-              <div class="ordinateur-socle" aria-hidden="true"></div>
-            </div>
-            <div class="telephone">
-              <div class="ecran">
-                <img class="vue vue-apres" src="assets/img/exemple/ecran-telephone.webp" alt="Nouveau site de la clinique sur téléphone, avec la barre Appeler et Rendez-vous toujours visible en bas" width="540" height="4431" loading="lazy">
-                <img class="vue vue-avant" src="assets/img/exemple/avant-telephone-long.webp" alt="Ancien site de la clinique sur téléphone" width="440" height="6989" loading="lazy">
-                <img class="barre-tel vue-apres" src="assets/img/exemple/barre-telephone.webp" alt="" width="540" height="104" loading="lazy">
-              </div>
-            </div>
+      <section class="arret arret-ecrire" id="ecrire" data-arret aria-labelledby="ecrireTitre">
+        <div class="arret-ecran">
+          <div class="arret-mots">
+            <h2 id="ecrireTitre">Racontez-nous.</h2>
+            <p>Une personne vous répond par écrit, sous 24 heures ouvrées.</p>
+            <div class="arret-suite"><a class="button button-primary" href="contact.html">Nous écrire</a></div>
           </div>
+          <img class="arret-image" src="assets/img/accueil/clavier.webp" alt="" width="1200" height="600" loading="lazy">
         </div>
-      </div>
-    </section>
-
-    <section class="section prix-bref" aria-labelledby="prixTitre">
-      <div class="container deux-colonnes">
-        <header class="tete-section">
-          <h2 id="prixTitre">Combien ça coûte ?</h2>
-          <p>Les logiciels ont un prix, il est ici. Le reste dépend de ce que vous demandez : vous recevez un devis.</p>
-        </header>
-        <div>
-          <dl class="affiche">
-            <div><dt><a href="harmovet.html#tarifs">HarmoVet</a> <span>5 utilisateurs compris</span></dt><dd>dès 49 € <small>par mois</small></dd></div>
-            <div><dt><a href="assistant-compte-rendu.html#tarifs">Assistant compte rendu</a> <span>une licence par poste</span></dt><dd>29 € <small>par mois</small><br><span class="visually-hidden">ou, au lieu de 348 €,</span> <s class="avant" aria-hidden="true">348 €</s> 249 € <small>par an</small></dd></div>
-            <div><dt><a href="sur-mesure.html">Outil sur mesure</a></dt><dd>sur devis</dd></div>
-            <div><dt><a href="offres.html">Site web</a></dt><dd>sur devis</dd></div>
-          </dl>
-          <p class="affiche-note">Prix TTC. <a href="tarifs.html">Tous les tarifs, et le calcul pour votre équipe</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="fin" aria-labelledby="appelTitre">
-      <div class="container">
-        <h2 id="appelTitre">Aucune porte ne correspond ? Racontez-nous.</h2>
-        <p>Vous écrivez quelques lignes, une personne vous répond par écrit sous 24 heures ouvrées. Pas d'appel, pas de rendez-vous, et rien ne commence sans votre accord.</p>
-        <a class="button button-primary" href="contact.html">Nous écrire</a>
-      </div>
-    </section>
+      </section>
+    </div>
 
   </main>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-marque">
+    <div class="container pied">
+      <a class="pied-marque" href="./" aria-label="Meranto Studio, accueil">
         <img src="assets/logos/logo-horizontal-fond-sombre.svg" class="logo logo-dark" alt="Meranto Studio" width="170" height="50" loading="lazy">
         <img src="assets/logos/logo-horizontal-fond-clair.svg" class="logo logo-light" alt="Meranto Studio" width="170" height="50" loading="lazy">
-        <p>Des logiciels et des sites, pour les cliniques vétérinaires et les petites entreprises. Tout se fait par écrit.</p>
-      </div>
-      <nav aria-label="Logiciels">
-        <h2 class="footer-titre">Logiciels</h2>
-        <ul>
+      </a>
+      <nav aria-label="Toutes les pages">
+        <ul class="pied-liens">
           <li><a href="harmovet.html">HarmoVet</a></li>
-          <li><a href="demo-harmovet.html">Démo d'HarmoVet</a></li>
-          <li><a href="assistant-compte-rendu.html">Assistant compte rendu</a></li>
+          <li><a href="assistant-compte-rendu.html">Assistant</a></li>
           <li><a href="sur-mesure.html">Sur mesure</a></li>
-          <li><a href="tarifs.html">Tarifs</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Sites web">
-        <h2 class="footer-titre">Sites web</h2>
-        <ul>
-          <li><a href="offres.html">Formules</a></li>
-          <li><a href="methode.html">Méthode</a></li>
+          <li><a href="offres.html">Sites web</a></li>
           <li><a href="exemple.html">Réalisation</a></li>
-          <li><a href="site-web-veterinaire.html">Cliniques vétérinaires</a></li>
+          <li><a href="site-web-veterinaire.html">Sites de cliniques</a></li>
           <li><a href="tester-mon-site.html">Tester mon site</a></li>
-          <li><a href="faq.html">Questions fréquentes</a></li>
+          <li><a href="tarifs.html">Tarifs</a></li>
+          <li><a href="faq.html">Questions</a></li>
         </ul>
-      </nav>
-      <div>
-        <h2 class="footer-titre">Nous écrire</h2>
-        <ul>
+        <ul class="pied-liens pied-petits">
           <li><a href="mailto:contact@meranto-studio.com">contact@meranto-studio.com</a></li>
-          <li><a href="contact.html">Formulaire de demande</a></li>
-          <li class="footer-note">Réponse sous 24 heures ouvrées</li>
-        </ul>
-      </div>
-      <nav aria-label="Informations légales">
-        <h2 class="footer-titre">Informations</h2>
-        <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="accessibilite.html">Accessibilité</a></li>
@@ -307,16 +212,12 @@
         </ul>
       </nav>
     </div>
-    <div class="container footer-bas">
-      <p>© Meranto Studio</p>
-      <p>Aucun cookie, aucun suivi des visites, <a href="confidentialite.html#audience">en savoir plus</a>.</p>
-    </div>
   </footer>
 
   <script src="assets/js/config.js?v=318bf4c0" defer></script>
-  <script src="assets/js/app.js?v=507205bb" defer></script>
+  <script src="assets/js/app.js?v=c7588f37" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
-  
+  <script src="assets/js/scene3d.js?v=c1fecb1a" defer></script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

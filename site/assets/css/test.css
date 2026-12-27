@@ -1,140 +1,47 @@
-/* Meranto Studio · page « Tester mon site » : dix questions, un bilan qui se construit à côté. */
+/* Page « Tester mon site » : le titre à gauche, une question à la fois à droite, puis le bilan à la même place. */
 
-.test-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 25rem);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: start;
-}
+.test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 2.4rem clamp(2rem, 6vw, 6rem); min-height: min(46rem, calc(100svh - 4.75rem)); padding-block: clamp(2rem, 5vw, 4rem); }
 
-.questions-titre { margin: 3.2rem 0 .4rem; color: var(--accent-text); font-size: 1.35rem; }
-.questions-titre:first-child { margin-top: 0; }
+.test-carte { padding: clamp(1.5rem, 3vw, 2.8rem); border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 .6rem 0 color-mix(in srgb, var(--surface) 78%, #4A5E8C), 0 2.4rem 3rem -1.6rem rgb(8 14 36 / 40%); }
+.pas-a-pas.test-carte { display: grid; align-content: space-between; min-height: 29rem; }
+.test-avance p { margin: 0 0 .6rem; color: var(--muted); font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.test-barre { display: flex; gap: 5px; }
+.test-barre i { flex: 1 1 0; height: 8px; border-radius: 4px; background: var(--surface-soft); box-shadow: inset 0 0 0 1px var(--border); }
+.test-barre .bon { background: var(--live); box-shadow: none; }
+.test-barre .revoir { background: #F0A02E; box-shadow: none; }
+.test-barre .inconnu { background: var(--border); box-shadow: none; }
+.test-barre .ici { box-shadow: inset 0 0 0 2px var(--ink); }
 
-.question {
-  min-width: 0;
-  padding: 1.6rem 0 1.7rem;
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 1rem;
-}
+.test-questions { display: grid; gap: 2rem; padding: 0; margin: 0; list-style: none; }
+.test-questions h2 { font-size: clamp(1.45rem, 2.5vw, 2.15rem); line-height: 1.1; }
+.test-questions h2:focus-visible,
+.bilan h2:focus-visible { outline: 0; }
+.test-questions p { margin: .8rem 0 0; color: var(--muted); font-size: 1.08rem; }
+.pas-a-pas .test-questions { padding-block: 1.6rem; }
 
-.question legend {
-  float: left;
-  width: 100%;
-  max-width: 40rem;
-  padding: 0;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -.015em;
-  text-wrap: balance;
-}
+.test-reponses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.test-reponses[hidden],
+.test-avance[hidden] { display: none; }
+.test-reponses .button { min-height: 60px; font-size: 1.1rem; }
+.test-reponses .button:not(.button-secondary) { background: var(--action); color: var(--action-text); }
+.test-reponses .button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--ink); }
+.test-reponses [data-rep="ne-sait-pas"] { grid-column: 1 / -1; }
+.test-reponses .lien-bouton,
+.bilan .lien-bouton { justify-self: start; min-height: 44px; color: var(--muted); }
+.test-reponses .lien-bouton:disabled { visibility: hidden; }
 
-.question legend + * { clear: both; }
-.question-aide { max-width: 40rem; margin: 0; padding-top: .45rem; color: var(--muted); }
-.question .choix { margin-top: 1rem; }
-
-/* Explication : seulement quand la réponse montre un point à revoir. */
-.question-pourquoi {
-  max-width: 40rem;
-  margin: 1rem 0 0;
-  padding: .75rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--warn-soft);
-  color: var(--ink);
-}
-
-.questions-fin { margin: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-
-/* ---------- Le bilan ---------- */
-
-.bilan {
-  position: sticky;
-  top: 6.5rem;
-  max-height: calc(100vh - 7.5rem);
-  overflow-y: auto;
-  padding: 1.7rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  scrollbar-width: thin;
-  scroll-margin-top: 1rem;
-}
-
-.bilan:focus-visible { outline-offset: 2px; border-radius: var(--radius-lg); }
-.bilan h2 { font-size: 1.6rem; }
-.bilan > p { margin: .5rem 0 0; }
-#bilanTexte { color: var(--muted); }
-.bilan .bilan-compte { margin: 0 0 .3rem; color: var(--accent-text); font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-
-/* La pile de feuilles des formules, une feuille par question. */
-.bilan-pile { display: grid; place-items: center; height: 9.6rem; margin: -.4rem 0 .5rem; }
-.bilan-pile .pile { grid-area: auto; width: 9.8rem; perspective: 900px; }
-
-.bilan-pile .pile > span,
-.bilan-pile .pile > span:last-child {
-  background: var(--surface-soft);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent);
-  transform: rotateX(58deg) rotateZ(-38deg) translateZ(calc(var(--i) * .5rem)) translateX(var(--glisse, 0));
-  transition: transform .5s var(--ease-out), background-color .3s ease, box-shadow .3s ease;
-}
-
-.bilan-pile .pile > span[data-etat="bon"] { background: color-mix(in srgb, var(--live) 45%, var(--surface)); box-shadow: inset 0 0 0 1px var(--live); }
-.bilan-pile .pile > span[data-etat="revoir"] { --glisse: -26%; background: color-mix(in srgb, #F5B04D 82%, var(--surface)); box-shadow: inset 0 0 0 1px var(--warn); }
-.bilan-pile .pile > span[data-etat="revoir"]:nth-child(even) { --glisse: 24%; }
-.bilan-pile .pile > span[data-etat="inconnu"] { background: repeating-linear-gradient(90deg, var(--surface-soft) 0 .3rem, color-mix(in srgb, var(--border) 45%, var(--surface-soft)) .3rem .5rem); }
-
-.bilan-liste { margin-top: 1.2rem; }
-.bilan-liste h3 { font-family: var(--font-body); font-size: .95rem; letter-spacing: 0; }
-.bilan-liste ul { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .5rem 0 0; list-style: none; }
-.bilan-liste li a { display: block; padding: .25rem .8rem; border-radius: 999px; background: var(--warn-soft); color: var(--ink); font-size: .92rem; font-weight: 600; text-decoration: none; }
-.bilan-liste li a:hover { text-decoration: underline; }
-.bilan-verifier li a { background: var(--surface-soft); }
-.bilan .bilan-action { margin-top: 1.4rem; }
-.bilan .bilan-action .button { width: 100%; text-align: center; }
-
-.bilan-barre {
-  position: sticky;
-  z-index: 5;
-  bottom: .8rem;
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .7rem 1.1rem;
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.bilan-barre a { color: var(--accent-text); font-weight: 700; }
-
-/* La barre ne cache pas l'élément atteint au clavier. */
-html:has(.bilan-barre:not([hidden])) { scroll-padding-bottom: 6rem; }
+.bilan h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1; letter-spacing: -.04em; }
+.bilan > p { margin: .8rem 0 0; font-size: 1.15rem; }
+.bilan-points { display: grid; gap: .1rem; padding: 0; margin: 1.4rem 0 0; list-style: none; }
+.bilan-points li { position: relative; padding: .7rem 0 .7rem 1.8rem; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.45; }
+.bilan-points li::before { content: ""; position: absolute; top: 1.1rem; left: 0; width: .9rem; height: .9rem; border-radius: 4px; background: #F0A02E; }
+.bilan-points .inconnu::before { background: var(--border); }
+.bilan-points strong { display: block; color: var(--ink); }
+.bilan-suite { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.6rem; }
+.bilan > .note { font-size: .98rem; }
 
 @container page (width <= 61.25rem) {
-  .test-grille { grid-template-columns: 1fr; gap: 1.5rem; }
-  .bilan { position: static; order: 3; max-height: none; }
-  .bilan-barre:not([hidden]) { display: flex; order: 2; }
+  .test { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; }
 }
 
-@container page (width <= 37.5rem) {
-  .question .choix label { flex: 1 1 auto; justify-content: center; }
-  .question legend { font-size: 1.2rem; }
-}
-
-:root[data-contrast="high"] .question-pourquoi { border: 2px solid var(--ink); background: var(--surface); }
-:root[data-contrast="high"] .bilan-liste li a { border: 2px solid var(--ink); background: var(--surface); }
-
-@media print {
-  .bilan-pile,
-  .bilan-barre,
-  .questions-fin { display: none; }
-  .bilan { position: static; max-height: none; }
-}
+:root[data-contrast="high"] .test-carte { border: 2px solid var(--ink); box-shadow: none; }

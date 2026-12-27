@@ -1,19 +1,6 @@
 /* Page Sur mesure : l'étoile du logo passe sur un vieux tableur et laisse un outil. Mécanique : mue.css et mue.js.
    Les tableurs et les outils sont imaginés, dessinés en HTML, en unités cqw. */
 
-.papier {
-  padding-block: clamp(2rem, 4vw, 3.4rem) clamp(3rem, 6vw, 5rem);
-  overflow: clip;
-  border-bottom: 1px solid var(--line);
-  background:
-    linear-gradient(var(--line) 1px, transparent 1px) 0 -1px / 100% 2.4rem,
-    linear-gradient(90deg, var(--line) 1px, transparent 1px) -1px 0 / 8rem 100%,
-    var(--surface);
-}
-
-.papier-grille { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 2.5rem clamp(2rem, 4vw, 4rem); }
-.papier h1 { font-size: clamp(2.8rem, 5.6vw, 5rem); line-height: .96; letter-spacing: -.045em; }
-
 /* ---------- Le tableur ---------- */
 
 .tableur { display: flex; flex-direction: column; background: #fff; color: #1B1F27; font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-size: 2cqw; line-height: 1.1; }
@@ -61,10 +48,6 @@
 .ou-arrets .fait::before { background: currentcolor; }
 .ou-arrets .ici { font-weight: 800; }
 .ou-arrets .ici::before { border-color: #E0427B; background: #E0427B; }
-
-@container page (width <= 61.25rem) {
-  .papier-grille { grid-template-columns: minmax(0, 1fr); }
-}
 
 @container page (width <= 43.75rem) {
   .tableur { font-size: 3cqw; }

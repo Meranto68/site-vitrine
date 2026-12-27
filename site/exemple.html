@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <title>Refonte du site d'une clinique vétérinaire · Meranto Studio</title>
-  <meta name="description" content="Refonte du site de la clinique vétérinaire de la Maison Bleue (Altkirch) : rendez-vous en un bouton, trois langues, chaque changement expliqué.">
+  <meta name="description" content="Refonte du site de la clinique vétérinaire de la Maison Bleue (Altkirch) : rendez-vous en un bouton, trois langues, chaque changement expliqué.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://meranto-studio.com/exemple.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Meranto Studio">
   <meta property="og:title" content="Refonte du site d'une clinique vétérinaire · Meranto Studio">
-  <meta property="og:description" content="Refonte du site de la clinique vétérinaire de la Maison Bleue (Altkirch) : rendez-vous en un bouton, trois langues, chaque changement expliqué.">
+  <meta property="og:description" content="Refonte du site de la clinique vétérinaire de la Maison Bleue (Altkirch) : rendez-vous en un bouton, trois langues, chaque changement expliqué.">
   <meta property="og:url" content="https://meranto-studio.com/exemple.html">
   <meta property="og:image" content="https://meranto-studio.com/assets/img/og-realisation.png">
   <meta property="og:image:type" content="image/png">
@@ -29,11 +29,12 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
-  <link rel="stylesheet" href="assets/css/styles.css?v=f7e49f4e">
-  <link rel="stylesheet" href="assets/css/realisation.css?v=2a6fc62d">
-  <script src="assets/js/preferences.js?v=f85eefb0"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Réalisation","item":"https://meranto-studio.com/exemple.html"}]}</script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1f5e7df8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7e5efeac">
+  <link rel="stylesheet" href="assets/css/pages.css?v=7336fd4b">
+  <link rel="stylesheet" href="assets/css/realisation.css?v=f03528e8">
+  <script src="assets/js/preferences.js?v=316139b7"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Sites web","item":"https://meranto-studio.com/offres.html"},{"@type":"ListItem","position":3,"name":"Réalisation","item":"https://meranto-studio.com/exemple.html"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -48,17 +49,13 @@
       </button>
       <nav class="main-nav" id="menuPrincipal" aria-label="Navigation principale">
         <a href="harmovet.html" data-nav="harmovet">HarmoVet</a>
-        <a href="assistant-compte-rendu.html" data-nav="assistant">Compte rendu</a>
+        <a href="assistant-compte-rendu.html" data-nav="assistant">Assistant</a>
         <a href="sur-mesure.html" data-nav="surmesure">Sur mesure</a>
         <a href="offres.html" data-nav="sites" aria-current="page">Sites web</a>
         <a href="tarifs.html" data-nav="tarifs">Tarifs</a>
         <a href="contact.html" class="nav-cta" data-nav="contact">Nous écrire</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Changer de thème" title="Changer de thème">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
-        </button>
         <button class="icon-button access-bouton" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Adapter l'affichage" title="Adapter l'affichage">
           <span class="access-aa" aria-hidden="true">Aa</span><span class="access-compte" id="accessCompte" hidden></span>
         </button>
@@ -117,19 +114,11 @@
   </section>
 
   <main id="contenu">
-<section class="page-tete realisation-tete" aria-labelledby="titrePage">
-      <div class="container realisation-tete-grille">
+<section class="tete tete-cobalt realisation-tete" aria-labelledby="titrePage">
+      <div class="container tete-grille">
         <div>
-          <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Réalisation</p>
-          <h1 id="titrePage">Clinique vétérinaire de la Maison Bleue</h1>
-          <p class="hero-lead">Un site correct mais daté, repensé pour que chaque visiteur trouve l'essentiel en quelques secondes : prendre rendez-vous, appeler, savoir si la clinique est ouverte.</p>
-          <dl class="fiche-infos">
-            <div><dt>Activité</dt><dd>Clinique vétérinaire, 6 vétérinaires et 6 auxiliaires</dd></div>
-            <div><dt>Lieu</dt><dd>Altkirch (Haut-Rhin), à 30 minutes de Bâle</dd></div>
-            <div><dt>Formule</dt><dd>Refonte complète</dd></div>
-            <div><dt>État</dt><dd>Maquette, pas encore en ligne</dd></div>
-            <div><dt>Langues</dt><dd>Français, anglais, allemand de Suisse</dd></div>
-          </dl>
+          <h1 id="titrePage">Une clinique, avant et après.</h1>
+          <p>La Clinique vétérinaire de la Maison Bleue, à Altkirch. Ceci est notre maquette, pas encore en ligne.</p>
         </div>
 
         <div class="scene scene-grande" data-scene data-version="apres">
@@ -137,7 +126,7 @@
             <div class="ordinateur">
               <div class="ordinateur-ecran">
                 <div class="ecran">
-                  <img class="vue vue-apres" src="assets/img/exemple/ecran-ordinateur.webp" alt="Nouveau site de la clinique sur ordinateur : bandeau « Ouvert actuellement », bouton Prendre rendez-vous en ligne, façade de la clinique dans la forme de maison du logo" width="1024" height="3840">
+                  <img class="vue vue-apres" src="assets/img/exemple/ecran-ordinateur.webp" alt="Nouveau site de la clinique sur ordinateur : bandeau « Ouvert actuellement », bouton Prendre rendez-vous en ligne, façade de la clinique dans la forme de maison du logo" width="1024" height="3840">
                 </div>
               </div>
               <div class="ordinateur-socle" aria-hidden="true"></div>
@@ -155,21 +144,20 @@
 
     <section class="section" aria-labelledby="comparerTitre">
       <div class="container comparer-grille">
-        <header class="tete-section">
-          <h2 id="comparerTitre">Avant, après</h2>
-          <p>Faites glisser la poignée pour comparer, et défilez dans l'écran pour parcourir le site de haut en bas, sur ordinateur ou sur téléphone.</p>
+        <header class="comparer-texte">
+          <h2 id="comparerTitre" class="grand">Faites glisser, et défilez.</h2>
           <div class="bascule" role="group" aria-label="Type d'écran">
             <button type="button" class="bascule-bouton" aria-pressed="true" data-ecran="ordinateur">Ordinateur</button>
             <button type="button" class="bascule-bouton" aria-pressed="false" data-ecran="telephone">Téléphone</button>
           </div>
-          <p class="note">Captures publiées avec l'accord de la clinique. Photos de l'équipe floutées, carte de l'ancien site simplifiée.</p>
+          <p class="note">Captures publiées avec l'accord de la clinique. Visages floutés.</p>
         </header>
         <div class="comparateur" data-comparateur data-ecran-actif="ordinateur" style="--position: 50%">
           <div class="comparateur-cadre">
             <div class="comparateur-defil" tabindex="0" role="region" aria-label="Captures de l'ancien et du nouveau site : faites défiler pour parcourir la page de haut en bas">
               <div class="comparateur-piste">
                 <div class="comparateur-vue">
-                  <img src="assets/img/exemple/avant-ordinateur-long.webp" alt="Ancien site sur ordinateur, page complète : grande photo d'en-tête, adresse de réservation écrite en toutes lettres, horaires, formulaire, carte, façade, services sur une ligne, longs paragraphes" width="960" height="3139" class="comparateur-avant" data-ordinateur="assets/img/exemple/avant-ordinateur-long.webp" data-telephone="assets/img/exemple/avant-telephone-long.webp" loading="lazy">
+                  <img src="assets/img/exemple/avant-ordinateur-long.webp" alt="Ancien site sur ordinateur, page complète : grande photo d'en-tête, adresse de réservation écrite en toutes lettres, horaires, formulaire, carte, façade, services sur une ligne, longs paragraphes" width="960" height="3139" class="comparateur-avant" data-ordinateur="assets/img/exemple/avant-ordinateur-long.webp" data-telephone="assets/img/exemple/avant-telephone-long.webp" loading="lazy">
                   <img src="assets/img/exemple/apres-ordinateur-long.webp" alt="Nouveau site sur ordinateur, page complète : bandeau d'ouverture, rendez-vous en ligne, soins, équipe, histoire, visite, questions, contact" width="960" height="7498" class="comparateur-apres" data-ordinateur="assets/img/exemple/apres-ordinateur-long.webp" data-telephone="assets/img/exemple/apres-telephone-long.webp" loading="lazy">
                   <span class="comparateur-ligne" aria-hidden="true"><span class="comparateur-poignee"></span></span>
                 </div>
@@ -190,100 +178,91 @@
 
     <section class="section section-contraste" aria-labelledby="changeTitre">
       <div class="container">
-        <header class="tete-section">
-          <h2 id="changeTitre">Ce qui a changé, et pourquoi</h2>
-          <p>Chaque changement répond à une question que se pose un visiteur. L'ancien site a été relevé en novembre 2026.</p>
-        </header>
-        <ul class="sujets">
-          <li class="sujet">
-            <div class="sujet-texte">
-              <h3>Prendre <span class="insecable">rendez-vous</span></h3>
-              <p>L'adresse du service de réservation était écrite en toutes lettres, au milieu d'un texte. C'est maintenant un bouton, dès le haut de la page.</p>
-            </div>
+        <h2 id="changeTitre" class="grand">Six détails qui comptent.</h2>
+        <nav class="onglets" data-onglets aria-label="Les six détails">
+          <ul>
+            <li><a href="#rendez-vous">Rendez-vous</a></li>
+            <li><a href="#appeler">Appeler</a></li>
+            <li><a href="#ouvert">Ouvert ou fermé</a></li>
+            <li><a href="#soins">Les soins</a></li>
+            <li><a href="#histoire">L'histoire</a></li>
+            <li><a href="#ecrire">Écrire</a></li>
+          </ul>
+        </nav>
+        <div class="panneaux">
+          <section id="rendez-vous" class="paire" aria-labelledby="s-rendez-vous">
+            <h3 id="s-rendez-vous">L'adresse était écrite en toutes lettres. C'est maintenant un bouton.</h3>
             <figure class="sujet-vue sujet-avant">
-              <img src="assets/img/exemple/sujet-rendez-vous-avant.webp" alt="Ancien site : l'adresse complète du service de réservation, en texte souligné" width="840" height="560" loading="lazy">
+              <img src="assets/img/exemple/sujet-rendez-vous-avant.webp" alt="Ancien site : l'adresse complète du service de réservation, en texte souligné" width="840" height="560" loading="lazy">
               <figcaption>Avant</figcaption>
             </figure>
             <figure class="sujet-vue sujet-apres">
-              <img src="assets/img/exemple/sujet-rendez-vous-apres.webp" alt="Nouveau site : le bouton « Prendre rendez-vous en ligne » sous le titre de bienvenue" width="840" height="560" loading="lazy">
-              <figcaption>Maintenant</figcaption>
+              <img src="assets/img/exemple/sujet-rendez-vous-apres.webp" alt="Nouveau site : le bouton « Prendre rendez-vous en ligne » sous le titre de bienvenue" width="840" height="560" loading="lazy">
+              <figcaption>Après</figcaption>
             </figure>
-          </li>
-          <li class="sujet">
-            <div class="sujet-texte">
-              <h3>Appeler depuis un téléphone</h3>
-              <p>Le numéro était un simple texte, sans lien d'appel. Deux boutons, « Appeler » et « Rendez-vous », restent maintenant sous le pouce pendant toute la visite.</p>
-            </div>
+          </section>
+          <section id="appeler" class="paire" aria-labelledby="s-appeler">
+            <h3 id="s-appeler">Deux boutons restent sous le pouce pendant toute la visite.</h3>
             <figure class="sujet-vue sujet-avant">
-              <img src="assets/img/exemple/sujet-telephone-avant.webp" alt="Ancien site sur téléphone : le numéro affiché dans un cadre, sans lien" width="840" height="560" loading="lazy">
+              <img src="assets/img/exemple/sujet-telephone-avant.webp" alt="Ancien site sur téléphone : le numéro affiché dans un cadre, sans lien" width="840" height="560" loading="lazy">
               <figcaption>Avant</figcaption>
             </figure>
             <figure class="sujet-vue sujet-apres">
-              <img src="assets/img/exemple/sujet-telephone-apres.webp" alt="Nouveau site sur téléphone : les boutons Appeler et Rendez-vous fixés en bas de l'écran" width="840" height="560" loading="lazy">
-              <figcaption>Maintenant</figcaption>
+              <img src="assets/img/exemple/sujet-telephone-apres.webp" alt="Nouveau site sur téléphone : les boutons Appeler et Rendez-vous fixés en bas de l'écran" width="840" height="560" loading="lazy">
+              <figcaption>Après</figcaption>
             </figure>
-          </li>
-          <li class="sujet">
-            <div class="sujet-texte">
-              <h3>Savoir si c'est ouvert</h3>
-              <p>Il fallait lire les horaires, puis regarder l'heure. Le site le dit tout seul, selon l'heure de Paris, et rappelle le numéro des urgences.</p>
-            </div>
+          </section>
+          <section id="ouvert" class="paire" aria-labelledby="s-ouvert">
+            <h3 id="s-ouvert">Le site le dit tout seul, selon l'heure.</h3>
             <figure class="sujet-vue sujet-avant">
-              <img src="assets/img/exemple/sujet-ouvert-avant.webp" alt="Ancien site : les horaires de consultation en liste, sur fond bleu nuit" width="840" height="560" loading="lazy">
+              <img src="assets/img/exemple/sujet-ouvert-avant.webp" alt="Ancien site : les horaires de consultation en liste, sur fond bleu nuit" width="840" height="560" loading="lazy">
               <figcaption>Avant</figcaption>
             </figure>
             <figure class="sujet-vue sujet-apres">
-              <img src="assets/img/exemple/sujet-ouvert-apres.webp" alt="Nouveau site : les horaires avec la mention « Ouvert actuellement » et un point vert" width="840" height="560" loading="lazy">
-              <figcaption>Maintenant</figcaption>
+              <img src="assets/img/exemple/sujet-ouvert-apres.webp" alt="Nouveau site : les horaires avec la mention « Ouvert actuellement » et un point vert" width="840" height="560" loading="lazy">
+              <figcaption>Après</figcaption>
             </figure>
-          </li>
-          <li class="sujet">
-            <div class="sujet-texte">
-              <h3>Comprendre les soins</h3>
-              <p>Six mots sur une ligne sont devenus six cartes : une phrase d'explication, et la photo de la salle quand on touche la carte.</p>
-            </div>
+          </section>
+          <section id="soins" class="paire" aria-labelledby="s-soins">
+            <h3 id="s-soins">Six mots sur une ligne sont devenus six cartes.</h3>
             <figure class="sujet-vue sujet-avant">
-              <img src="assets/img/exemple/sujet-soins-avant.webp" alt="Ancien site : « Médecine — Chirurgie — Radiologie — Échographie — Hospitalisation &amp; Laboratoire d'analyses » sur une ligne" width="840" height="560" loading="lazy">
+              <img src="assets/img/exemple/sujet-soins-avant.webp" alt="Ancien site : « Médecine — Chirurgie — Radiologie — Échographie — Hospitalisation &amp; Laboratoire d'analyses » sur une ligne" width="840" height="560" loading="lazy">
               <figcaption>Avant</figcaption>
             </figure>
             <figure class="sujet-vue sujet-apres">
-              <img src="assets/img/exemple/sujet-soins-apres.webp" alt="Nouveau site : six cartes illustrées, une par soin, avec une phrase d'explication" width="840" height="560" loading="lazy">
-              <figcaption>Maintenant</figcaption>
+              <img src="assets/img/exemple/sujet-soins-apres.webp" alt="Nouveau site : six cartes illustrées, une par soin, avec une phrase d'explication" width="840" height="560" loading="lazy">
+              <figcaption>Après</figcaption>
             </figure>
-          </li>
-          <li class="sujet">
-            <div class="sujet-texte">
-              <h3>Découvrir la clinique</h3>
-              <p>L'histoire et l'équipe tenaient dans de longs paragraphes. L'histoire se lit en cinq dates, et les douze membres de l'équipe ont leur photo.</p>
-            </div>
+          </section>
+          <section id="histoire" class="paire" aria-labelledby="s-histoire">
+            <h3 id="s-histoire">Un long paragraphe se lit maintenant en cinq dates.</h3>
             <figure class="sujet-vue sujet-avant">
-              <img src="assets/img/exemple/sujet-histoire-avant.webp" alt="Ancien site : un long paragraphe de texte clair sur fond bleu nuit" width="840" height="560" loading="lazy">
+              <img src="assets/img/exemple/sujet-histoire-avant.webp" alt="Ancien site : un long paragraphe de texte clair sur fond bleu nuit" width="840" height="560" loading="lazy">
               <figcaption>Avant</figcaption>
             </figure>
             <figure class="sujet-vue sujet-apres">
-              <img src="assets/img/exemple/sujet-histoire-apres.webp" alt="Nouveau site : « Une belle histoire qui dure », une frise de dates à partir de 1986" width="840" height="560" loading="lazy">
-              <figcaption>Maintenant</figcaption>
+              <img src="assets/img/exemple/sujet-histoire-apres.webp" alt="Nouveau site : « Une belle histoire qui dure », une frise de dates à partir de 1986" width="840" height="560" loading="lazy">
+              <figcaption>Après</figcaption>
             </figure>
-          </li>
-          <li class="sujet">
-            <div class="sujet-texte">
-              <h3>Écrire à la clinique</h3>
-              <p>Les champs n'avaient que des consignes grisées, qui disparaissent quand on écrit. Chacun a maintenant son étiquette, et le formulaire est protégé contre les robots.</p>
-            </div>
+          </section>
+          <section id="ecrire" class="paire" aria-labelledby="s-ecrire">
+            <h3 id="s-ecrire">Chaque champ a son étiquette, et les robots restent dehors.</h3>
             <figure class="sujet-vue sujet-avant">
-              <img src="assets/img/exemple/sujet-ecrire-avant.webp" alt="Ancien site : trois champs sans étiquette et un bouton Envoyer" width="840" height="560" loading="lazy">
+              <img src="assets/img/exemple/sujet-ecrire-avant.webp" alt="Ancien site : trois champs sans étiquette et un bouton Envoyer" width="840" height="560" loading="lazy">
               <figcaption>Avant</figcaption>
             </figure>
             <figure class="sujet-vue sujet-apres">
-              <img src="assets/img/exemple/sujet-ecrire-apres.webp" alt="Nouveau site : un formulaire avec une étiquette au-dessus de chaque champ" width="840" height="560" loading="lazy">
-              <figcaption>Maintenant</figcaption>
+              <img src="assets/img/exemple/sujet-ecrire-apres.webp" alt="Nouveau site : un formulaire avec une étiquette au-dessus de chaque champ" width="840" height="560" loading="lazy">
+              <figcaption>Après</figcaption>
             </figure>
-          </li>
-        </ul>
-
-        <h3 class="changelog-titre" id="aussiTitre">Et aussi</h3>
+          </section>
+        </div>
+        <div class="deplis">
+          <details class="deplier">
+            <summary>Les autres changements</summary>
+            <div class="large">
         <div class="changelog-cadre">
-          <table class="changelog" aria-labelledby="aussiTitre">
+          <table class="changelog" aria-label="Les autres changements">
             <thead>
               <tr><th scope="col">Sujet</th><th scope="col">Avant</th><th scope="col">Maintenant</th></tr>
             </thead>
@@ -326,72 +305,55 @@
             </tbody>
           </table>
         </div>
+            </div>
+          </details>
+          <details class="deplier">
+            <summary>Ce que nous avons gardé</summary>
+            <div>
+              <ul class="liste-simple">
+                <li><strong>Le logo et la maison bleue.</strong> Ils restent au centre : la palette du site en découle directement.</li>
+                <li><strong>Les textes de la clinique.</strong> Le ton chaleureux et l'histoire, depuis l'ouverture du cabinet en 1986, sont repris et raccourcis.</li>
+                <li><strong>La réservation en ligne existante.</strong> Le service déjà utilisé par la clinique est conservé ; seul l'accès change.</li>
+                <li><strong>Le nom de domaine et l'hébergement.</strong> Ils restent au nom de la clinique, chez son hébergeur.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="gardeTitre">
-      <div class="container deux-colonnes">
-        <header class="tete-section">
-          <h2 id="gardeTitre">Ce que nous avons gardé</h2>
-          <p>Une refonte n'efface pas tout.</p>
-        </header>
-        <ul class="points">
-          <li><strong>Le logo et la maison bleue.</strong> Ils restent au centre : la palette du site en découle directement.</li>
-          <li><strong>Les textes de la clinique.</strong> Le ton chaleureux et l'histoire, depuis l'ouverture du cabinet en 1986, sont repris et raccourcis.</li>
-          <li><strong>La réservation en ligne existante.</strong> Le service déjà utilisé par la clinique est conservé ; seul l'accès change.</li>
-          <li><strong>Le nom de domaine et l'hébergement.</strong> Ils restent au nom de la clinique, chez son hébergeur.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="appel" aria-labelledby="appelTitre">
-      <div class="container appel-inner">
-        <h2 id="appelTitre">Et votre site, il ressemblerait à quoi ?</h2>
-        <p>Envoyez-nous son adresse : nous vous répondons par écrit sous 24 heures ouvrées. Vous dirigez une clinique ? Voyez aussi <a href="site-web-veterinaire.html">ce que nous prévoyons pour les vétérinaires</a>.</p>
-        <a class="button button-primary" href="contact.html">Demander un devis</a>
+    <section class="fin" aria-labelledby="finTitre">
+      <div class="container fin-grille">
+        <div>
+          <h2 id="finTitre">Et le vôtre, il ressemblerait à quoi ?</h2>
+          <p>Envoyez-nous son adresse. Réponse écrite sous 24 heures ouvrées.</p>
+          <a class="button button-primary" href="contact.html">Demander un devis</a>
+        </div>
+        <img src="assets/img/accueil/clavier.webp" alt="" width="1200" height="600" loading="lazy">
       </div>
     </section>
 
   </main>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-marque">
+    <div class="container pied">
+      <a class="pied-marque" href="./" aria-label="Meranto Studio, accueil">
         <img src="assets/logos/logo-horizontal-fond-sombre.svg" class="logo logo-dark" alt="Meranto Studio" width="170" height="50" loading="lazy">
         <img src="assets/logos/logo-horizontal-fond-clair.svg" class="logo logo-light" alt="Meranto Studio" width="170" height="50" loading="lazy">
-        <p>Des logiciels et des sites, pour les cliniques vétérinaires et les petites entreprises. Tout se fait par écrit.</p>
-      </div>
-      <nav aria-label="Logiciels">
-        <h2 class="footer-titre">Logiciels</h2>
-        <ul>
+      </a>
+      <nav aria-label="Toutes les pages">
+        <ul class="pied-liens">
           <li><a href="harmovet.html">HarmoVet</a></li>
-          <li><a href="demo-harmovet.html">Démo d'HarmoVet</a></li>
-          <li><a href="assistant-compte-rendu.html">Assistant compte rendu</a></li>
+          <li><a href="assistant-compte-rendu.html">Assistant</a></li>
           <li><a href="sur-mesure.html">Sur mesure</a></li>
-          <li><a href="tarifs.html">Tarifs</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Sites web">
-        <h2 class="footer-titre">Sites web</h2>
-        <ul>
-          <li><a href="offres.html">Formules</a></li>
-          <li><a href="methode.html">Méthode</a></li>
+          <li><a href="offres.html">Sites web</a></li>
           <li><a href="exemple.html">Réalisation</a></li>
-          <li><a href="site-web-veterinaire.html">Cliniques vétérinaires</a></li>
+          <li><a href="site-web-veterinaire.html">Sites de cliniques</a></li>
           <li><a href="tester-mon-site.html">Tester mon site</a></li>
-          <li><a href="faq.html">Questions fréquentes</a></li>
+          <li><a href="tarifs.html">Tarifs</a></li>
+          <li><a href="faq.html">Questions</a></li>
         </ul>
-      </nav>
-      <div>
-        <h2 class="footer-titre">Nous écrire</h2>
-        <ul>
+        <ul class="pied-liens pied-petits">
           <li><a href="mailto:contact@meranto-studio.com">contact@meranto-studio.com</a></li>
-          <li><a href="contact.html">Formulaire de demande</a></li>
-          <li class="footer-note">Réponse sous 24 heures ouvrées</li>
-        </ul>
-      </div>
-      <nav aria-label="Informations légales">
-        <h2 class="footer-titre">Informations</h2>
-        <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="accessibilite.html">Accessibilité</a></li>
@@ -399,16 +361,13 @@
         </ul>
       </nav>
     </div>
-    <div class="container footer-bas">
-      <p>© Meranto Studio</p>
-      <p>Aucun cookie, aucun suivi des visites, <a href="confidentialite.html#audience">en savoir plus</a>.</p>
-    </div>
   </footer>
 
   <script src="assets/js/config.js?v=318bf4c0" defer></script>
-  <script src="assets/js/app.js?v=507205bb" defer></script>
+  <script src="assets/js/app.js?v=c7588f37" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
-  
+  <script src="assets/js/onglets.js?v=f7d08694" defer></script>
+  <script src="assets/js/realisation.js?v=78e83a72" defer></script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

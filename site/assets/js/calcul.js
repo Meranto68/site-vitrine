@@ -6,37 +6,17 @@
     assistant: { mois: 29, an: 249, engagement: 6 },
   };
   const euros = (v) => `${v.toLocaleString("fr-FR")} €`;
-  const ligne = (texte, montant) => {
-    const li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("b");
-    s.textContent = texte;
-    b.textContent = montant;
-    li.append(s, b);
-    return li;
-  };
 
   const CALCULS = {
     harmovet(form, n) {
-      const p = PRIX.harmovet, f = p[form.elements.formule.value];
-      const enPlus = Math.max(0, n - p.compris), groupes = Math.ceil(enPlus / p.groupe);
-      const lignes = [ligne(`Formule ${f.nom}, ${p.compris} utilisateurs compris`, euros(f.mois))];
-      if (groupes) lignes.push(ligne(`${enPlus} personne${enPlus > 1 ? "s" : ""} de plus : ${groupes} groupe${groupes > 1 ? "s" : ""} de ${p.groupe}`, euros(groupes * p.parGroupe)));
-      const equipe = form.querySelector(".equipe");
-      equipe.replaceChildren(...Array.from({ length: 1 + groupes }, (_, g) => {
-        const li = document.createElement("li"), rang = document.createElement("span"), prix = document.createElement("small");
-        rang.append(...Array.from({ length: p.groupe }, (__, i) => { const x = document.createElement("i"); if (g * p.groupe + i < n) x.className = "la"; return x; }));
-        prix.textContent = g ? `+ ${euros(p.parGroupe)}` : "compris";
-        li.append(rang, prix);
-        return li;
-      }));
-      return { somme: f.mois + groupes * p.parGroupe, lignes, note: `La formule payée à l'année coûte ${euros(f.an)} au lieu de ${euros(f.mois * 12)}.` };
+      const p = PRIX.harmovet, groupes = Math.ceil(Math.max(0, n - p.compris) / p.groupe);
+      return { somme: p[form.elements.formule.value].mois + groupes * p.parGroupe };
     },
     assistant(form, n) {
-      const p = PRIX.assistant, an = form.elements.rythme.value === "an", unite = an ? p.an : p.mois;
-      const gain = n * (p.mois * 12 - p.an), postes = `${n} poste${n > 1 ? "s" : ""}`;
+      const p = PRIX.assistant, an = form.elements.rythme.value === "an";
       return {
-        somme: n * unite, avant: an ? n * p.mois * 12 : 0, unite: an ? "TTC par an" : "TTC par mois",
-        lignes: [ligne(`${postes} × ${euros(unite)}`, euros(n * unite))],
-        note: an ? `Le prix barré, c'est 12 mois à ${euros(p.mois)} : vous gardez ${euros(gain)}.` : `Engagement de ${p.engagement} mois. À l'année, ce serait ${euros(n * p.an)} : ${euros(gain)} de moins que 12 mois payés un par un.`,
+        somme: n * (an ? p.an : p.mois), avant: an ? n * p.mois * 12 : 0, unite: an ? "TTC par an" : "TTC par mois",
+        note: `${an ? `Au lieu de 12 mois à ${euros(p.mois)}.` : `Engagement de ${p.engagement} mois.`} L'abonnement éventuel à une IA n'est pas compris.`,
       };
     },
   };
@@ -51,10 +31,9 @@
       const r = CALCULS[form.dataset.calcul](form, n);
       zone("somme").textContent = euros(r.somme);
       const avant = zone("avant");
-      if (avant) { avant.hidden = !r.avant; avant.textContent = euros(r.avant || 0); }
+      if (avant) { avant.closest("s").hidden = !r.avant; avant.textContent = euros(r.avant || 0); }
       if (r.unite) zone("unite").textContent = r.unite;
-      zone("lignes").replaceChildren(...r.lignes);
-      zone("note").textContent = r.note;
+      if (r.note) zone("note").textContent = r.note;
       for (const b of form.querySelectorAll("[data-pas]")) b.disabled = borner(n + Number(b.dataset.pas)) === n;
     };
     form.addEventListener("input", calculer);

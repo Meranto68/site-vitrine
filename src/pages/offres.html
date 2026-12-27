@@ -1,13 +1,12 @@
-<!--meta {"titre": "Création et refonte de site web · Meranto Studio", "description": "Rafraîchissement (jusqu'à 5 pages, 5 jours ouvrés) ou refonte complète (6 à 10 pages, 10 jours ouvrés) : comparez les formules et options. Devis sous 48 h.", "image": "assets/img/og-sites.png", "imageAlt": "Un ancien site à gauche, le même remis à neuf à droite : Votre site web, remis à neuf en une à deux semaines, Meranto Studio", "nav": "sites", "service": "Création et refonte de sites web", "styles": ["mue.css", "atelier.css"], "scripts": ["etoile3d.js", "mue.js"]} -->
-    <section class="accueil" aria-labelledby="titrePage">
-      <div class="container accueil-grille">
-        <div class="accueil-texte">
-          <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> Sites web</p>
-          <h1 id="titrePage">Votre site, remis à neuf en une à deux semaines.</h1>
-          <p class="hero-lead">Un design propre à votre activité, lisible sur téléphone, en ligne sur votre nom de domaine.</p>
+<!--meta {"titre": "Création et refonte de site web · Meranto Studio", "description": "Rafraîchissement (jusqu'à 5 pages, 5 jours ouvrés) ou refonte complète (6 à 10 pages, 10 jours ouvrés) : comparez les formules et options. Devis sous 48 h.", "image": "assets/img/og-sites.png", "imageAlt": "Un ancien site à gauche, le même remis à neuf à droite : Votre site web, remis à neuf en une à deux semaines, Meranto Studio", "nav": "sites", "service": "Création et refonte de sites web", "styles": ["pages.css", "mue.css", "offres.css"], "scripts": ["etoile3d.js", "mue.js", "calendrier.js", "dates.js"], "fil": "Sites web", "fin": {"titre": "Envoyez-nous l'adresse de votre site.", "texte": "Une personne le regarde et vous répond par écrit, sous 24 heures ouvrées.", "lien": "contact.html", "bouton": "Demander un devis"}} -->
+    <section class="tete tete-cobalt" aria-labelledby="titrePage">
+      <div class="container tete-grille">
+        <div>
+          <h1 id="titrePage">Votre site, remis à neuf.</h1>
+          <p>Dessiné pour votre activité, lisible sur téléphone, sur votre nom de domaine.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="contact.html">Demander un devis</a>
-            <a class="button button-secondary" href="exemple.html">Voir une réalisation</a>
+            <a class="button button-secondary" href="exemple.html">Voir un avant / après</a>
           </div>
         </div>
         <figure class="mue" data-mue data-cote="apres">
@@ -191,34 +190,32 @@
               </div>
           </template>
         </figure>
-        <p class="garanties"><a class="lien-fort" href="tester-mon-site.html">Tester mon site actuel en dix questions</a></p>
       </div>
     </section>
 
-    <header class="container tete-section">
-      <h2 id="formulesTitre">Deux formules, selon l'état de votre site</h2>
-      <p>Le prix dépend du nombre de pages et des options. Vous recevez un devis détaillé sous 48 heures ouvrées, à signer en ligne.</p>
-    </header>
-
-    <section class="container formules formules-offres" aria-label="Les deux formules">
-      <div class="formule">
-        <span class="formule-lettre">Formule A</span>
-        <strong class="formule-nom">Rafraîchissement</strong>
-        <span class="formule-pour">Votre site est correct mais daté : design modernisé, textes mis à jour, corrections techniques.</span>
-        <span class="formule-faits"><span>Jusqu'à 5 pages</span><span>Prêt en 5 jours ouvrés</span></span>
-        <span class="pile" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    <section class="section container" id="formules" aria-labelledby="formulesTitre">
+      <h2 id="formulesTitre" class="grand">Une semaine, ou deux.</h2>
+      <div class="formules">
+        <div class="formule">
+          <h3>Rafraîchissement</h3>
+          <p class="formule-delai"><b>5 jours</b> ouvrés, jusqu'à 5 pages</p>
+          <p>Votre site est correct, mais daté.</p>
+          <span class="pile" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+          <a class="button" href="contact.html?formule=A">Devis rafraîchissement</a>
+        </div>
+        <div class="formule formule-b">
+          <h3>Refonte complète</h3>
+          <p class="formule-delai"><b>10 jours</b> ouvrés, 6 à 10 pages</p>
+          <p>Il ne vous ressemble plus, ou vous n'en avez pas.</p>
+          <span class="pile" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+          <a class="button" href="contact.html?formule=B">Devis refonte</a>
+        </div>
       </div>
-      <div class="formule formule-mise">
-        <span class="formule-lettre">Formule B</span>
-        <strong class="formule-nom">Refonte complète</strong>
-        <span class="formule-pour">Votre site ne vous ressemble plus, ou vous n'en avez pas : textes rédigés, fiche Google comprise.</span>
-        <span class="formule-faits"><span>6 à 10 pages</span><span>Prêt en 10 jours ouvrés</span></span>
-        <span class="pile" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-      </div>
-    </section>
-
-    <section class="section container" aria-labelledby="comparatifTitre">
-      <h2 id="comparatifTitre" class="titre-comparatif">Le détail, ligne par ligne</h2>
+      <p class="a-cote">Prix sur devis, sous 48 heures ouvrées. Deux tours de retouches compris.</p>
+      <div class="deplis">
+        <details class="deplier">
+          <summary>Comparer les deux formules, ligne par ligne</summary>
+          <div class="large">
       <div class="comparatif-cadre">
         <table class="comparatif">
           <caption class="visually-hidden">Comparatif des formules A (Rafraîchissement) et B (Refonte complète)</caption>
@@ -265,56 +262,52 @@
           </tfoot>
         </table>
       </div>
-      <p class="note">Le délai court à partir du moment où nous avons l'acompte et la fiche de démarrage complète. Il ne compte que notre temps de travail, pas vos relectures.</p>
-    </section>
-
-    <section class="section container" aria-labelledby="optionsTitre">
-      <header class="tete-section">
-        <h2 id="optionsTitre">Options</h2>
-        <p>À ajouter à l'une ou l'autre formule.</p>
-      </header>
-      <ul class="options">
-        <li><strong>Page supplémentaire</strong><span>Au-delà du nombre de pages de la formule.</span></li>
-        <li><strong>Rédaction d'une page</strong><span>Nous écrivons le texte à partir de vos informations.</span></li>
-        <li><strong>Fiche d'établissement Google</strong><span>Pour la formule A (incluse dans la B).</span></li>
-        <li><strong>Référencement du site</strong><span>Titres, descriptions, données structurées, plan du site, vitesse, liens entre pages, rapport. Nous nous engageons sur le travail fourni, jamais sur un classement.</span></li>
-        <li><strong>Langue supplémentaire</strong><span>Une version traduite, publiée seulement après votre relecture.</span></li>
-      </ul>
-    </section>
-
-    <section class="section container" aria-labelledby="suiviTitre">
-      <header class="tete-section">
-        <h2 id="suiviTitre">Après la mise en ligne : le suivi mensuel</h2>
-        <p>Si vous le souhaitez, nous gardons un œil sur votre site.</p>
-      </header>
-      <div class="suivi-mensuel">
-        <ul class="liste-coches">
-          <li>Deux petites modifications par mois (horaires, actualité, équipe)</li>
-          <li>Sauvegardes régulières de votre site</li>
-          <li>Surveillance : nous vous prévenons si le site ne répond plus</li>
-          <li>L'hébergement et le nom de domaine restent à votre nom</li>
-        </ul>
-        <p class="note">Engagement de 12 mois, puis sans engagement : résiliable avec un mois de préavis. Tarif indiqué dans votre devis.</p>
+          </div>
+        </details>
+        <details class="deplier">
+          <summary>Les options, et le suivi après la mise en ligne</summary>
+          <div>
+            <ul class="liste-options">
+              <li><strong>Page ou texte en plus</strong>, rédigé à partir de vos informations.</li>
+              <li><strong>Fiche d'établissement Google</strong>, comprise dans la refonte.</li>
+              <li><strong>Référencement du site</strong> : nous nous engageons sur le travail fourni, jamais sur un classement.</li>
+              <li><strong>Autre langue</strong>, publiée seulement après votre relecture.</li>
+              <li><strong>Suivi mensuel</strong> : deux petites modifications par mois, sauvegardes et surveillance. Engagement de 12 mois, puis un mois de préavis.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section class="section container" aria-labelledby="autresTitre">
-      <header class="tete-section"><h2 id="autresTitre">Pour aller plus loin</h2></header>
-      <ul class="options options-paire">
-        <li><strong><a href="methode.html">Notre méthode, étape par étape</a></strong><span>Qui fait quoi, et les dates si vous nous écriviez aujourd'hui.</span></li>
-        <li><strong><a href="exemple.html">Une réalisation expliquée</a></strong><span>Le site d'une clinique vétérinaire à Altkirch, avant et après.</span></li>
-        <li><strong><a href="site-web-veterinaire.html">Les sites de cliniques vétérinaires</a></strong><span>Un mardi à 10 h, un dimanche à 22 h, et les règles de la profession.</span></li>
-        <li><strong><a href="faq.html">Questions fréquentes</a></strong><span>Délais, paiement, propriété du site, retouches.</span></li>
-      </ul>
+    <section class="section section-contraste" id="dates" aria-labelledby="datesTitre">
+      <div class="container">
+        <h2 id="datesTitre" class="grand">Écrivez aujourd'hui, en ligne <span class="insecable" data-date="ligne">en une à deux semaines</span>.</h2>
+        <form class="dates-choix" autocomplete="off" hidden>
+          <fieldset>
+            <legend class="visually-hidden">Formule</legend>
+            <div class="deux-choix">
+              <label><input type="radio" name="formule" value="A" checked><span>Rafraîchissement</span></label>
+              <label><input type="radio" name="formule" value="B"><span>Refonte complète</span></label>
+            </div>
+          </fieldset>
+          <label class="dates-rythme" for="votreTemps">Votre temps pour signer et relire
+            <span><input type="range" id="votreTemps" name="temps" min="2" max="20" value="6"><output for="votreTemps">6 jours ouvrés</output></span>
+          </label>
+        </form>
+        <ol class="etapes">
+          <li><b data-date="demande">Aujourd'hui</b><strong>Vous écrivez</strong>Deux minutes, sans appel.</li>
+          <li><b data-date="devis">Sous 48 heures ouvrées</b><strong>Vous signez le devis</strong>Acompte de 30 %, et votre fiche à remplir.</li>
+          <li><b data-date="apercu">5 ou 10 jours ouvrés plus tard</b><strong>Vous relisez l'aperçu</strong>Sur un lien privé. On retouche.</li>
+          <li><b data-date="ligne">Après votre accord</b><strong>Il est en ligne</strong>L'ancien est sauvegardé, le solde réglé avant.</li>
+        </ol>
+        <p class="note">Une estimation en jours ouvrés. Le délai qui nous engage est celui de votre devis.</p>
+      </div>
     </section>
 
-    <section class="appel" aria-labelledby="appelTitre">
-      <div class="container appel-inner">
-        <h2 id="appelTitre">Vous hésitez entre A et B ?</h2>
-        <p>Dix questions sur votre site actuel suffisent pour une première indication. Ou envoyez-nous son adresse : nous vous conseillons par écrit.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="tester-mon-site.html">Tester mon site</a>
-          <a class="button button-secondary" href="contact.html">Demander conseil</a>
-        </div>
-      </div>
+    <section class="section container" aria-label="Aller plus loin">
+      <ul class="suites">
+        <li><a href="exemple.html">Voir une clinique refaite <span>Avant, après</span></a></li>
+        <li><a href="tester-mon-site.html">Tester votre site actuel <span>Dix questions</span></a></li>
+        <li><a href="site-web-veterinaire.html">Vous êtes vétérinaire ? <span>Un dimanche à 22 h</span></a></li>
+      </ul>
     </section>
