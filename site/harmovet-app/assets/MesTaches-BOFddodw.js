@@ -1,1 +1,0 @@
-import{do as e,et as t,fo as n}from"./index-DcShPflI.js";var r=n();function i(){let{profile:n}=e();return r.jsx(t,{userId:n.id})}export{i as default};
