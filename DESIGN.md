@@ -68,7 +68,9 @@ Couleurs communes, tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` →
 
 - Affiche des prix (`.affiche`) : une ligne par prix, comme un tarif au mur. Pas de cartes de tarif.
 - Calculateur (`.calcul`) : à gauche les questions, à droite le total dans la couleur du logiciel, avec le détail ligne par ligne. Pour HarmoVet, l'équipe est dessinée par groupes de cinq : on voit d'où vient chaque tranche de 10 €.
-- Démo HarmoVet (`demo-harmovet.css`) : garde ses propres couleurs (corail, encre, sable) quel que soit le thème du site, comme l'appli chez une clinique. Tableau de la semaine si la place suffit, sinon un jour à la fois.
+- Démo HarmoVet (`demo.css`) : la vraie appli dans un cadre sombre, le choix de la formule et de la personne au-dessus. Elle garde ses couleurs (corail, encre, sable) quel que soit le thème du site. Sur téléphone, le cadre est un aperçu et un bouton ouvre l'appli en entier.
+- Prix barré (`s.avant`) : seulement pour comparer 12 mois payés un par un au prix à l'année, et toujours expliqué à côté.
+- Adapter l'affichage : panneau à droite (en bas sur téléphone), la page reste visible pour voir l'effet de chaque réglage.
 - Consultation (`consultation.css`) : les paroles à gauche, la fiche à droite ; toucher une phrase montre où elle arrive. Une parole écartée est barrée, avec la raison en toutes lettres.
 - Tableur (`tableur.css`) : les vrais défauts d'un fichier fatigué (« NE PAS TOUCHER », #REF!). L'outil « après » n'a jamais les couleurs de Meranto.
 

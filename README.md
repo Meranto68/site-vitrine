@@ -6,10 +6,10 @@ Parti pris graphique (détail dans `DESIGN.md`) : l'accueil pose une question et
 ## Les pages
 | Page | À quoi elle sert |
 |---|---|
-| `index.html` | Accueil : « Qu'est-ce qui vous fait perdre du temps ? », les quatre activités à égalité, l'histoire de la Maison Bleue, les prix d'appel. |
-| `harmovet.html` | HarmoVet : la démo dans la page, une journée type, les 22 modules, le calculateur de prix, les questions fréquentes. |
-| `demo-harmovet.html` | La même démo en grand, avec quatre missions à cocher. |
-| `assistant-compte-rendu.html` | L'assistant : la consultation de Rose rejouée phrase par phrase, ce qu'il faut pour l'utiliser, le prix par poste, l'essai d'une heure. |
+| `index.html` | Accueil : « Qu'est-ce qui vous fait perdre du temps ? », les quatre activités à égalité, d'où vient HarmoVet, le site de la Maison Bleue avant et après, les prix d'appel. |
+| `harmovet.html` | HarmoVet : la vraie appli en démo dans la page (formules Essentiel et Clinique), comment elle est née, une journée type, les 22 modules, le calculateur de prix, les questions fréquentes. |
+| `demo-harmovet.html` | La même démo en grand, avec des choses à essayer qui se cochent toutes seules. |
+| `assistant-compte-rendu.html` | L'assistant : la consultation de Rose rejouée phrase par phrase, ce qu'il faut pour l'utiliser, les IA à brancher et leurs limites, le prix par poste (année comparée à 12 mois), l'essai d'une heure. |
 | `sur-mesure.html` | Outils sur mesure, sur devis : un tableur fatigué devient un outil (trois exemples imaginés). |
 | `offres.html` | Sites web : l'étoile qui remet un vieux site à neuf, puis les deux formules, ligne par ligne. |
 | `tarifs.html` | Tous les prix : deux calculateurs (HarmoVet, assistant) et ce qui est sur devis. |
@@ -28,9 +28,10 @@ Parti pris graphique (détail dans `DESIGN.md`) : l'accueil pose une question et
 - `site/` : **le site prêt à publier** (pages assemblées, styles, scripts, polices, images, `.htaccess`, `sitemap.xml`, `robots.txt`, `llms.txt`).
 - `outils/assembler.mjs` : assemble `src/` vers `site/` ; ajoute aussi les données structurées (organisation, fil d'Ariane, services, questions fréquentes), le plan du site avec la date de dernière modification de chaque page, un numéro de version aux styles et scripts, et les espaces insécables du français (avant : ; ? ! » € %).
 - `DESIGN.md` : le système visuel (couleurs, polices, espacements, composants, mouvement). Les valeurs sont dans `site/assets/css/tokens.css`.
-- `site/assets/css/styles.css` : les styles communs. `atelier.css` : ce que partagent l'accueil et les pages logiciels (couleur de chaque activité, affiche des prix, calculateurs). Une page qui a ses propres éléments a sa propre feuille : `accueil.css`, `produits.css`, `demo-harmovet.css`, `consultation.css`, `tableur.css`, `mue.css` (Sites web et Sur mesure), `test.css`, `realisation.css`, `veterinaire.css`, `methode.css`.
+- `site/assets/css/styles.css` : les styles communs. `atelier.css` : ce que partagent l'accueil et les pages logiciels (couleur de chaque activité, affiche des prix, calculateurs). Une page qui a ses propres éléments a sa propre feuille : `accueil.css`, `produits.css`, `demo.css`, `consultation.css`, `tableur.css`, `mue.css` (Sites web et Sur mesure), `test.css`, `realisation.css`, `veterinaire.css`, `methode.css`.
 - `site/assets/js/etoile3d.js` : l'étoile 3D des pages Sites web et Sur mesure et de la page 404 (s'arrête hors écran, figée si « réduire les animations », étoile plate si la 3D n'est pas disponible). `mue.js` : la fenêtre avant / après.
-- **Démo HarmoVet** : `site/assets/js/demo-harmovet.js`. Clinique, équipe et produits imaginaires ; rien n'est enregistré ni envoyé, tout s'efface en rechargeant la page. C'est une version simplifiée (5 modules sur 22), pas la vraie application. `missions.js` coche les missions de la page démo.
+- **Démo HarmoVet** : `site/harmovet-app/` est la vraie application, fabriquée depuis le dépôt `gestion-equipe` (dossier `demo/`, mode d'emploi dans `demo/LISEZ-MOI.md`) : ne rien modifier ici à la main, remplacer tout le dossier. Clinique, équipe et produits imaginaires ; aucun appel réseau, tout s'efface en rechargeant. `src/partials/demo.html` (placé par `{{demo}}` dans une page), `demo.js` et `demo.css` : le cadre et le choix de la formule et de la personne. Le `.htaccess` autorise ce cadre pour le site lui-même seulement (`X-Frame-Options SAMEORIGIN`).
+- **Adapter l'affichage** (bouton « Aa ») : le panneau est dans `src/partials/entete.html`, les réglages dans `preferences.js` (appliqués avant l'affichage) et `app.js` (le panneau). Pour ajouter une option : une clé dans `DEPART`, un champ du même nom dans le panneau, une règle CSS.
 - **Prix** : tous les montants des calculateurs sont en haut de `site/assets/js/calcul.js` (`PRIX`). Si un prix change, changez aussi les textes des pages (accueil, HarmoVet, assistant, tarifs).
 - **Essai d'une heure de l'assistant** : le bouton ouvre le formulaire de contact déjà rempli. Quand la page d'essai existe, collez son adresse dans `site/assets/js/config.js` (`MERANTO_LIENS`) : tous les boutons y mènent.
 - `site/assets/js/consultation.js` : la consultation de Rose, page de l'assistant (dialogue écrit pour nos essais).
