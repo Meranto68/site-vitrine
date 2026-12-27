@@ -49,7 +49,8 @@
 .tete-demo .tete-logo { height: 2.2rem; margin-bottom: .8rem; }
 .tete .tete-demo h1 { font-size: clamp(2.6rem, 4.85cqw, 4rem); }
 .tete .container.tete-demo > p { max-width: none; margin-top: .6rem; }
-.demo-accroche { background: linear-gradient(var(--corail) 0 22rem, transparent 22rem); scroll-margin-top: 0; }
+/* Un pixel de recouvrement : sans lui, un écran réglé à 150 % laisse passer un trait sombre entre les deux aplats corail. */
+.demo-accroche { padding-top: 1px; margin-top: -1px; background: linear-gradient(var(--corail) 0 22rem, transparent 22rem); scroll-margin-top: 0; }
 
 :root[data-contrast="high"] .demo-accroche { padding-top: 2rem; background: none; }
 
