@@ -303,7 +303,7 @@ p { text-wrap: pretty; }
 /* À droite sur grand écran, en bas sur téléphone : la page reste visible, on voit tout de suite l'effet de chaque réglage. */
 .access-bouton { position: relative; }
 .access-aa { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
-.access-compte { position: absolute; top: -.35rem; right: -.35rem; min-width: 1.35rem; padding: 0 .3rem; border-radius: 99px; background: var(--action); color: var(--action-text); font-size: .8rem; font-weight: 700; line-height: 1.35rem; text-align: center; }
+.access-compte { position: absolute; top: -.6rem; right: -.5rem; min-width: 1.35rem; padding: 0 .3rem; border-radius: 99px; background: var(--action); color: var(--action-text); font-size: .8rem; font-weight: 700; line-height: 1.35rem; text-align: center; }
 
 .access-panel {
   position: fixed;
@@ -1747,6 +1747,8 @@ p { text-wrap: pretty; }
 .site-footer li { padding: .22rem 0; font-size: .97rem; }
 .site-footer li a { color: var(--ink); text-decoration: none; }
 .site-footer li a:hover { color: var(--accent-text); text-decoration: underline; }
+.site-footer .lien-bouton { text-decoration: none; }
+.site-footer .lien-bouton:hover { color: var(--accent-text); text-decoration: underline; }
 .footer-note { color: var(--muted); font-size: .9rem; }
 
 .footer-bas {
