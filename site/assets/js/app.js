@@ -9,7 +9,7 @@
   const themeToggle = $("themeToggle"), accessToggle = $("accessToggle"), accessPanel = $("accessPanel"), accessForm = $("accessForm");
   const PROFILS = {
     grand: { taille: 130, contraste: true, curseur: true },
-    lecture: { police: true, espace: true, liens: true, regle: true },
+    lecture: { police: true, espace: true, liens: true },
     calme: { doux: true, calme: true },
   };
   let prefs = affichage.lire();
@@ -62,7 +62,7 @@
   accessForm.addEventListener("submit", (e) => e.preventDefault());
   $("increaseText").addEventListener("click", () => changer({ taille: Math.min(200, prefs.taille + 10) }));
   $("decreaseText").addEventListener("click", () => changer({ taille: Math.max(100, prefs.taille - 10) }));
-  $("resetAccess").addEventListener("click", () => { changer({ ...affichage.DEPART }); $("accessTitle").focus(); });
+  $("resetAccess").addEventListener("click", () => { changer({ ...affichage.DEPART }); $("accessTitle").focus({ preventScroll: true }); });
   // Un raccourci pressé une seconde fois se retire.
   for (const b of accessForm.querySelectorAll("[data-profil]")) {
     b.addEventListener("click", () => {
@@ -75,12 +75,12 @@
     ouvreur = bouton;
     accessPanel.hidden = false;
     accessToggle.setAttribute("aria-expanded", "true");
-    $("accessTitle").focus();
+    $("accessTitle").focus({ preventScroll: true });
   };
   const fermerPanneau = () => {
     accessPanel.hidden = true;
     accessToggle.setAttribute("aria-expanded", "false");
-    ouvreur.focus();
+    ouvreur.focus({ preventScroll: true });
   };
   accessToggle.addEventListener("click", () => (accessPanel.hidden ? ouvrirPanneau(accessToggle) : fermerPanneau()));
   $("accessFermer").addEventListener("click", fermerPanneau);
