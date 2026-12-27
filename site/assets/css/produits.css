@@ -1,6 +1,7 @@
 /* Pages HarmoVet, démo, assistant, sur mesure et tarifs : ce qui leur est propre. */
 
 .titre-large { max-width: 19ch; margin-bottom: clamp(1.8rem, 4vw, 3rem); font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -.04em; }
+.page-tete-large.container > h1 { max-width: 60rem; font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.045em; }
 .faq-produit { max-width: 52rem; }
 .faq-produit > h2 { margin-bottom: 1.4rem; }
 .demo-secours { padding: 3rem 1.5rem; margin: 0; text-align: center; }
