@@ -190,7 +190,7 @@
   height: auto;
 }
 
-.bascule {
+.moments {
   display: inline-flex;
   padding: .25rem;
   border: 1px solid var(--line);
@@ -415,5 +415,5 @@
 }
 
 @container page (width <= 17rem) {
-  .bascule { flex-wrap: wrap; border-radius: var(--radius-md); }
+  .moments { flex-wrap: wrap; border-radius: var(--radius-md); }
 }

@@ -1,5 +1,5 @@
 // Accueil : une seule scène 3D pour toute la page. 44 blocs en vrac se rangent au fil du défilement et forment, tour à tour,
-// un planning, une onde et sa fiche, un tableur puis l'outil qui le remplace, un site web, un clavier.
+// un site web, un tableur puis l'outil qui le remplace, un planning, une onde et sa fiche, un clavier.
 // WebGL 2 écrit à la main, sans bibliothèque. Les mots importants sont dans la page : la scène est un décor (aria-hidden).
 // - Pas de WebGL 2, « Sans animation », contraste renforcé ou erreur : une image fixe par étape (voir accueil.css et preferences.js).
 // - Le calcul s'arrête quand la scène n'est plus visible ou que l'onglet est en arrière-plan.
@@ -203,7 +203,8 @@
   }
 
   // L'ordre de la page. « arret » : le numéro de l'écran où le rangement s'affiche.
-  const SUITE = [{ faire: vrac, arret: 0 }, { faire: planning, arret: 1 }, { faire: onde, arret: 2 }, { faire: tableur, arret: 3 }, { faire: outil, arret: 3 }, { faire: site, arret: 4 }, { faire: clavier, arret: 5 }];
+  const SUITE = [{ faire: vrac, arret: 0 }, { faire: site, arret: 1 }, { faire: tableur, arret: 2 }, { faire: outil, arret: 2 }, { faire: planning, arret: 3 }, { faire: onde, arret: 4 }, { faire: clavier, arret: 5 }];
+  const RANG = (faire) => SUITE.findIndex((s) => s.faire === faire), RANG_ONDE = RANG(onde), RANG_CASSE = RANG(tableur);
 
   /** Qui va où ? Chaque bloc rejoint une place proche de la sienne : le total des trajets est le plus court possible (méthode hongroise). */
   function attribuer(de, vers, tailleDe, tailleVers) {
@@ -547,7 +548,7 @@
     // Point de la scène sous la souris : les blocs proches se soulèvent.
     const main = etat.survol > .01 ? pointeur() : null;
     const poids = (n) => borner(1 - Math.abs(p - n) * 2.2);
-    const wVrac = poids(0), wOnde = poids(2), wCasse = poids(3), wClavier = poids(rangements.length - 1);
+    const wVrac = poids(0), wOnde = poids(RANG_ONDE), wCasse = poids(RANG_CASSE), wClavier = poids(rangements.length - 1);
     const frappe = (temps * 4.4) % 34, lettre = Math.floor(frappe), appui = Math.sin(borner((frappe - lettre) * 1.5) * Math.PI);
     for (let i = 0; i < NB; i++) {
       const a = A.blocs[i], b = B.blocs[i], t = doux((f - B.retard[i]) / .62), [e1, e2, e3] = rangements.elans[i];
@@ -563,7 +564,7 @@
       }
       const barre = a.sorte === "onde" ? 1 - t : b.sorte === "onde" ? t : 0;
       if (wOnde && barre) { const n = (a.sorte === "onde" ? a : b).n; h *= 1 + wOnde * barre * .5 * (Math.sin(temps * 5.1 + n * .9) * .55 + Math.sin(temps * 3.3 - n * .5) * .45); }
-      if (wCasse && k === 3 && a.z > .6) z += Math.sin(temps * 9 + i) * .012 * wCasse * (1 - t);
+      if (wCasse && k === RANG_CASSE && a.z > .6) z += Math.sin(temps * 9 + i) * .012 * wCasse * (1 - t);
       const touche = b.sorte === "touche" && k === rangements.length - 2;
       if (wClavier && touche && b.n >= 0 && FRAPPE[lettre] === b.n) z -= appui * .22 * wClavier;
       if (main) {

@@ -1,20 +1,12 @@
 # Meranto Studio
 
-> Meranto Studio fabrique des logiciels pour les cliniques vétérinaires, des outils sur mesure et des sites web, partout en France. Tout se fait par écrit : contact@meranto-studio.com.
+> Meranto Studio crée des sites web et des outils sur mesure pour tous les métiers (artisans, commerces, cabinets), et des logiciels pour les cliniques vétérinaires, partout en France. Tout se fait par écrit : contact@meranto-studio.com.
 
 ## Prix (TTC)
 
 - HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel 49 € par mois (490 € par an), Clinique 89 € par mois (890 € par an), 5 utilisateurs compris, puis 10 € par mois (100 € par an) par groupe de 5. Démo sans compte : la vraie application, en formule Essentiel ou Clinique.
 - Assistant compte rendu pour vétérinaires : 29 € par mois (engagement de 6 mois) ou 249 € par an, par poste. Essai gratuit d'une heure. Plusieurs IA peuvent être connectées, même gratuites avec leurs limites (Gemini, Mistral, GitHub Copilot, OpenRouter), ou avec un abonnement (ChatGPT, Claude, Grok).
-- Outils sur mesure et sites web : sur devis, envoyé sous 48 heures ouvrées.
-
-## Logiciels
-
-- [HarmoVet, logiciel de planning pour clinique vétérinaire](https://meranto-studio.com/harmovet.html) : Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.
-- [Démo du logiciel HarmoVet, sans compte](https://meranto-studio.com/demo-harmovet.html) : Essayez la vraie application HarmoVet avec une clinique vétérinaire imaginaire, en formule Essentiel ou Clinique. Sans compte, rien n'est enregistré.
-- [Assistant IA de compte rendu vétérinaire](https://meranto-studio.com/assistant-compte-rendu.html) : Il écoute la consultation, rédige l'anamnèse et l'examen, et remplit la fiche dans VetoPartner. 29 € TTC par mois et par poste, 1 heure d'essai gratuit.
-- [Logiciel sur mesure à la place du tableur](https://meranto-studio.com/sur-mesure.html) : Une application, un outil interne ou une automatisation conçus pour votre métier. Devis détaillé sous 48 heures ouvrées, sans engagement avant signature.
-- [Tarifs TTC des logiciels et des sites](https://meranto-studio.com/tarifs.html) : HarmoVet dès 49 € TTC par mois, assistant compte rendu à 29 € TTC par mois et par poste, sites web et outils sur mesure sur devis. Tous les prix sur une page.
+- Sites web et outils sur mesure, tous métiers : sur devis, envoyé sous 48 heures ouvrées.
 
 ## Sites web
 
@@ -24,6 +16,14 @@
 - [Votre site est-il à refaire ? Le test](https://meranto-studio.com/tester-mon-site.html) : Dix questions simples pour savoir si votre site web est à refaire : téléphone, sécurité, vitesse, informations à jour. Bilan immédiat, rien n'est envoyé.
 - [Questions fréquentes : sites et logiciels](https://meranto-studio.com/faq.html) : Délais, prix, paiement, propriété du site, données d'HarmoVet, IA de l'assistant : les réponses aux questions les plus fréquentes, par sujet.
 
+## Outils sur mesure et logiciels
+
+- [Logiciel sur mesure à la place du tableur](https://meranto-studio.com/sur-mesure.html) : Une application, un outil interne ou une automatisation conçus pour votre métier. Devis détaillé sous 48 heures ouvrées, sans engagement avant signature.
+- [HarmoVet, logiciel de planning pour clinique vétérinaire](https://meranto-studio.com/harmovet.html) : Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.
+- [Démo du logiciel HarmoVet, sans compte](https://meranto-studio.com/demo-harmovet.html) : Essayez la vraie application HarmoVet avec une clinique vétérinaire imaginaire, en formule Essentiel ou Clinique. Sans compte, rien n'est enregistré.
+- [Assistant IA de compte rendu vétérinaire](https://meranto-studio.com/assistant-compte-rendu.html) : Il écoute la consultation, rédige l'anamnèse et l'examen, et remplit la fiche dans VetoPartner. 29 € TTC par mois et par poste, 1 heure d'essai gratuit.
+- [Tarifs TTC des logiciels et des sites](https://meranto-studio.com/tarifs.html) : Sites web et outils sur mesure sur devis, pour tous les métiers. HarmoVet dès 49 € TTC par mois et assistant à 29 € TTC pour les cliniques vétérinaires.
+
 ## Contact
 
-- [Nous écrire : devis, essai ou question](https://meranto-studio.com/contact.html) : Site web, HarmoVet, assistant compte rendu ou outil sur mesure : décrivez votre besoin en deux minutes. Réponse écrite sous 24 heures ouvrées.
+- [Nous écrire : devis, essai ou question](https://meranto-studio.com/contact.html) : Site web, outil sur mesure, HarmoVet ou assistant compte rendu : décrivez votre besoin en deux minutes. Réponse écrite sous 24 heures ouvrées.

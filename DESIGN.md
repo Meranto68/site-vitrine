@@ -54,7 +54,7 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 - Listes et questions : traits pleins de 2 px à l'encre, sans cadre.
 
 ## La scène de l'accueil (`scene3d.js`, `accueil.css`)
-- 44 blocs, sept rangements : vrac, planning (seul le mardi est écrit), onde et fiche, tableur cassé, outil, site (carreaux d'une vraie capture ; l'ordinateur et le téléphone ne se chevauchent jamais), clavier.
+- 44 blocs, sept rangements : vrac, site (carreaux d'une vraie capture ; l'ordinateur et le téléphone ne se chevauchent jamais), tableur cassé, outil, planning (seul le mardi est écrit), onde et fiche, clavier. L'ordre se change dans `SUITE` (`scene3d.js`) et dans `index.html`, ensemble. Ce qui sert à tous les métiers vient avant ce qui est réservé aux cliniques.
 - Le défilement commande : rien ne se range tout seul. Au repos, de petits mouvements (le tas flotte, la voix ondule, le clavier tape « bonjour ») et l'étoile qui tourne.
 - La scène est un décor (`aria-hidden`) : tout ce qui compte est écrit à côté. Elle tourne à 30 images par seconde au repos, s'arrête hors écran, baisse sa netteté si le défilement saccade (et la reprend si cela n'aide pas). Objectif : moins de 7 ms par image sur une carte graphique de portable (Intel UHD 620).
 - Le logo n'est jamais mis en 3D ; seule l'étoile l'est.

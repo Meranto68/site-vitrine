@@ -105,9 +105,9 @@ function donneesStructurees(meta, contenu, chemin, modifie) {
       url: `${URL_SITE}/`,
       logo: URL_LOGO,
       email: "contact@meranto-studio.com",
-      description: "Meranto Studio fabrique des logiciels pour les cliniques vétérinaires (HarmoVet, assistant compte rendu), des outils sur mesure et des sites web.",
+      description: "Meranto Studio crée des sites web et des outils sur mesure pour tous les métiers (artisans, commerces, cabinets), et des logiciels pour les cliniques vétérinaires (HarmoVet, assistant compte rendu).",
       areaServed: { "@type": "Country", name: "France" },
-      knowsAbout: ["Logiciel de planning pour clinique vétérinaire", "Compte rendu de consultation vétérinaire", "Application métier sur mesure", "Création et refonte de sites web"],
+      knowsAbout: ["Création et refonte de sites web", "Application métier sur mesure", "Logiciel de planning pour clinique vétérinaire", "Compte rendu de consultation vétérinaire"],
       contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: "contact@meranto-studio.com", availableLanguage: "French" },
     });
     blocs.push({
@@ -254,21 +254,21 @@ const lien = (chemin) => { const p = parChemin.get(chemin); return `- [${p.titre
 const h = PRIX.harmovet, a = PRIX.assistant;
 writeFileSync(join(racine, "site/llms.txt"), `# Meranto Studio
 
-> Meranto Studio fabrique des logiciels pour les cliniques vétérinaires, des outils sur mesure et des sites web, partout en France. Tout se fait par écrit : contact@meranto-studio.com.
+> Meranto Studio crée des sites web et des outils sur mesure pour tous les métiers (artisans, commerces, cabinets), et des logiciels pour les cliniques vétérinaires, partout en France. Tout se fait par écrit : contact@meranto-studio.com.
 
 ## Prix (TTC)
 
 - HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel ${h.essentiel.mois} € par mois (${h.essentiel.an} € par an), Clinique ${h.clinique.mois} € par mois (${h.clinique.an} € par an), ${h.compris} utilisateurs compris, puis ${h.parGroupe.mois} € par mois (${h.parGroupe.an} € par an) par groupe de ${h.groupe}. Démo sans compte : la vraie application, en formule Essentiel ou Clinique.
 - Assistant compte rendu pour vétérinaires : ${a.mois} € par mois (engagement de ${a.engagement} mois) ou ${a.an} € par an, par poste. Essai gratuit d'une heure. Plusieurs IA peuvent être connectées, même gratuites avec leurs limites (Gemini, Mistral, GitHub Copilot, OpenRouter), ou avec un abonnement (ChatGPT, Claude, Grok).
-- Outils sur mesure et sites web : sur devis, envoyé sous 48 heures ouvrées.
-
-## Logiciels
-
-${["harmovet.html", "demo-harmovet.html", "assistant-compte-rendu.html", "sur-mesure.html", "tarifs.html"].map(lien).join("\n")}
+- Sites web et outils sur mesure, tous métiers : sur devis, envoyé sous 48 heures ouvrées.
 
 ## Sites web
 
 ${["offres.html", "exemple.html", "site-web-veterinaire.html", "tester-mon-site.html", "faq.html"].map(lien).join("\n")}
+
+## Outils sur mesure et logiciels
+
+${["sur-mesure.html", "harmovet.html", "demo-harmovet.html", "assistant-compte-rendu.html", "tarifs.html"].map(lien).join("\n")}
 
 ## Contact
 

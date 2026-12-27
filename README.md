@@ -1,7 +1,7 @@
 # Site vitrine Meranto Studio
 
 Site statique (HTML, CSS, JavaScript, sans framework ni dépendance) pour **meranto-studio.com**.
-Parti pris (détail dans `DESIGN.md`) : **un écran, une phrase**. L'accueil est une seule scène 3D : un tas de blocs en désordre qui se range au fil du défilement et devient, tour à tour, un planning, une fiche de consultation, un outil, un site, un clavier. Une couleur par activité (corail HarmoVet, vert assistant, feuille de tableur sur mesure, bleu sites). Les pages intérieures montrent le produit, disent une chose à la fois, et replient le reste.
+Parti pris (détail dans `DESIGN.md`) : **un écran, une phrase**. L'accueil est une seule scène 3D : un tas de blocs en désordre qui se range au fil du défilement et devient, tour à tour, un site, un outil, un planning, une fiche de consultation, un clavier. **Le site s'adresse à tous les métiers** : les sites web et le sur mesure passent toujours en premier (accueil, menu, tarifs, questions) ; HarmoVet et l'assistant sont annoncés « pour les cliniques vétérinaires ». Une couleur par activité (corail HarmoVet, vert assistant, feuille de tableur sur mesure, bleu sites). Les pages intérieures montrent le produit, disent une chose à la fois, et replient le reste.
 
 ## Les pages
 | Page | À quoi elle sert |
@@ -12,9 +12,9 @@ Parti pris (détail dans `DESIGN.md`) : **un écran, une phrase**. L'accueil est
 | `assistant-compte-rendu.html` | L'assistant : la consultation de Rose jouée phrase par phrase, ce qu'il faut, le prix par poste au mois ou à l'année (−28 %), l'essai d'une heure. |
 | `sur-mesure.html` | Outils sur mesure, sur devis : un tableur fatigué devient un outil (trois exemples imaginés). |
 | `offres.html` | Sites web : l'étoile qui remet un vieux site à neuf, les deux formules, les options à cocher (« Et avec ceci ? » : des touches de caisse, et un ticket qui prépare la demande de devis), et la date de mise en ligne « si vous écriviez aujourd'hui » (remplace l'ancienne page Méthode). |
-| `tarifs.html` | Quatre cartes de prix, avec l'économie à l'année, puis le détail. |
+| `tarifs.html` | Deux colonnes, « Pour tous les métiers » et « Pour les cliniques vétérinaires », avec l'économie à l'année, puis le détail. |
 | `exemple.html` | La réalisation : comparateur avant / après, puis six détails, un à la fois. |
-| `site-web-veterinaire.html` | Page pour les cliniques : le site un mardi à 10 h ou un dimanche à 22 h, et les règles du code de déontologie (à déplier). |
+| `site-web-veterinaire.html` | Page pour les cliniques : le site un mardi à 10 h ou un dimanche à 22 h, les règles du code de déontologie (à déplier), et les deux outils pour l'équipe (`#outils` : le premier e-mail de l'application aux cliniques y mène, ne pas renommer cette ancre). |
 | `tester-mon-site.html` | « Votre site est-il à refaire ? » : une question à la fois, puis un bilan. Rien n'est envoyé ; les points à revoir peuvent être repris dans le formulaire. |
 | `faq.html` | Toutes les questions, classées par sujet (HarmoVet, assistant, sites…). C'est ici que vont les précisions : les autres pages restent courtes. |
 | `contact.html` | Demande de devis, d'essai, ou simple question. |

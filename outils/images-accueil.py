@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ADRESSE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8800/"
 DOSSIER = Path(__file__).resolve().parent.parent / "site/assets/img/accueil"
 # nom : (numéro du rangement, largeur, hauteur, marge)
-IMAGES = {"vrac": (0, 1100, 980, .12), "planning": (1, 1100, 860, .07), "fiche": (2, 1000, 1040, .06), "outil": (4, 1100, 840, .08), "site": (5, 1100, 760, .06), "clavier": (6, 1200, 600, .06)}
+IMAGES = {"vrac": (0, 1100, 980, .12), "planning": (4, 1100, 860, .07), "fiche": (5, 1000, 1040, .06), "outil": (3, 1100, 840, .08), "site": (1, 1100, 760, .06), "clavier": (6, 1200, 600, .06)}
 # Sans carte graphique, Chrome refuserait la scène : on lève cette réserve ici, pas sur le site.
 PREPARER = """
 const contexte = HTMLCanvasElement.prototype.getContext;
