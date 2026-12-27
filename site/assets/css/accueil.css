@@ -1,0 +1,170 @@
+/* Accueil : une question, quatre portes. Chaque porte porte la phrase qu'on entend au travail, la couleur de l'activité,
+   un petit morceau de ce qu'on trouvera derrière, son prix et son lien. Toute la porte est cliquable. */
+
+.question {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.2rem, 5vw, 4.2rem) clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+.question h1 { max-width: 14ch; font-size: clamp(2.8rem, 6.6vw, 5.8rem); line-height: .96; letter-spacing: -.045em; }
+.question p { max-width: 25rem; margin: 0 0 .5rem; color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
+
+/* ---------- Les portes ---------- */
+
+.portes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.porte {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  min-height: 39rem;
+  padding: clamp(1.4rem, 2vw, 2rem);
+  overflow: hidden;
+  background: var(--fond);
+  color: var(--encre, #fff);
+}
+
+.porte-harmovet { --fond: var(--corail); }
+.porte-assistant { --fond: var(--vert); }
+.porte-sites { --fond: var(--cobalt); }
+
+/* Sur mesure : la porte est une feuille de tableur. */
+.porte-mesure {
+  --fond: var(--feuille);
+  --encre: var(--feuille-encre);
+
+  background:
+    linear-gradient(var(--feuille-trait) 1px, transparent 1px) 0 -1px / 100% 2.2rem,
+    linear-gradient(90deg, var(--feuille-trait) 1px, transparent 1px) -1px 0 / 6.4rem 100%,
+    var(--feuille);
+}
+
+.porte h2 { min-height: 3.1em; font-size: clamp(1.75rem, 2.35vw, 2.35rem); line-height: 1.04; letter-spacing: -.035em; }
+.porte h3 { font-size: 1.35rem; }
+.porte-pied p { margin: .45rem 0 0; line-height: 1.45; }
+.porte-pied .porte-prix { margin-top: .8rem; font-weight: 700; }
+.porte-liens { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; }
+.porte-pied .porte-liens { margin-top: 1.1rem; }
+
+.porte-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: .4rem 1.15rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #0A1A3F;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.porte-mesure .porte-lien { background: var(--feuille-encre); color: #fff; }
+.porte-lien::after { content: ""; position: absolute; inset: 0; }
+.porte-lien-2 { position: relative; z-index: 1; padding-block: .5rem; color: inherit; font-weight: 700; }
+.porte:has(.porte-lien:hover) .porte-lien { text-decoration: underline; text-underline-offset: .2em; }
+.porte :focus-visible { outline-color: currentcolor; }
+.porte-lien:focus-visible { outline: 0; }
+.porte-lien:focus-visible::after { outline: 4px solid var(--encre, #fff); outline-offset: -9px; }
+
+/* ---------- Le petit morceau montré sur chaque porte ---------- */
+
+.porte-scene { position: relative; min-height: 15rem; margin: 1.2rem 0 1.5rem; line-height: 1.2; }
+.porte-scene > * { transition: transform .35s var(--ease-out); }
+.porte:has(.porte-lien:hover) .porte-scene > * { transform: translateY(-6px); }
+.porte-scene p { margin: 0; }
+
+/* Le planning, plus large que la porte : la semaine continue derrière le bord. */
+.mini-planning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 3.1rem repeat(4, 5.6rem);
+  grid-auto-rows: 2.75rem;
+  gap: .28rem;
+  padding: .7rem;
+  border-radius: 12px;
+  background: #FAF5EE;
+  color: #1E2433;
+  font-size: .84rem;
+  box-shadow: 0 20px 40px -18px rgb(50 8 0 / 60%);
+}
+
+.mini-planning { grid-template-rows: 1.2rem; }
+.mini-planning i { font-style: normal; font-weight: 600; text-align: center; }
+.mini-planning b { align-self: center; }
+.mini-planning u { display: grid; place-items: center; border-radius: 7px; font-weight: 600; text-decoration: none; }
+.mini-planning .chir { background: #F9D0C5; }
+.mini-planning .cons { background: #CFE2F8; }
+.mini-planning .acc { background: #FBE2A9; }
+.mini-planning .hosp { background: #CBE6D8; }
+.mini-planning .conge { background: #1F7A57; color: #fff; }
+.mini-planning .rep { background: repeating-linear-gradient(-45deg, #EAE3D8 0 5px, #F7F3ED 5px 10px); }
+
+.mini-ecoute { display: grid; gap: .5rem; padding: .9rem; border-radius: 12px; background: #fff; color: #17211F; box-shadow: 0 20px 40px -18px rgb(0 24 20 / 70%); }
+.mini-ecoute p { padding: .5rem .2rem 0; border-top: 1px solid #D5DCDA; font-weight: 600; }
+.mini-ecoute .mini-barre { display: flex; align-items: center; gap: .7rem; padding: 0 0 .3rem; border: 0; }
+
+.voyant { display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #B3261E; }
+.voyant i { width: 3px; height: 35%; border-radius: 3px; background: #fff; }
+.voyant i:nth-child(2) { height: 50%; }
+.voyant i:nth-child(3) { height: 62%; }
+.voyant i:nth-child(4) { height: 44%; }
+.voyant i:nth-child(5) { height: 28%; }
+
+.mini-tableur {
+  display: grid;
+  grid-template-columns: 1.7rem 1.35fr 1.1fr 1fr;
+  grid-auto-rows: 2.3rem;
+  border: solid #AEB8C9;
+  border-width: 1px 0 0 1px;
+  background: #fff;
+  color: #1B1F27;
+  font: 500 .86rem/1.1 Calibri, Carlito, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  box-shadow: 0 20px 40px -20px rgb(10 26 63 / 55%);
+}
+
+.mini-tableur > * { display: flex; align-items: center; min-width: 0; padding: 0 .35rem; overflow: hidden; border: solid #C9D0DC; border-width: 0 1px 1px 0; font-style: normal; text-decoration: none; }
+.mini-tableur i { justify-content: center; background: #E8ECF2; color: #4C566A; }
+.mini-tableur .jaune { background: #FFF24D; }
+.mini-tableur .rose { background: #FF9AD0; font-size: .74rem; font-weight: 700; }
+.mini-tableur .erreur { color: #C00000; font-weight: 700; }
+
+.mini-site { position: absolute; inset: 0; }
+.mini-vieux { position: absolute; top: .4rem; left: 0; display: grid; align-content: space-between; justify-items: center; width: 74%; height: 9.5rem; padding: 1rem .8rem .8rem; border: 3px outset #E3E3E3; background: linear-gradient(#1F4E8C, #8FA9C8 22%, #fff 22%); color: #C00; font: italic 700 1.1rem/1.15 "Times New Roman", Times, serif; text-align: center; }
+.mini-vieux b { margin-top: 1.9rem; }
+.mini-vieux span { padding: .1rem .5rem; background: #000; color: #4DFF4D; font: 700 1rem "Courier New", Courier, monospace; letter-spacing: .15rem; }
+.mini-tel { position: absolute; top: 2.2rem; right: 0; bottom: 0; width: 8.4rem; overflow: hidden; border: .4rem solid #0B1222; border-radius: 1.5rem; box-shadow: 0 22px 40px -16px rgb(2 10 40 / 75%); }
+.mini-tel img { display: block; width: 100%; height: auto; }
+
+/* ---------- Suite ---------- */
+
+.portes + .section { padding-top: var(--section); }
+.vitrine-texte > p:not(.note) { margin: .9rem 0 0; }
+
+@container page (width <= 74rem) {
+  .portes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .porte { min-height: 0; }
+  .porte h2 { min-height: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .mini-ecoute,
+  .mini-tableur { max-width: 24rem; }
+}
+
+@container page (width <= 43.75rem) {
+  .question { grid-template-columns: minmax(0, 1fr); }
+  .portes { grid-template-columns: minmax(0, 1fr); }
+  .porte { padding: 1.7rem 1.5rem; }
+  .porte-scene { min-height: 0; margin-block: 1rem 1.3rem; }
+  .mini-planning,
+  .mini-site { position: relative; width: max-content; }
+  .mini-site { width: 100%; height: 13rem; }
+}
+
+:root[data-contrast="high"] .porte { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+:root[data-contrast="high"] .porte-lien { background: var(--action); color: var(--action-text); }
+:root[data-contrast="high"] .porte-lien:focus-visible::after { outline-color: var(--focus); }

@@ -1,0 +1,101 @@
+/* Pages HarmoVet, démo, assistant, sur mesure et tarifs : ce qui leur est propre. */
+
+.titre-large { max-width: 19ch; margin-bottom: clamp(1.8rem, 4vw, 3rem); font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -.04em; }
+.faq-produit { max-width: 52rem; }
+.faq-produit > h2 { margin-bottom: 1.4rem; }
+.demo-secours { padding: 3rem 1.5rem; margin: 0; text-align: center; }
+
+/* ---------- HarmoVet : la démo est à cheval sur l'en-tête corail ---------- */
+
+.demo-accroche { background: linear-gradient(var(--corail) 0 21rem, transparent 21rem); scroll-margin-top: 4.5rem; }
+.demo-invite { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.5rem; margin-bottom: 1.1rem; color: #fff; }
+.demo-invite h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.demo-invite p { margin: 0; font-size: 1.1rem; }
+.demo-accroche .note { margin: 1rem 0 0; }
+.tete-harmovet { padding-bottom: clamp(2rem, 4vw, 3.2rem); }
+:root[data-contrast="high"] .demo-accroche { background: none; }
+:root[data-contrast="high"] .demo-invite { padding-top: 1.5rem; color: var(--ink); }
+
+/* Une journée : de vraies heures, donc une vraie liste ordonnée. À droite, ce que la personne voit dans l'appli. */
+.journee { padding: 0; margin: 0; list-style: none; }
+
+.journee li {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.2fr) minmax(15rem, 1.2fr);
+  align-items: center;
+  gap: .5rem clamp(1.2rem, 4vw, 3.5rem);
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.journee time { font-family: var(--font-display); font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.journee p { max-width: 34rem; margin: 0; font-size: 1.2rem; line-height: 1.45; }
+.bout { padding: .75rem 1rem; border-radius: 10px; border-left: 6px solid #A7AFC0; background: #FAF5EE; color: #1E2433; font-weight: 600; line-height: 1.35; box-shadow: 0 0 0 1px rgb(30 36 51 / 10%); }
+.bout b { display: block; color: #565D6E; font-size: .9rem; }
+.bout span { display: block; font-weight: 400; }
+.bout-chir { border-color: #EE9A85; background: #FCE3DB; }
+.bout-ok { border-color: #1F7A57; background: #DFF1E8; }
+.bout-alerte { border-color: #D98A00; background: #FDEFD0; }
+
+.modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 6vw, 6rem); }
+.modules h3 { margin-bottom: .6rem; font-size: 1.5rem; }
+.modules p { margin: 0; color: var(--muted); font-size: 1.12rem; line-height: 1.75; }
+.modules strong { color: var(--ink); }
+
+.calcul + .affiche-plus { margin-top: 2rem; }
+.affiche-plus > div { border-width: 1px; border-color: var(--line); }
+.affiche-plus > div:last-child { border-bottom: 1px solid var(--line); }
+.affiche-plus dt { font-size: 1.2rem; }
+.affiche-plus dd { font-size: 1.4rem; }
+.calcul-aide { margin: .9rem 0 0; color: var(--muted); }
+.affiche dd .button { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0; }
+
+/* ---------- Page démo ---------- */
+
+.page-demo { padding-block: 1.6rem 1rem; }
+.page-demo .fil { margin-bottom: 1rem; }
+.page-demo-tete { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 1.2rem 3rem; margin-bottom: 1.5rem; }
+.page-demo h1 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.02; }
+.page-demo-tete p { margin: .8rem 0 0; color: var(--muted); }
+.missions { display: grid; gap: .3rem; padding: 0; margin: 0; list-style: none; }
+.missions li { position: relative; padding: .15rem 0 .15rem 2.1rem; font-weight: 600; }
+.missions li::before { content: ""; position: absolute; top: .3rem; left: 0; width: 1.35rem; height: 1.35rem; border: 2px solid var(--border); border-radius: 6px; }
+.missions .faite { color: var(--muted); }
+.missions .faite::before { border-color: var(--live); background: var(--live) var(--coche) center / 95% no-repeat; }
+
+/* ---------- Assistant ---------- */
+
+.regles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 6vw, 6rem); padding: 0; margin: 0; list-style: none; }
+.regles strong { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
+.regles p { margin: .5rem 0 0; color: var(--muted); }
+
+.sablier { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; padding-block: 1.6rem; margin-top: 2rem; border-block: 1px solid var(--line); }
+.sablier p { margin: .3rem 0 0; color: var(--muted); }
+.sablier .sablier-heure { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.sablier h3 { font-size: 1.4rem; }
+
+/* ---------- Sur mesure ---------- */
+
+.signes { padding: 0; margin: 0; list-style: none; }
+.signes li { padding: .95rem 0; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(1.25rem, 2.1vw, 1.6rem); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.signes li:last-child { border-bottom: 1px solid var(--line); }
+.deroule { display: grid; gap: 1.2rem; padding-left: 1.6rem; margin: 0; color: var(--muted); font-size: 1.1rem; }
+.deroule li { padding-left: .5rem; }
+.deroule li::marker { color: var(--ink); font-family: var(--font-display); font-weight: 700; }
+.deroule strong { color: var(--ink); }
+
+@container page (width <= 61.25rem) {
+  .journee li { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .journee .bout { grid-column: 2; max-width: 22rem; }
+  .page-demo-tete { grid-template-columns: minmax(0, 1fr); }
+  .sablier { grid-template-columns: auto minmax(0, 1fr); }
+  .sablier .button { grid-column: 1 / -1; justify-self: start; }
+}
+
+@container page (width <= 43.75rem) {
+  .journee li { grid-template-columns: minmax(0, 1fr); }
+  .journee .bout { grid-column: 1; }
+  .modules,
+  .regles,
+  .sablier { grid-template-columns: minmax(0, 1fr); }
+}

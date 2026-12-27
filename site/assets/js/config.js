@@ -12,10 +12,8 @@
 // Exemple : window.MERANTO_CONGES = ["2027-02-15", "2027-02-16"];
 window.MERANTO_CONGES = [];
 
-// Liens des logiciels. Tant qu'ils sont vides, les boutons « Essayer la démo » (HarmoVet) et « Essayer gratuitement 1 heure »
-// (assistant compte rendu) ouvrent le formulaire de contact, déjà rempli. Une fois la démo en ligne, ou la page d'essai prête,
-// collez ici son adresse complète (https://…) : tous les boutons du site y mèneront.
+// Essai gratuit d'une heure de l'assistant compte rendu. Tant que l'adresse est vide, les boutons « Essayer gratuitement 1 heure »
+// ouvrent le formulaire de contact, déjà rempli. Une fois la page d'essai prête, collez ici son adresse complète (https://…).
 window.MERANTO_LIENS = {
-  "demo-harmovet": "",
   "essai-assistant": "",
 };

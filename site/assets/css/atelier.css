@@ -1,0 +1,142 @@
+/* Éléments partagés par l'accueil et les pages logiciels : sections en couleur pleine, affiche des prix, calculateur, fin de page.
+   Chaque activité a sa couleur, celle de son logo : corail (HarmoVet), vert (assistant), feuille de tableur (sur mesure), bleu (sites). */
+
+:root {
+  --corail: #C5432B;
+  --vert: #0B6B5D;
+  --cobalt: #2257E7;
+  --feuille: #FFFFFF;
+  --feuille-trait: #D3DAE6;
+  --feuille-encre: #0A1A3F;
+}
+
+:root[data-theme="dark"] {
+  --corail: #B23A24;
+  --vert: #0A5D51;
+  --cobalt: #1D4CCB;
+  --feuille: #E9EEF7;
+  --feuille-trait: #C2CCDD;
+}
+
+/* ---------- Section en couleur pleine ---------- */
+
+.plein { background: var(--plein); color: #fff; }
+.plein-corail { --plein: var(--corail); }
+.plein-vert { --plein: var(--vert); }
+.plein :focus-visible { outline-color: #fff; }
+.plein .fil,
+.plein .fil a { color: #fff; }
+
+.plein .button-primary { background: #fff; color: #0A1A3F; }
+.plein .button-primary:hover { background: #E8EDF7; }
+.plein .button-secondary { border-color: #fff; color: #fff; }
+.plein .button-secondary:hover { background: rgb(255 255 255 / 14%); }
+
+/* En-tête de produit : le titre en très grand à gauche, l'explication et les boutons à droite. */
+.produit-tete { padding-block: clamp(2rem, 4vw, 3.4rem) clamp(2rem, 4vw, 3rem); }
+.produit-logo { display: flex; align-items: center; gap: .8rem; margin: 0 0 clamp(1.4rem, 3vw, 2.2rem); font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.produit-logo img { display: block; height: 3.1rem; width: auto; }
+
+.produit-tete-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.produit-tete h1 { font-size: clamp(3rem, 7.4vw, 6.4rem); line-height: .94; letter-spacing: -.045em; }
+.produit-tete-grille p { margin: 0; font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
+.produit-tete .hero-actions { margin-top: 1.5rem; }
+
+/* ---------- Affiche des prix ---------- */
+
+.affiche { margin: 0; }
+.affiche > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.5rem; padding: .95rem 0; border-top: 2px solid var(--ink); }
+.affiche > div:last-child { border-bottom: 2px solid var(--ink); }
+.affiche dt { font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.affiche dt a { color: inherit; text-decoration-color: var(--accent-text); text-decoration-thickness: 2px; }
+.affiche dt span { display: block; color: var(--muted); font-family: var(--font-body); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.affiche dd { margin: 0 0 0 auto; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-align: right; }
+.affiche dd small { font-family: var(--font-body); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+.affiche-note { margin: 1rem 0 0; color: var(--muted); }
+
+/* ---------- Calculateur (calcul.js) ---------- */
+
+.calcul {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.calcul-choix { display: grid; align-content: start; gap: 1.7rem; padding: clamp(1.3rem, 3vw, 2.2rem); }
+.calcul fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.calcul legend,
+.calcul-question { display: block; margin: 0 0 .7rem; padding: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+.calcul-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .7rem; }
+
+.calcul-options label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: .1rem .7rem;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.calcul-options label:hover { background: var(--surface-soft); }
+.calcul-options label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.calcul-options label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.calcul-options input { width: 1.15rem; height: 1.15rem; margin: .25rem 0 0; accent-color: var(--action); }
+.calcul-options small { grid-column: 2; color: var(--muted); font-size: .95rem; line-height: 1.4; }
+
+.compteur { display: flex; align-items: center; gap: .8rem; }
+.compteur button { width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--border); border-radius: 50%; background: transparent; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.compteur button:hover:not(:disabled) { background: var(--surface-soft); }
+.compteur button:disabled { opacity: .45; cursor: default; }
+.compteur input { width: 5.2rem; height: 48px; padding: 0 .3rem; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; font-family: var(--font-display); font-size: 2rem; font-weight: 700; text-align: center; appearance: textfield; }
+.compteur input::-webkit-inner-spin-button { display: none; }
+
+/* L'équipe, par groupes de cinq : on voit d'où vient chaque tranche de 10 €. */
+.equipe { display: flex; flex-wrap: wrap; gap: .9rem 1.1rem; padding: 0; margin: 1.1rem 0 0; list-style: none; }
+.equipe li { display: grid; gap: .3rem; }
+.equipe span { display: flex; gap: .2rem; }
+.equipe i { width: .95rem; height: 1.5rem; background: radial-gradient(circle at 50% .36rem, currentcolor .33rem, transparent .36rem), radial-gradient(ellipse at 50% 1.55rem, currentcolor .5rem, transparent .53rem); color: var(--border); opacity: .45; }
+.equipe i.la { color: var(--corail); opacity: 1; }
+:root[data-theme="dark"] .equipe i.la { color: #FF8A70; }
+.equipe small { font-size: .9rem; font-weight: 600; }
+
+.calcul-total { display: flex; flex-direction: column; padding: clamp(1.3rem, 3vw, 2.2rem); background: var(--surface-soft); }
+.calcul-somme { margin: 0; font-family: var(--font-display); font-size: clamp(3.2rem, 7vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.calcul-unite { margin: .2rem 0 1.2rem; font-weight: 600; }
+.calcul-lignes { padding: 0; margin: 0 0 1.4rem; list-style: none; }
+.calcul-lignes li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+.calcul-lignes b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calcul-total .button { align-self: flex-start; margin-top: auto; }
+.calcul-note { margin: 0 0 1.3rem; color: var(--muted); font-size: .98rem; }
+
+/* ---------- Fin de page ---------- */
+
+.fin { padding-block: clamp(4rem, 8vw, 7rem); }
+.fin h2 { max-width: 17ch; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.04em; }
+.fin p { max-width: 38rem; margin: 1.3rem 0 2rem; color: var(--muted); font-size: 1.15rem; }
+.section:not(.section-contraste) + .fin { padding-top: 0; }
+
+.tete-section.container { max-width: var(--content); }
+.tete-section.container > * { max-width: 44rem; }
+.accueil .fil { margin-bottom: 1.2rem; }
+
+@container page (width <= 61.25rem) {
+  .produit-tete-grille,
+  .calcul { grid-template-columns: minmax(0, 1fr); }
+}
+
+:root[data-contrast="high"] .plein { background: var(--paper); color: var(--ink); border-block: 2px solid var(--ink); }
+:root[data-contrast="high"] .plein :is(.fil, .fil a) { color: var(--ink); }
+:root[data-contrast="high"] .plein .button-primary { background: var(--action); color: var(--action-text); }
+:root[data-contrast="high"] .plein .button-secondary { border-color: var(--ink); color: var(--ink); }
+:root[data-contrast="high"] .plein :focus-visible { outline-color: var(--focus); }

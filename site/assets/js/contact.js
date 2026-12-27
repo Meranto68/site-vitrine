@@ -22,7 +22,6 @@
   // Arrivée depuis une page logiciel : le sujet coche le bon choix et, pour une démo ou un essai, prépare le message.
   const SUJETS = {
     harmovet: { choix: "HarmoVet" },
-    "demo-harmovet": { choix: "HarmoVet", message: "Je souhaite essayer la démo d'HarmoVet.\nNombre de personnes dans l'équipe : " },
     assistant: { choix: "Assistant compte rendu" },
     "essai-assistant": { choix: "Assistant compte rendu", message: "Je souhaite essayer l'assistant compte rendu pendant 1 heure.\nLogiciel vétérinaire utilisé : " },
     "sur-mesure": { choix: "Sur mesure" },

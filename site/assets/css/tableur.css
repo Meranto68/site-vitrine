@@ -1,0 +1,88 @@
+/* Page Sur mesure : l'étoile du logo passe sur un vieux tableur et laisse un outil. Mécanique : mue.css et mue.js.
+   Les tableurs et les outils sont imaginés, dessinés en HTML, en unités cqw. */
+
+.papier {
+  padding-block: clamp(2rem, 4vw, 3.4rem) clamp(3rem, 6vw, 5rem);
+  overflow: clip;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 -1px / 100% 2.4rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) -1px 0 / 8rem 100%,
+    var(--surface);
+}
+
+.papier-grille { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+.papier h1 { font-size: clamp(2.8rem, 5.6vw, 5rem); line-height: .96; letter-spacing: -.045em; }
+
+/* ---------- Le tableur ---------- */
+
+.tableur { display: flex; flex-direction: column; background: #fff; color: #1B1F27; font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-size: 2cqw; line-height: 1.1; }
+.tb-ruban { display: flex; gap: 2.4cqw; align-items: center; padding: 1.1cqw 1.6cqw; background: #1D6F42; color: #fff; }
+.tb-formule { padding: .8cqw 1.4cqw; overflow: hidden; border-bottom: 1px solid #B9C1CE; background: #F3F5F8; white-space: nowrap; font-size: 1.75cqw; }
+.tb-formule i { margin-right: 1.6cqw; color: #6A7384; font-family: Georgia, serif; }
+.tb-grille { display: grid; flex: 1; grid-template-columns: 4cqw 1.35fr 1.15fr 1fr 1.1fr 1fr 1fr; grid-auto-rows: 4.1cqw; overflow: hidden; }
+.tb-grille > * { display: flex; align-items: center; min-width: 0; padding: 0 .8cqw; overflow: hidden; border: solid #D0D6E0; border-width: 0 1px 1px 0; font-style: normal; text-decoration: none; white-space: nowrap; }
+.tb-grille > i { justify-content: center; background: #E8ECF2; color: #4C566A; font-size: 1.7cqw; }
+.tb-grille .jaune { background: #FFF24D; }
+.tb-grille .rose { overflow: visible; background: #FF9AD0; font-weight: 700; }
+.tb-grille .erreur { color: #C00000; font-weight: 700; }
+.tb-onglets { display: flex; gap: .3cqw; padding: .4cqw 1cqw 0; background: #DDE2EA; font-size: 1.7cqw; }
+.tb-onglets > * { padding: .7cqw 1.5cqw; background: #C9D0DB; font-weight: 400; }
+.tb-onglets b { background: #fff; color: #1D6F42; font-weight: 700; }
+
+/* ---------- Les outils : une couleur et une mise en page par métier ---------- */
+
+.outil { --o-fond: #F4C430; --o-encre: #1C1A12; padding: 4cqw 5cqw 4cqw 40cqw; background: var(--o-fond); color: var(--o-encre); font-size: 2.3cqw; }
+.outil[data-metier="location"] { --o-fond: #12453A; --o-encre: #F2EBD9; }
+.outil[data-metier="tournee"] { --o-fond: #DCD2FF; --o-encre: #2A1363; }
+.ou-tete { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; font-weight: 600; font-size: 1.95cqw; }
+.ou-tete b { font-family: var(--font-display); font-size: 2.7cqw; }
+.ou-tete > span { display: flex; gap: 2cqw; }
+.ou-tete em { padding: 1cqw 2cqw; border-radius: 99cqw; background: var(--o-encre); color: var(--o-fond); font-style: normal; font-weight: 700; }
+.ou-titre { margin: 6cqw 0 4cqw; font-family: var(--font-display); font-size: 7.4cqw; font-weight: 800; line-height: .96; letter-spacing: -.04em; text-wrap: balance; }
+.outil ul,
+.outil ol { padding: 0; margin: 0; list-style: none; }
+
+.ou-liste li { display: grid; grid-template-columns: 8cqw 1fr auto; align-items: baseline; gap: 1.4cqw; padding: 1.7cqw 0; border-top: .35cqw solid var(--o-encre); }
+.ou-liste b { font-size: 2.9cqw; }
+.ou-liste em { font-style: normal; font-weight: 600; }
+
+.ou-frise { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2cqw 0; background: repeating-linear-gradient(90deg, rgb(242 235 217 / 24%) 0 1px, transparent 1px 20%); }
+.ou-frise i { padding-left: 1cqw; font-style: normal; }
+.ou-frise b { grid-column: var(--d) / var(--f); padding: 1.5cqw; border-radius: 1cqw; background: #FF8E5E; color: #2B0F02; font-size: 2.05cqw; white-space: nowrap; }
+.ou-frise .deux { background: #F2EBD9; color: #12453A; }
+.ou-frise .trois { background: #9BD8B4; color: #0B2A20; }
+
+.ou-arrets { display: grid; gap: 1.3cqw; font-size: 2.7cqw; font-weight: 600; }
+.ou-arrets li { position: relative; padding-left: 5cqw; }
+.ou-arrets li::before { content: ""; position: absolute; top: .3cqw; left: 0; width: 2.4cqw; height: 2.4cqw; border: .45cqw solid currentcolor; border-radius: 50%; }
+.ou-arrets li + li::after { content: ""; position: absolute; bottom: calc(100% - .5cqw); left: 1.45cqw; width: .4cqw; height: 1.8cqw; background: currentcolor; }
+.ou-arrets .fait { opacity: .62; }
+.ou-arrets .fait::before { background: currentcolor; }
+.ou-arrets .ici { font-weight: 800; }
+.ou-arrets .ici::before { border-color: #E0427B; background: #E0427B; }
+
+@container page (width <= 61.25rem) {
+  .papier-grille { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container page (width <= 43.75rem) {
+  .tableur { font-size: 3cqw; }
+  .tb-formule,
+  .tb-grille > i,
+  .tb-onglets { font-size: 2.6cqw; }
+  .tb-grille { grid-template-columns: 6cqw 1.35fr 1.15fr 1fr 1.1fr; grid-auto-rows: 7cqw; }
+  .tb-grille > :nth-child(7n + 6),
+  .tb-grille > :nth-child(7n) { display: none; }
+  .outil { padding: 5cqw 5cqw 5cqw 38cqw; font-size: 3.2cqw; }
+  .ou-tete > span { display: none; }
+  .ou-tete b { font-size: 4cqw; }
+  .ou-tete em { font-size: 3cqw; }
+  .ou-titre { margin: 7cqw 0 5cqw; font-size: 9.4cqw; }
+  .ou-liste li { grid-template-columns: 9cqw 1fr; }
+  .ou-liste b { font-size: 3.6cqw; }
+  .ou-liste em { grid-column: 2; }
+  .ou-frise b { font-size: 2.6cqw; }
+  .ou-arrets { font-size: 3.7cqw; }
+  .ou-arrets li { padding-left: 6cqw; }
+}
