@@ -3,7 +3,7 @@
 (() => {
   const PRIX = {
     harmovet: { essentiel: { nom: "Essentiel", mois: 49, an: 490 }, clinique: { nom: "Clinique", mois: 89, an: 890 }, compris: 5, groupe: 5, parGroupe: 10 },
-    assistant: { mois: 29, an: 249 },
+    assistant: { mois: 29, an: 249, engagement: 6 },
   };
   const euros = (v) => `${v.toLocaleString("fr-FR")} €`;
   const ligne = (texte, montant) => {
@@ -34,9 +34,9 @@
       const p = PRIX.assistant, an = form.elements.rythme.value === "an", unite = an ? p.an : p.mois;
       const gain = n * (p.mois * 12 - p.an), postes = `${n} poste${n > 1 ? "s" : ""}`;
       return {
-        somme: n * unite, unite: an ? "TTC par an" : "TTC par mois",
+        somme: n * unite, avant: an ? n * p.mois * 12 : 0, unite: an ? "TTC par an" : "TTC par mois",
         lignes: [ligne(`${postes} × ${euros(unite)}`, euros(n * unite))],
-        note: an ? `Au mois, la même année coûterait ${euros(n * p.mois * 12)} : vous gardez ${euros(gain)}.` : `À l'année, ce serait ${euros(n * p.an)} : ${euros(gain)} de moins sur douze mois.`,
+        note: an ? `Le prix barré, c'est 12 mois à ${euros(p.mois)} : vous gardez ${euros(gain)}.` : `Engagement de ${p.engagement} mois. À l'année, ce serait ${euros(n * p.an)} : ${euros(gain)} de moins que 12 mois payés un par un.`,
       };
     },
   };
@@ -50,6 +50,8 @@
       const n = borner(Number(nombre.value));
       const r = CALCULS[form.dataset.calcul](form, n);
       zone("somme").textContent = euros(r.somme);
+      const avant = zone("avant");
+      if (avant) { avant.hidden = !r.avant; avant.textContent = euros(r.avant || 0); }
       if (r.unite) zone("unite").textContent = r.unite;
       zone("lignes").replaceChildren(...r.lignes);
       zone("note").textContent = r.note;

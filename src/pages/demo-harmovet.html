@@ -1,20 +1,22 @@
-<!--meta {"titre": "Démo du logiciel HarmoVet, sans compte · Meranto Studio", "description": "Essayez HarmoVet dans votre navigateur, avec une clinique vétérinaire imaginaire : planning, congés, pharmacie, procédures. Sans compte, rien n'est enregistré.", "nav": "harmovet", "styles": ["atelier.css", "demo-harmovet.css", "produits.css"], "scripts": ["demo-harmovet.js", "missions.js"]} -->
+<!--meta {"titre": "Démo du logiciel HarmoVet, sans compte · Meranto Studio", "description": "Essayez la vraie application HarmoVet avec une clinique vétérinaire imaginaire, en formule Essentiel ou Clinique. Sans compte, rien n'est enregistré.", "nav": "harmovet", "styles": ["atelier.css", "demo.css", "produits.css"], "scripts": ["demo.js"]} -->
     <section class="container page-demo" aria-labelledby="titrePage">
       <p class="fil"><a href="./">Accueil</a> <span aria-hidden="true">/</span> <a href="harmovet.html">HarmoVet</a> <span aria-hidden="true">/</span> Démo</p>
       <div class="page-demo-tete">
         <div>
           <h1 id="titrePage">Vous êtes responsable de la clinique pour cinq minutes.</h1>
-          <p>Clinique, équipe et produits sont imaginaires. Rien n'est enregistré : rechargez la page pour repartir de zéro.</p>
+          <p>C'est la vraie application, avec une clinique imaginaire. Rien n'est enregistré : rechargez la page pour repartir de zéro.</p>
         </div>
-        <ul class="missions" data-missions>
-          <li data-mission="conge">Accordez son congé à Léa</li>
-          <li data-mission="planning">Changez l'horaire de quelqu'un</li>
-          <li data-mission="pharmacie">Retirez un produit qui périme</li>
-          <li data-mission="couleur">Mettez l'appli à vos couleurs</li>
+        <ul class="missions" data-missions aria-label="À essayer">
+          <li data-mission="conge" data-vue="responsable">Accordez son congé à Léa</li>
+          <li data-mission="planning" data-vue="responsable">Changez l'horaire de quelqu'un</li>
+          <li data-mission="pharmacie" data-vue="responsable" data-formule="clinique">Retirez un produit qui périme</li>
+          <li data-mission="couleur" data-vue="responsable">Mettez l'appli à vos couleurs</li>
+          <li data-mission="demande" data-vue="equipe">Demandez un jour de congé</li>
+          <li data-mission="tache" data-vue="equipe">Cochez une tâche faite</li>
+          <li data-mission="message">Écrivez à un collègue</li>
         </ul>
       </div>
-      <div data-harmovet><p class="demo-secours">La démo montre le planning d'une semaine, les demandes de congés, la pharmacie et ses péremptions, les procédures et les tâches d'une clinique imaginaire. Elle a besoin de JavaScript pour s'afficher.</p></div>
-      <p class="note">Version simplifiée d'HarmoVet : 5 modules sur 22.</p>
+      {{demo}}
     </section>
 
     <section class="fin" aria-labelledby="appelTitre">

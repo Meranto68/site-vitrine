@@ -101,3 +101,57 @@
   .regles,
   .sablier { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Comment HarmoVet est né : trois tableurs, puis une seule appli ---------- */
+
+.naissance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
+.naissance h2 { max-width: 14ch; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -.04em; }
+.naissance-texte p { margin: 1.2rem 0 0; font-size: 1.2rem; line-height: 1.55; }
+.naissance-texte .naissance-qui { color: var(--muted); font-size: 1rem; }
+.naissance-image { position: relative; height: 24rem; }
+.feuille { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; width: 14.5rem; padding: 1px; border: 1px solid #B9C2D3; background: #D5DBE6; color: #1E2433; box-shadow: 0 14px 30px -16px rgb(8 14 36 / 60%); }
+.feuille b { grid-column: 1 / -1; padding: .4rem .7rem; background: #E9EDF4; font-size: 1rem; }
+.feuille i { height: 1.7rem; background: #fff; }
+.feuille i:nth-of-type(4n + 2) { background: #FDEBCB; }
+.feuille i:nth-of-type(5n + 1) { background: #DFF1E8; }
+.feuille:nth-child(1) { top: 0; left: 0; transform: rotate(-3deg); }
+.feuille:nth-child(2) { top: 5.6rem; left: 6.5rem; transform: rotate(2deg); }
+.feuille:nth-child(3) { top: 11.6rem; left: 1rem; transform: rotate(-1.5deg); }
+.reuni { position: absolute; right: 0; top: 2.4rem; bottom: 1.4rem; display: flex; flex-direction: column; gap: .5rem; width: 13rem; padding: 1.3rem 1rem; border-radius: 22px; background: #1E2433; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 16%), 0 30px 60px -20px rgb(8 14 36 / 70%); }
+.reuni img { width: 9rem; height: auto; margin: 0 auto .8rem; }
+.reuni span { padding: .65rem .9rem; border-radius: 10px; background: rgb(255 255 255 / 10%); font-weight: 600; }
+.reuni span:first-of-type { background: #C5432B; }
+
+/* ---------- Assistant : les IA que l'on peut brancher ---------- */
+
+.ias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
+.ias h3 { font-size: 1.5rem; }
+.ias ul { padding: 0; margin: .9rem 0 0; list-style: none; }
+.ias li { padding: .75rem 0; border-top: 1px solid var(--line); }
+.ias li strong { display: block; font-size: 1.12rem; }
+.ias li span { color: var(--muted); }
+.relais { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0; margin: clamp(2rem, 4vw, 3rem) 0 0; list-style: none; }
+.relais li { position: relative; padding: 1.1rem 1.6rem 1.1rem 1.3rem; background: var(--vert); color: #fff; }
+.relais li + li { padding-left: 2.6rem; }
+.relais li:not(:last-child)::after { content: ""; position: absolute; z-index: 1; top: 0; right: -1.2rem; width: 1.2rem; height: 100%; background: inherit; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.relais li:nth-child(1) { background: #5A6478; }
+.relais li:nth-child(1) strong { text-decoration: line-through; text-decoration-thickness: 2px; }
+.relais li:nth-child(3) { background: color-mix(in srgb, var(--vert) 62%, #1E2433); }
+.relais strong { display: block; font-size: 1.15rem; }
+
+@container page (width <= 61.25rem) {
+  .naissance,
+  .ias,
+  .relais { grid-template-columns: minmax(0, 1fr); }
+  .relais li + li { padding-left: 1.3rem; }
+  .relais li:not(:last-child)::after { display: none; }
+}
+
+@container page (width <= 43.75rem) {
+  .naissance-image { height: 21rem; }
+  .feuille { width: 11rem; }
+  .feuille:nth-child(2) { left: 3rem; }
+  .reuni { width: 10.5rem; }
+  .reuni img { width: 7.5rem; }
+}
+:root[data-contrast="high"] .relais li { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }

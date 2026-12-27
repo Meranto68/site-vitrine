@@ -1,0 +1,20 @@
+<div class="demo" data-demo>
+  <form class="demo-barre" autocomplete="off">
+    <fieldset class="demo-choix">
+      <legend>Formule</legend>
+      <label><input type="radio" name="formule" value="essentiel"><span><b>Essentiel</b> 49 €, 9 modules</span></label>
+      <label><input type="radio" name="formule" value="clinique" checked><span><b>Clinique</b> 89 €, 22 modules</span></label>
+    </fieldset>
+    <fieldset class="demo-choix">
+      <legend>Vous êtes</legend>
+      <label><input type="radio" name="vue" value="responsable" checked><span><b>Claire</b> responsable</span></label>
+      <label><input type="radio" name="vue" value="equipe"><span><b>Hugo</b> dans l'équipe</span></label>
+    </fieldset>
+    <a class="button button-secondary" data-demo-plein href="harmovet-app/index.html?formule=clinique&amp;vue=responsable">Plein écran</a>
+  </form>
+  <div class="demo-cadre">
+    <iframe title="L'application HarmoVet, avec une clinique imaginaire" src="harmovet-app/index.html?formule=clinique&amp;vue=responsable" loading="lazy"></iframe>
+    <a class="demo-voile" data-demo-plein href="harmovet-app/index.html?formule=clinique&amp;vue=responsable"><span class="button button-primary">Ouvrir la démo</span></a>
+  </div>
+  <p class="demo-dit" data-demo-dit role="status">Formule Clinique, vue par Claire, la responsable : tous les modules sont dans le menu.</p>
+</div>

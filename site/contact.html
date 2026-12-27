@@ -30,9 +30,9 @@
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3045be54">
+  <link rel="stylesheet" href="assets/css/styles.css?v=aacd14a6">
   
-  <script src="assets/js/preferences.js?v=f157ef80"></script>
+  <script src="assets/js/preferences.js?v=f85eefb0"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Nous écrire","item":"https://meranto-studio.com/contact.html"}]}</script>
 </head>
 <body>
@@ -59,32 +59,62 @@
           <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
         </button>
-        <button class="icon-button" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Options d'accessibilité" title="Accessibilité">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5m0 0-3 6m3-6 3 6"/></svg>
+        <button class="icon-button access-bouton" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Adapter l'affichage" title="Adapter l'affichage">
+          <span class="access-aa" aria-hidden="true">Aa</span><span class="access-compte" id="accessCompte" hidden></span>
         </button>
       </div>
     </div>
-    <section class="access-panel" id="accessPanel" aria-labelledby="accessTitle" hidden>
-      <div class="container access-inner">
-        <h2 id="accessTitle" tabindex="-1">Adapter l'affichage</h2>
-        <div class="access-controls">
-          <fieldset>
-            <legend>Taille du texte</legend>
-            <div class="button-row">
-              <button type="button" class="small-control" id="decreaseText" aria-label="Diminuer la taille du texte">A−</button>
-              <output id="textSizeValue" aria-live="polite">100 %</output>
-              <button type="button" class="small-control" id="increaseText" aria-label="Augmenter la taille du texte">A+</button>
-            </div>
-          </fieldset>
-          <label class="check-control"><input id="highContrast" type="checkbox"> Contraste renforcé</label>
-          <label class="check-control"><input id="spaciousText" type="checkbox"> Espacement du texte</label>
-          <label class="check-control"><input id="reduceMotion" type="checkbox"> Réduire les animations</label>
-          <button type="button" class="text-button" id="resetAccess">Réinitialiser</button>
-        </div>
-        <p class="access-note">Ces préférences restent sur cet appareil uniquement.</p>
-      </div>
-    </section>
   </header>
+  <section class="access-panel" id="accessPanel" role="dialog" aria-labelledby="accessTitle" hidden>
+    <div class="access-tete">
+      <h2 id="accessTitle" tabindex="-1">Adapter l'affichage</h2>
+      <button type="button" class="icon-button" id="accessFermer" aria-label="Fermer les réglages d'affichage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="access-corps" id="accessForm" autocomplete="off">
+      <fieldset class="access-rapide">
+        <legend>En un geste</legend>
+        <button type="button" data-profil="grand">Voir plus grand</button>
+        <button type="button" data-profil="lecture">Lire plus facilement</button>
+        <button type="button" data-profil="calme">Reposer les yeux</button>
+      </fieldset>
+      <fieldset>
+        <legend>Taille du texte</legend>
+        <div class="access-taille">
+          <button type="button" id="decreaseText" aria-label="Diminuer la taille du texte">A−</button>
+          <output id="textSizeValue" aria-live="polite">100 %</output>
+          <button type="button" id="increaseText" aria-label="Augmenter la taille du texte">A+</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Couleurs du site</legend>
+        <div class="access-segments">
+          <label><input type="radio" name="theme" value="auto"><span>Comme l'appareil</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Clair</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Sombre</span></label>
+        </div>
+        <label class="access-ligne"><span>Contraste renforcé<small>Noir sur blanc, ou l'inverse</small></span><input type="checkbox" role="switch" name="contraste"></label>
+        <label class="access-ligne"><span>Couleurs douces<small>Des teintes moins vives</small></span><input type="checkbox" role="switch" name="doux"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Lecture</legend>
+        <label class="access-ligne"><span>Lettres plus simples<small>Une police aux lettres bien distinctes</small></span><input type="checkbox" role="switch" name="police"></label>
+        <label class="access-ligne"><span>Texte aéré<small>Plus d'espace entre lettres, mots et lignes</small></span><input type="checkbox" role="switch" name="espace"></label>
+        <label class="access-ligne"><span>Liens soulignés<small>Partout, avec un trait épais</small></span><input type="checkbox" role="switch" name="liens"></label>
+        <label class="access-ligne"><span>Règle de lecture<small>Une bande suit la souris, le doigt ou le clavier</small></span><input type="checkbox" role="switch" name="regle"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Mouvement et souris</legend>
+        <label class="access-ligne"><span>Sans animation<small>Plus rien ne bouge tout seul</small></span><input type="checkbox" role="switch" name="calme"></label>
+        <label class="access-ligne"><span>Grand curseur<small>Une flèche plus facile à suivre</small></span><input type="checkbox" role="switch" name="curseur"></label>
+      </fieldset>
+    </form>
+    <div class="access-pied">
+      <button type="button" class="text-button" id="resetAccess">Tout remettre comme au départ</button>
+      <p class="access-note">Vos choix restent sur cet appareil. <a href="accessibilite.html">En savoir plus</a></p>
+    </div>
+  </section>
 
   <main id="contenu">
 <section class="page-tete container" aria-labelledby="titrePage">
@@ -215,6 +245,7 @@
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="accessibilite.html">Accessibilité</a></li>
+          <li><button type="button" class="lien-bouton" data-ouvrir-affichage>Adapter l'affichage</button></li>
         </ul>
       </nav>
     </div>
@@ -225,7 +256,7 @@
   </footer>
 
   <script src="assets/js/config.js?v=318bf4c0" defer></script>
-  <script src="assets/js/app.js?v=67ded613" defer></script>
+  <script src="assets/js/app.js?v=f516a504" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
   <script src="assets/js/calendrier.js?v=53bd8e07" defer></script>
   <script src="assets/js/contact.js?v=e27d5434" defer></script>

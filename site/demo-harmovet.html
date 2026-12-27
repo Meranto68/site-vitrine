@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <title>Démo du logiciel HarmoVet, sans compte · Meranto Studio</title>
-  <meta name="description" content="Essayez HarmoVet dans votre navigateur, avec une clinique vétérinaire imaginaire : planning, congés, pharmacie, procédures. Sans compte, rien n'est enregistré.">
+  <meta name="description" content="Essayez la vraie application HarmoVet avec une clinique vétérinaire imaginaire, en formule Essentiel ou Clinique. Sans compte, rien n'est enregistré.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://meranto-studio.com/demo-harmovet.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Meranto Studio">
   <meta property="og:title" content="Démo du logiciel HarmoVet, sans compte · Meranto Studio">
-  <meta property="og:description" content="Essayez HarmoVet dans votre navigateur, avec une clinique vétérinaire imaginaire : planning, congés, pharmacie, procédures. Sans compte, rien n'est enregistré.">
+  <meta property="og:description" content="Essayez la vraie application HarmoVet avec une clinique vétérinaire imaginaire, en formule Essentiel ou Clinique. Sans compte, rien n'est enregistré.">
   <meta property="og:url" content="https://meranto-studio.com/demo-harmovet.html">
   <meta property="og:image" content="https://meranto-studio.com/assets/img/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -30,11 +30,11 @@
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3045be54">
-  <link rel="stylesheet" href="assets/css/atelier.css?v=def67411">
-  <link rel="stylesheet" href="assets/css/demo-harmovet.css?v=2c6c5a58">
-  <link rel="stylesheet" href="assets/css/produits.css?v=2929ca57">
-  <script src="assets/js/preferences.js?v=f157ef80"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=aacd14a6">
+  <link rel="stylesheet" href="assets/css/atelier.css?v=dde35f42">
+  <link rel="stylesheet" href="assets/css/demo.css?v=10b09620">
+  <link rel="stylesheet" href="assets/css/produits.css?v=c898e092">
+  <script src="assets/js/preferences.js?v=f85eefb0"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"HarmoVet","item":"https://meranto-studio.com/harmovet.html"},{"@type":"ListItem","position":3,"name":"Démo","item":"https://meranto-studio.com/demo-harmovet.html"}]}</script>
 </head>
 <body>
@@ -61,32 +61,62 @@
           <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
         </button>
-        <button class="icon-button" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Options d'accessibilité" title="Accessibilité">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5m0 0-3 6m3-6 3 6"/></svg>
+        <button class="icon-button access-bouton" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel" aria-label="Adapter l'affichage" title="Adapter l'affichage">
+          <span class="access-aa" aria-hidden="true">Aa</span><span class="access-compte" id="accessCompte" hidden></span>
         </button>
       </div>
     </div>
-    <section class="access-panel" id="accessPanel" aria-labelledby="accessTitle" hidden>
-      <div class="container access-inner">
-        <h2 id="accessTitle" tabindex="-1">Adapter l'affichage</h2>
-        <div class="access-controls">
-          <fieldset>
-            <legend>Taille du texte</legend>
-            <div class="button-row">
-              <button type="button" class="small-control" id="decreaseText" aria-label="Diminuer la taille du texte">A−</button>
-              <output id="textSizeValue" aria-live="polite">100 %</output>
-              <button type="button" class="small-control" id="increaseText" aria-label="Augmenter la taille du texte">A+</button>
-            </div>
-          </fieldset>
-          <label class="check-control"><input id="highContrast" type="checkbox"> Contraste renforcé</label>
-          <label class="check-control"><input id="spaciousText" type="checkbox"> Espacement du texte</label>
-          <label class="check-control"><input id="reduceMotion" type="checkbox"> Réduire les animations</label>
-          <button type="button" class="text-button" id="resetAccess">Réinitialiser</button>
-        </div>
-        <p class="access-note">Ces préférences restent sur cet appareil uniquement.</p>
-      </div>
-    </section>
   </header>
+  <section class="access-panel" id="accessPanel" role="dialog" aria-labelledby="accessTitle" hidden>
+    <div class="access-tete">
+      <h2 id="accessTitle" tabindex="-1">Adapter l'affichage</h2>
+      <button type="button" class="icon-button" id="accessFermer" aria-label="Fermer les réglages d'affichage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="access-corps" id="accessForm" autocomplete="off">
+      <fieldset class="access-rapide">
+        <legend>En un geste</legend>
+        <button type="button" data-profil="grand">Voir plus grand</button>
+        <button type="button" data-profil="lecture">Lire plus facilement</button>
+        <button type="button" data-profil="calme">Reposer les yeux</button>
+      </fieldset>
+      <fieldset>
+        <legend>Taille du texte</legend>
+        <div class="access-taille">
+          <button type="button" id="decreaseText" aria-label="Diminuer la taille du texte">A−</button>
+          <output id="textSizeValue" aria-live="polite">100 %</output>
+          <button type="button" id="increaseText" aria-label="Augmenter la taille du texte">A+</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Couleurs du site</legend>
+        <div class="access-segments">
+          <label><input type="radio" name="theme" value="auto"><span>Comme l'appareil</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Clair</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Sombre</span></label>
+        </div>
+        <label class="access-ligne"><span>Contraste renforcé<small>Noir sur blanc, ou l'inverse</small></span><input type="checkbox" role="switch" name="contraste"></label>
+        <label class="access-ligne"><span>Couleurs douces<small>Des teintes moins vives</small></span><input type="checkbox" role="switch" name="doux"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Lecture</legend>
+        <label class="access-ligne"><span>Lettres plus simples<small>Une police aux lettres bien distinctes</small></span><input type="checkbox" role="switch" name="police"></label>
+        <label class="access-ligne"><span>Texte aéré<small>Plus d'espace entre lettres, mots et lignes</small></span><input type="checkbox" role="switch" name="espace"></label>
+        <label class="access-ligne"><span>Liens soulignés<small>Partout, avec un trait épais</small></span><input type="checkbox" role="switch" name="liens"></label>
+        <label class="access-ligne"><span>Règle de lecture<small>Une bande suit la souris, le doigt ou le clavier</small></span><input type="checkbox" role="switch" name="regle"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Mouvement et souris</legend>
+        <label class="access-ligne"><span>Sans animation<small>Plus rien ne bouge tout seul</small></span><input type="checkbox" role="switch" name="calme"></label>
+        <label class="access-ligne"><span>Grand curseur<small>Une flèche plus facile à suivre</small></span><input type="checkbox" role="switch" name="curseur"></label>
+      </fieldset>
+    </form>
+    <div class="access-pied">
+      <button type="button" class="text-button" id="resetAccess">Tout remettre comme au départ</button>
+      <p class="access-note">Vos choix restent sur cet appareil. <a href="accessibilite.html">En savoir plus</a></p>
+    </div>
+  </section>
 
   <main id="contenu">
 <section class="container page-demo" aria-labelledby="titrePage">
@@ -94,17 +124,38 @@
       <div class="page-demo-tete">
         <div>
           <h1 id="titrePage">Vous êtes responsable de la clinique pour cinq minutes.</h1>
-          <p>Clinique, équipe et produits sont imaginaires. Rien n'est enregistré : rechargez la page pour repartir de zéro.</p>
+          <p>C'est la vraie application, avec une clinique imaginaire. Rien n'est enregistré : rechargez la page pour repartir de zéro.</p>
         </div>
-        <ul class="missions" data-missions>
-          <li data-mission="conge">Accordez son congé à Léa</li>
-          <li data-mission="planning">Changez l'horaire de quelqu'un</li>
-          <li data-mission="pharmacie">Retirez un produit qui périme</li>
-          <li data-mission="couleur">Mettez l'appli à vos couleurs</li>
+        <ul class="missions" data-missions aria-label="À essayer">
+          <li data-mission="conge" data-vue="responsable">Accordez son congé à Léa</li>
+          <li data-mission="planning" data-vue="responsable">Changez l'horaire de quelqu'un</li>
+          <li data-mission="pharmacie" data-vue="responsable" data-formule="clinique">Retirez un produit qui périme</li>
+          <li data-mission="couleur" data-vue="responsable">Mettez l'appli à vos couleurs</li>
+          <li data-mission="demande" data-vue="equipe">Demandez un jour de congé</li>
+          <li data-mission="tache" data-vue="equipe">Cochez une tâche faite</li>
+          <li data-mission="message">Écrivez à un collègue</li>
         </ul>
       </div>
-      <div data-harmovet><p class="demo-secours">La démo montre le planning d'une semaine, les demandes de congés, la pharmacie et ses péremptions, les procédures et les tâches d'une clinique imaginaire. Elle a besoin de JavaScript pour s'afficher.</p></div>
-      <p class="note">Version simplifiée d'HarmoVet : 5 modules sur 22.</p>
+      <div class="demo" data-demo>
+  <form class="demo-barre" autocomplete="off">
+    <fieldset class="demo-choix">
+      <legend>Formule</legend>
+      <label><input type="radio" name="formule" value="essentiel"><span><b>Essentiel</b> 49 €, 9 modules</span></label>
+      <label><input type="radio" name="formule" value="clinique" checked><span><b>Clinique</b> 89 €, 22 modules</span></label>
+    </fieldset>
+    <fieldset class="demo-choix">
+      <legend>Vous êtes</legend>
+      <label><input type="radio" name="vue" value="responsable" checked><span><b>Claire</b> responsable</span></label>
+      <label><input type="radio" name="vue" value="equipe"><span><b>Hugo</b> dans l'équipe</span></label>
+    </fieldset>
+    <a class="button button-secondary" data-demo-plein href="harmovet-app/index.html?formule=clinique&amp;vue=responsable">Plein écran</a>
+  </form>
+  <div class="demo-cadre">
+    <iframe title="L'application HarmoVet, avec une clinique imaginaire" src="harmovet-app/index.html?formule=clinique&amp;vue=responsable" loading="lazy"></iframe>
+    <a class="demo-voile" data-demo-plein href="harmovet-app/index.html?formule=clinique&amp;vue=responsable"><span class="button button-primary">Ouvrir la démo</span></a>
+  </div>
+  <p class="demo-dit" data-demo-dit role="status">Formule Clinique, vue par Claire, la responsable : tous les modules sont dans le menu.</p>
+</div>
     </section>
 
     <section class="fin" aria-labelledby="appelTitre">
@@ -161,6 +212,7 @@
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="accessibilite.html">Accessibilité</a></li>
+          <li><button type="button" class="lien-bouton" data-ouvrir-affichage>Adapter l'affichage</button></li>
         </ul>
       </nav>
     </div>
@@ -171,10 +223,9 @@
   </footer>
 
   <script src="assets/js/config.js?v=318bf4c0" defer></script>
-  <script src="assets/js/app.js?v=67ded613" defer></script>
+  <script src="assets/js/app.js?v=f516a504" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
-  <script src="assets/js/demo-harmovet.js?v=9801a16b" defer></script>
-  <script src="assets/js/missions.js?v=ee284064" defer></script>
+  <script src="assets/js/demo.js?v=d138881c" defer></script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

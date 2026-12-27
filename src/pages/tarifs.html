@@ -67,16 +67,16 @@
             <fieldset>
               <legend>Comment payer ?</legend>
               <div class="calcul-options">
-                <label><input type="radio" name="rythme" value="mois"><strong>Au mois, 29 €</strong><small>Par poste. Vous arrêtez quand vous voulez.</small></label>
-                <label><input type="radio" name="rythme" value="an" checked><strong>À l'année, 249 €</strong><small>Par poste, en un paiement.</small></label>
+                <label><input type="radio" name="rythme" value="mois"><strong>Au mois, 29 €</strong><small>Par poste, avec un engagement de 6 mois.</small></label>
+                <label><input type="radio" name="rythme" value="an" checked><strong>À l'année, <span class="visually-hidden">au lieu de</span> <s class="avant">348 €</s> 249 € <span class="gagne">−28 %</span></strong><small>Par poste, en un paiement. Le prix barré, c'est 12 mois à 29 €.</small></label>
               </div>
             </fieldset>
           </div>
           <div class="calcul-total" aria-live="polite">
-            <p class="calcul-somme" data-somme>498 €</p>
+            <p class="calcul-somme"><s class="avant" data-avant>696 €</s><span data-somme>498 €</span></p>
             <p class="calcul-unite" data-unite>TTC par an</p>
             <ul class="calcul-lignes" data-lignes><li><span>2 postes × 249 €</span><b>498 €</b></li></ul>
-            <p class="calcul-note" data-note>Au mois, la même année coûterait 696 € : vous gardez 198 €.</p>
+            <p class="calcul-note" data-note>Le prix barré, c'est 12 mois à 29 € : vous gardez 198 €.</p>
             <a class="button button-primary" href="contact.html?sujet=assistant">Demander l'assistant</a>
           </div>
         </form>

@@ -1,0 +1,1 @@
+import{do as e,et as t,fo as n}from"./index-BP6jQ13s.js";var r=n();function i(){let{profile:n}=e();return r.jsx(t,{userId:n.id})}export{i as default};

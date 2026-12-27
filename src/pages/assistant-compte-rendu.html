@@ -5,7 +5,7 @@
         <div class="produit-tete-grille">
           <h1 id="titrePage">Gardez les mains sur l'animal.</h1>
           <div>
-            <p>Ce logiciel pour vétérinaires écoute la consultation, rédige l'anamnèse et l'examen clinique, puis remplit la fiche dans VetoPartner. Vous relisez, vous validez.</p>
+            <p>Ce logiciel pour vétérinaires écoute la consultation, rédige l'anamnèse et l'examen clinique, puis remplit la fiche de votre logiciel vétérinaire. Vous relisez, vous validez.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Essayer gratuitement 1 heure</a>
               <a class="button button-secondary" href="#tarifs">Voir les tarifs</a>
@@ -66,13 +66,53 @@
         </header>
         <ul class="options">
           <li><strong>Sur quel ordinateur ?</strong><span>Un PC sous Windows 10 ou 11. L'installation se fait en quelques clics, sans droits d'administrateur.</span></li>
-          <li><strong>Quel logiciel vétérinaire ?</strong><span>VetoPartner : la fiche est remplie toute seule. Avec un autre logiciel, l'assistant vous guide pour coller le texte au bon endroit.</span></li>
-          <li><strong>Quelle IA ?</strong><span>Celle que vous utilisez déjà, avec votre propre compte : ChatGPT, Claude, Gemini, Mistral, Copilot, Grok, ou une IA installée sur le PC. Le compte d'IA n'est pas compris dans le prix.</span></li>
+          <li><strong>Quel logiciel vétérinaire ?</strong><span>Celui que vous avez. Dans VetoPartner, la fiche se remplit toute seule. Dans les autres, l'assistant vous guide pour coller le texte au bon endroit. Nous voulons l'automatiser ailleurs aussi : dites-nous quel est le vôtre.</span></li>
+          <li><strong>Quelle IA ?</strong><span>Une ou plusieurs, gratuites ou payantes, avec vos propres comptes. <a href="#ia">Voir la liste et les limites</a></span></li>
           <li><strong>Quel micro ?</strong><span>Celui du PC, un micro-cravate, ou votre téléphone : vous scannez un QR code, rien à installer. Le son passe par le Wi-Fi de la clinique, pas par Internet.</span></li>
           <li><strong>Et les noms des clients ?</strong><span>La transcription se fait sur le PC. Les noms, numéros, téléphones et prix connus sont retirés avant l'envoi à l'IA.</span></li>
           <li><strong>Sans Internet ?</strong><span>L'écoute et la transcription continuent. La rédaction attend le retour de la connexion, sauf avec une IA installée sur le PC.</span></li>
         </ul>
       </div>
+    </section>
+
+    <section class="section container" id="ia" aria-labelledby="iaTitre">
+      <header class="tete-section">
+        <h2 id="iaTitre">Branchez votre IA. Ou trois.</h2>
+        <p>L'assistant écoute et relit ; une IA rédige, avec votre compte. Vous pouvez en connecter plusieurs, y compris des gratuites.</p>
+      </header>
+      <div class="ias">
+        <div>
+          <h3>Gratuites, avec une limite</h3>
+          <ul>
+            <li><strong>Gemini</strong><span>avec un compte Google</span></li>
+            <li><strong>Mistral</strong><span>avec un compte Mistral</span></li>
+            <li><strong>GitHub Copilot</strong><span>petite limite chaque mois</span></li>
+            <li><strong>OpenRouter</strong><span>avec un compte gratuit</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Avec votre abonnement</h3>
+          <ul>
+            <li><strong>ChatGPT</strong><span>Plus, Pro, Business ou Edu</span></li>
+            <li><strong>Claude</strong><span>Pro ou Max</span></li>
+            <li><strong>Grok</strong><span>SuperGrok ou X Premium+</span></li>
+            <li><strong>Gemini, Mistral, Copilot</strong><span>version payante, limite plus haute</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sans compte à connecter</h3>
+          <ul>
+            <li><strong>Copier-coller</strong><span>avec n'importe quelle IA, même gratuite : deux gestes de plus à chaque consultation</span></li>
+            <li><strong>Ollama</strong><span>une IA installée sur le PC, sans limite ni Internet, mais il faut un PC puissant</span></li>
+          </ul>
+        </div>
+      </div>
+      <ol class="relais" aria-label="Quand une IA atteint sa limite">
+        <li><strong>Gemini</strong>limite atteinte à 16 h</li>
+        <li><strong>Mistral</strong>prend le relais tout seul</li>
+        <li><strong>Copilot</strong>attend, au cas où</li>
+      </ol>
+      <p class="note">Exemple avec trois comptes gratuits. Chaque éditeur fixe ses limites et peut les changer. L'abonnement éventuel à une IA n'est pas compris dans le prix de l'assistant.</p>
     </section>
 
     <section class="section container" id="tarifs" aria-labelledby="tarifsTitre">
@@ -94,16 +134,16 @@
             <fieldset>
               <legend>Comment payer ?</legend>
               <div class="calcul-options">
-                <label><input type="radio" name="rythme" value="mois"><strong>Au mois, 29 €</strong><small>Par poste. Vous arrêtez quand vous voulez.</small></label>
-                <label><input type="radio" name="rythme" value="an" checked><strong>À l'année, 249 €</strong><small>Par poste, en un paiement.</small></label>
+                <label><input type="radio" name="rythme" value="mois"><strong>Au mois, 29 €</strong><small>Par poste, avec un engagement de 6 mois.</small></label>
+                <label><input type="radio" name="rythme" value="an" checked><strong>À l'année, <span class="visually-hidden">au lieu de</span> <s class="avant">348 €</s> 249 € <span class="gagne">−28 %</span></strong><small>Par poste, en un paiement. Le prix barré, c'est 12 mois à 29 €.</small></label>
               </div>
             </fieldset>
           </div>
           <div class="calcul-total" aria-live="polite">
-            <p class="calcul-somme" data-somme>498 €</p>
+            <p class="calcul-somme"><s class="avant" data-avant>696 €</s><span data-somme>498 €</span></p>
             <p class="calcul-unite" data-unite>TTC par an</p>
             <ul class="calcul-lignes" data-lignes><li><span>2 postes × 249 €</span><b>498 €</b></li></ul>
-            <p class="calcul-note" data-note>Au mois, la même année coûterait 696 € : vous gardez 198 €.</p>
+            <p class="calcul-note" data-note>Le prix barré, c'est 12 mois à 29 € : vous gardez 198 €.</p>
             <a class="button button-primary" href="contact.html?sujet=assistant">Demander l'assistant</a>
           </div>
         </form>
@@ -122,11 +162,11 @@
         <h2 id="questionsTitre">Questions fréquentes</h2>
         <details>
           <summary>Combien coûte l'assistant ?</summary>
-          <div><p>29 € TTC par mois, ou 249 € TTC par an au lieu de 348 €, pour un poste. Une licence sert à un PC, quel que soit le nombre de vétérinaires qui l'utilisent. L'abonnement à l'IA que vous choisissez n'est pas compris.</p></div>
+          <div><p>29 € TTC par mois avec un engagement de 6 mois, ou 249 € TTC par an, pour un poste. À l'année, vous payez 99 € de moins que 12 mois à 29 €. Une licence sert à un PC, quel que soit le nombre de vétérinaires qui l'utilisent. L'abonnement à l'IA que vous choisissez n'est pas compris.</p></div>
         </details>
         <details>
           <summary>Marche-t-il avec mon logiciel vétérinaire ?</summary>
-          <div><p>Avec VetoPartner, il remplit la fiche tout seul. Avec un autre logiciel, il vous guide pour coller le texte au bon endroit. Il lui faut un PC sous Windows 10 ou 11.</p></div>
+          <div><p>Oui, il n'est pas réservé à un logiciel. Dans VetoPartner, il remplit la fiche tout seul. Dans les autres, il vous guide pour coller le texte au bon endroit. Il lui faut un PC sous Windows 10 ou 11.</p></div>
         </details>
         <details>
           <summary>Faut-il prévenir les propriétaires ?</summary>
@@ -142,7 +182,11 @@
         </details>
         <details>
           <summary>Mon compte d'IA gratuit suffit-il ?</summary>
-          <div><p>Avec Gemini, Mistral ou Copilot, un compte gratuit permet de commencer, avec des limites fixées par chaque éditeur. ChatGPT, Claude et Grok demandent un abonnement. Sans compte compatible, le copier-coller marche avec n'importe quelle IA, même gratuite.</p></div>
+          <div><p>Avec Gemini, Mistral, Copilot ou OpenRouter, un compte gratuit permet de commencer, avec des limites fixées par chaque éditeur. ChatGPT, Claude et Grok demandent un abonnement. Sans compte compatible, le copier-coller marche avec n'importe quelle IA, même gratuite.</p></div>
+        </details>
+        <details>
+          <summary>Peut-on brancher plusieurs IA ?</summary>
+          <div><p>Oui. La première connectée rédige. Si elle atteint sa limite ou ne répond pas, la suivante prend le relais toute seule. Vous pouvez par exemple brancher deux ou trois comptes gratuits, ou garder un compte gratuit en secours de votre abonnement.</p></div>
         </details>
       </div>
     </section>

@@ -15,6 +15,8 @@ const appliBranchee = /ADRESSE_REELLE = "[^"]+"/.test(lire("site/assets/js/confi
 const selonAppli = (html) => html.replace(/<!--si-appli-->([\s\S]*?)<!--sinon-->([\s\S]*?)<!--fin-->/g, (_, avec, sans) => (appliBranchee ? avec : sans));
 const gabarit = lire("src/gabarit.html");
 const entete = lire("src/partials/entete.html");
+// Démo d'HarmoVet, la même sur deux pages : {{demo}}
+const demo = lire("src/partials/demo.html").trim();
 const pied = selonAppli(lire("src/partials/pied.html"));
 
 const URL_LOGO = `${URL_SITE}/assets/logos/icone-512.png`;
@@ -81,11 +83,11 @@ const LOGICIELS = {
     "@type": "SoftwareApplication",
     "@id": `${URL_SITE}/assistant-compte-rendu.html#logiciel`,
     name: "Assistant compte rendu Meranto Studio",
-    description: "Logiciel qui écoute la consultation vétérinaire, rédige l'anamnèse et l'examen clinique, et remplit la fiche dans VetoPartner. Le vétérinaire relit et valide.",
+    description: "Logiciel qui écoute la consultation vétérinaire, rédige l'anamnèse et l'examen clinique, et remplit la fiche du logiciel vétérinaire : seul dans VetoPartner, avec un collage guidé dans les autres. Le vétérinaire relit et valide.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Windows 10, Windows 11",
     audience: { "@type": "BusinessAudience", audienceType: "Vétérinaires" },
-    offers: [offre("Licence pour un poste, au mois", PRIX.assistant.mois, "MON"), offre("Licence pour un poste, à l'année", PRIX.assistant.an, "ANN")],
+    offers: [offre(`Licence pour un poste, au mois, engagement de ${PRIX.assistant.engagement} mois`, PRIX.assistant.mois, "MON"), offre("Licence pour un poste, à l'année", PRIX.assistant.an, "ANN")],
   },
 };
 
@@ -175,7 +177,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
   const modifie = derniereModification(`src/pages/${fichier}`);
   // {{maj}} dans une page : la date de sa dernière modification, écrite en toutes lettres.
   const dateLongue = new Date(`${modifie ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const contenu = insecables(selonAppli(brut.slice(m[0].length)).replaceAll("{{maj}}", dateLongue));
+  const contenu = insecables(selonAppli(brut.slice(m[0].length)).replaceAll("{{maj}}", dateLongue).replace("{{demo}}", demo));
   // Lien de la page courante dans le menu : aria-current="page".
   const enteteActif = entete.replace(new RegExp(`data-nav="${meta.nav ?? "aucun"}"`, "g"), `data-nav="${meta.nav}" aria-current="page"`);
   const chemin = fichier === "index.html" ? "" : fichier;
@@ -229,8 +231,8 @@ writeFileSync(join(racine, "site/llms.txt"), `# Meranto Studio
 
 ## Prix (TTC)
 
-- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel ${h.essentiel.mois} € par mois (${h.essentiel.an} € par an), Clinique ${h.clinique.mois} € par mois (${h.clinique.an} € par an), ${h.compris} utilisateurs compris, puis ${h.parGroupe} € par mois par groupe de ${h.groupe}. Démo sans compte.
-- Assistant compte rendu pour vétérinaires : ${a.mois} € par mois ou ${a.an} € par an, par poste. Essai gratuit d'une heure.
+- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel ${h.essentiel.mois} € par mois (${h.essentiel.an} € par an), Clinique ${h.clinique.mois} € par mois (${h.clinique.an} € par an), ${h.compris} utilisateurs compris, puis ${h.parGroupe} € par mois par groupe de ${h.groupe}. Démo sans compte : la vraie application, en formule Essentiel ou Clinique.
+- Assistant compte rendu pour vétérinaires : ${a.mois} € par mois (engagement de ${a.engagement} mois) ou ${a.an} € par an, par poste. Essai gratuit d'une heure. Plusieurs IA peuvent être connectées, même gratuites avec leurs limites (Gemini, Mistral, GitHub Copilot, OpenRouter), ou avec un abonnement (ChatGPT, Claude, Grok).
 - Outils sur mesure et sites web : sur devis, envoyé sous 48 heures ouvrées.
 
 ## Logiciels

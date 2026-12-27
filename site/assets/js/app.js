@@ -4,74 +4,87 @@
   const $ = (id) => document.getElementById(id);
   const animationsReduites = () => root.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- Préférences (thème et accessibilité) ----------
-  const themeToggle = $("themeToggle");
-  const accessToggle = $("accessToggle");
-  const accessPanel = $("accessPanel");
-  const highContrast = $("highContrast");
-  const spaciousText = $("spaciousText");
-  const reduceMotion = $("reduceMotion");
-  const sizeValue = $("textSizeValue");
-  let prefs = {};
-  try { prefs = JSON.parse(localStorage.getItem("meranto-preferences") || "{}"); } catch { prefs = {}; }
-  let textScale = Number.isFinite(prefs.scale) ? Math.min(200, Math.max(100, prefs.scale)) : 100;
-  highContrast.checked = root.dataset.contrast === "high";
-  spaciousText.checked = Boolean(prefs.spacious);
-  reduceMotion.checked = Boolean(prefs.reduceMotion);
+  // ---------- Adapter l'affichage (préférences : preferences.js) ----------
+  const affichage = window.MerantoAffichage;
+  const themeToggle = $("themeToggle"), accessToggle = $("accessToggle"), accessPanel = $("accessPanel"), accessForm = $("accessForm");
+  const PROFILS = {
+    grand: { taille: 130, contraste: true, curseur: true },
+    lecture: { police: true, espace: true, liens: true, regle: true },
+    calme: { doux: true, calme: true },
+  };
+  let prefs = affichage.lire();
+  let ouvreur = accessToggle;
 
-  const savePrefs = () => {
-    try {
-      localStorage.setItem("meranto-preferences", JSON.stringify({
-        theme: root.dataset.theme, contrast: root.dataset.contrast, scale: textScale,
-        spacious: spaciousText.checked, reduceMotion: reduceMotion.checked,
-      }));
-    } catch { /* Stockage indisponible : le site reste utilisable, sans mémoriser les choix. */ }
-  };
-  const applyText = () => {
-    root.style.setProperty("--user-scale", String(textScale / 100));
-    root.style.setProperty("--user-leading", spaciousText.checked ? "1.9" : "1.65");
-    root.style.setProperty("--user-letter-spacing", spaciousText.checked ? ".025em" : "0");
-    sizeValue.textContent = `${textScale} %`;
-  };
-  const updateThemeLabel = () => {
+  // Règle de lecture : une bande claire, le reste de la page un peu assombri.
+  const regle = document.createElement("div");
+  regle.className = "regle-lecture";
+  regle.setAttribute("aria-hidden", "true");
+  regle.hidden = true;
+  // Le panneau et la règle sortent de <body> : ils restent ainsi collés à la fenêtre (body sert de repère aux mises en page).
+  root.append(regle, accessPanel);
+  const placerRegle = (y) => regle.style.setProperty("--y", `${Math.round(y)}px`);
+  const suivrePointeur = (e) => { if (prefs.regle) placerRegle(e.clientY); };
+  window.addEventListener("pointermove", suivrePointeur, { passive: true });
+  window.addEventListener("pointerdown", suivrePointeur, { passive: true });
+  document.addEventListener("focusin", (e) => { if (prefs.regle && e.target.matches(":focus-visible")) { const r = e.target.getBoundingClientRect(); placerRegle(r.top + r.height / 2); } });
+
+  const montrerPrefs = () => {
+    affichage.appliquer(prefs);
+    for (const [k, v] of Object.entries(prefs)) {
+      const champ = accessForm.elements[k];
+      if (!champ) continue;
+      if (k === "theme") champ.value = v; else champ.checked = v;
+    }
+    $("textSizeValue").textContent = `${prefs.taille} %`;
+    $("decreaseText").disabled = prefs.taille <= 100;
+    $("increaseText").disabled = prefs.taille >= 200;
+    for (const b of accessForm.querySelectorAll("[data-profil]")) b.setAttribute("aria-pressed", String(Object.entries(PROFILS[b.dataset.profil]).every(([k, v]) => (k === "taille" ? prefs.taille >= v : prefs[k] === v))));
+    if (regle.hidden && prefs.regle) placerRegle(window.innerHeight * .4);
+    regle.hidden = !prefs.regle;
+    const n = Object.entries(prefs).filter(([k, v]) => k !== "theme" && v !== affichage.DEPART[k]).length;
+    $("accessCompte").hidden = !n;
+    $("accessCompte").textContent = String(n);
+    accessToggle.setAttribute("aria-label", n ? `Adapter l'affichage (${n} réglage${n > 1 ? "s" : ""} actif${n > 1 ? "s" : ""})` : "Adapter l'affichage");
+    $("resetAccess").disabled = !n && prefs.theme === "auto";
     const suivant = root.dataset.theme === "dark" ? "clair" : "sombre";
     themeToggle.setAttribute("aria-label", `Activer le thème ${suivant}`);
     themeToggle.title = `Activer le thème ${suivant}`;
   };
-  applyText();
-  updateThemeLabel();
+  const changer = (x) => {
+    prefs = { ...prefs, ...x };
+    affichage.garder(prefs);
+    montrerPrefs();
+    majScenes();
+  };
 
-  themeToggle.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    updateThemeLabel();
-    savePrefs();
-  });
-  accessToggle.addEventListener("click", () => {
-    const ouvert = accessToggle.getAttribute("aria-expanded") === "true";
-    accessToggle.setAttribute("aria-expanded", String(!ouvert));
-    accessPanel.hidden = ouvert;
-    if (!ouvert) $("accessTitle").focus();
-  });
-  $("increaseText").addEventListener("click", () => { textScale = Math.min(200, textScale + 10); applyText(); savePrefs(); });
-  $("decreaseText").addEventListener("click", () => { textScale = Math.max(100, textScale - 10); applyText(); savePrefs(); });
-  highContrast.addEventListener("change", () => { root.dataset.contrast = highContrast.checked ? "high" : "normal"; savePrefs(); });
-  spaciousText.addEventListener("change", () => { applyText(); savePrefs(); });
-  reduceMotion.addEventListener("change", () => {
-    if (reduceMotion.checked) root.dataset.motion = "reduce"; else delete root.dataset.motion;
-    savePrefs();
-    majScenes();
-  });
-  $("resetAccess").addEventListener("click", () => {
-    textScale = 100;
-    root.dataset.contrast = "normal";
-    highContrast.checked = false;
-    spaciousText.checked = false;
-    reduceMotion.checked = false;
-    delete root.dataset.motion;
-    applyText();
-    savePrefs();
-    majScenes();
-  });
+  themeToggle.addEventListener("click", () => changer({ theme: root.dataset.theme === "dark" ? "light" : "dark" }));
+  accessForm.addEventListener("change", (e) => { const c = e.target; changer({ [c.name]: c.type === "checkbox" ? c.checked : c.value }); });
+  accessForm.addEventListener("submit", (e) => e.preventDefault());
+  $("increaseText").addEventListener("click", () => changer({ taille: Math.min(200, prefs.taille + 10) }));
+  $("decreaseText").addEventListener("click", () => changer({ taille: Math.max(100, prefs.taille - 10) }));
+  $("resetAccess").addEventListener("click", () => { changer({ ...affichage.DEPART }); $("accessTitle").focus(); });
+  // Un raccourci pressé une seconde fois se retire.
+  for (const b of accessForm.querySelectorAll("[data-profil]")) {
+    b.addEventListener("click", () => {
+      const profil = PROFILS[b.dataset.profil], actif = b.getAttribute("aria-pressed") === "true";
+      changer(actif ? Object.fromEntries(Object.keys(profil).map((k) => [k, affichage.DEPART[k]])) : profil);
+    });
+  }
+
+  const ouvrirPanneau = (bouton) => {
+    ouvreur = bouton;
+    accessPanel.hidden = false;
+    accessToggle.setAttribute("aria-expanded", "true");
+    $("accessTitle").focus();
+  };
+  const fermerPanneau = () => {
+    accessPanel.hidden = true;
+    accessToggle.setAttribute("aria-expanded", "false");
+    ouvreur.focus();
+  };
+  accessToggle.addEventListener("click", () => (accessPanel.hidden ? ouvrirPanneau(accessToggle) : fermerPanneau()));
+  $("accessFermer").addEventListener("click", fermerPanneau);
+  for (const b of document.querySelectorAll("[data-ouvrir-affichage]")) b.addEventListener("click", () => ouvrirPanneau(b));
 
   // ---------- Menu sur petit écran ----------
   const menuToggle = $("menuToggle");
@@ -85,11 +98,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (accessToggle.getAttribute("aria-expanded") === "true") {
-      accessPanel.hidden = true;
-      accessToggle.setAttribute("aria-expanded", "false");
-      accessToggle.focus();
-    }
+    if (!accessPanel.hidden) { fermerPanneau(); return; }
     if (menuToggle.getAttribute("aria-expanded") === "true") {
       fermerMenu();
       menuToggle.focus();
@@ -210,6 +219,7 @@
     }
   }
   const demander = () => { if (!attente) attente = requestAnimationFrame(majScenes); };
+  montrerPrefs();
   if (scenes.length) {
     window.addEventListener("scroll", demander, { passive: true });
     window.addEventListener("resize", demander, { passive: true });

@@ -1,4 +1,4 @@
-<!--meta {"titre": "HarmoVet, logiciel de planning pour clinique vétérinaire", "description": "Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.", "nav": "harmovet", "faq": true, "service": "HarmoVet, logiciel de gestion d'équipe pour cliniques vétérinaires", "styles": ["atelier.css", "demo-harmovet.css", "produits.css"], "scripts": ["demo-harmovet.js", "calcul.js"], "fil": "HarmoVet", "logiciel": "harmovet"} -->
+<!--meta {"titre": "HarmoVet, logiciel de planning pour clinique vétérinaire", "description": "Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.", "nav": "harmovet", "faq": true, "service": "HarmoVet, logiciel de gestion d'équipe pour cliniques vétérinaires", "styles": ["atelier.css", "demo.css", "produits.css"], "scripts": ["demo.js", "calcul.js"], "fil": "HarmoVet", "logiciel": "harmovet"} -->
     <section class="plein plein-corail produit-tete tete-harmovet" aria-labelledby="titrePage">
       <div class="container">
         <p class="produit-logo"><img src="assets/img/logiciels/harmovet-blanc.svg" alt="HarmoVet" width="371" height="96"></p>
@@ -18,11 +18,26 @@
     <section class="demo-accroche" id="demo" aria-labelledby="demoTitre">
       <div class="container">
         <div class="demo-invite">
-          <h2 id="demoTitre">Ceci n'est pas une image.</h2>
-          <p>Cliquez sur une case du planning, validez le congé de Léa, changez les couleurs. Sans compte, et rien n'est enregistré.</p>
+          <h2 id="demoTitre">Ceci n'est pas une image, c'est l'appli.</h2>
+          <p>Passez d'une formule à l'autre et cliquez partout. Sans compte, et rien n'est enregistré.</p>
         </div>
-        <div data-harmovet><p class="demo-secours">La démo montre le planning d'une semaine, les demandes de congés, la pharmacie et ses péremptions, les procédures et les tâches d'une clinique imaginaire. Elle a besoin de JavaScript pour s'afficher.</p></div>
-        <p class="note">Une version simplifiée d'HarmoVet : 5 modules sur 22, avec une clinique et une équipe imaginaires.</p>
+        {{demo}}
+        <p class="note">La vraie application, avec une clinique, une équipe et des produits imaginaires.</p>
+      </div>
+    </section>
+
+    <section class="section container naissance" aria-labelledby="naissanceTitre">
+      <div class="naissance-texte">
+        <h2 id="naissanceTitre">Il y avait un tableur pour tout.</h2>
+        <p>Ma conjointe devenait responsable dans une clinique vétérinaire. Elle avait fait un tableur pour chaque sujet : le planning, les tâches, les objectifs.</p>
+        <p>Tout suivre était compliqué, pour elle comme pour ses collaborateurs. J'ai créé HarmoVet pour que tout soit au même endroit, et que chacun y trouve ce qui le concerne.</p>
+        <p class="naissance-qui">Nicolas, Meranto Studio</p>
+      </div>
+      <div class="naissance-image" aria-hidden="true">
+        <div class="feuille"><b>Planning</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="feuille"><b>Tâches</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="feuille"><b>Objectifs</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="reuni"><img src="assets/img/logiciels/harmovet-blanc.svg" alt="" width="371" height="96"><span>Planning</span><span>Tâches</span><span>Objectifs</span></div>
       </div>
     </section>
 
@@ -109,7 +124,7 @@
         <h2 id="questionsTitre">Questions fréquentes</h2>
         <details>
           <summary>HarmoVet, c'est quoi exactement ?</summary>
-          <div><p>Une application en ligne pour gérer l'équipe d'une clinique vétérinaire : planning, congés, heures supplémentaires, pharmacie, procédures, tâches et messages, soit 22 modules. Elle est née à la Clinique vétérinaire de la Maison Bleue, à Altkirch, qui s'en sert. Meranto Studio la développe et l'installe.</p></div>
+          <div><p>Une application en ligne pour gérer l'équipe d'une clinique vétérinaire : planning, congés, heures supplémentaires, pharmacie, procédures, tâches et messages, soit 22 modules. Elle est née dans une clinique vétérinaire d'Alsace, qui s'en sert. Meranto Studio la développe et l'installe.</p></div>
         </details>
         <details>
           <summary>Combien coûte HarmoVet ?</summary>
@@ -117,7 +132,7 @@
         </details>
         <details>
           <summary>Peut-on l'essayer avant ?</summary>
-          <div><p>Oui, tout de suite et sans compte : la <a href="demo-harmovet.html">démo</a> s'ouvre dans votre navigateur avec une clinique imaginaire. Elle montre 5 des 22 modules.</p></div>
+          <div><p>Oui, tout de suite et sans compte : la <a href="demo-harmovet.html">démo</a> s'ouvre dans votre navigateur avec une clinique imaginaire. C'est la vraie application, dans la formule de votre choix : Essentiel ou Clinique. Seuls les e-mails et les notifications n'y partent pas.</p></div>
         </details>
         <details>
           <summary>Qui voit les données de ma clinique ?</summary>
