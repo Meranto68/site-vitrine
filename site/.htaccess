@@ -5,6 +5,19 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://meranto-studio.com%{REQUEST_URI} [L,R=301]
 
+# Une seule adresse par page (redirections 301) : pas de doublon pour les moteurs de recherche.
+# /index.html mène à l'accueil.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://meranto-studio.com/ [NC,L,R=301]
+# /harmovet ou /harmovet/ mène à /harmovet.html.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/?$ https://meranto-studio.com/$1.html [L,R=301]
+# Anciennes pages : ajouter une ligne ici quand une page change de nom.
+# RewriteRule ^ancienne-page\.html$ https://meranto-studio.com/nouvelle-page.html [L,R=301]
+
+AddCharset utf-8 .txt .xml .webmanifest
+
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>

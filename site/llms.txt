@@ -1,0 +1,30 @@
+# Meranto Studio
+
+> Meranto Studio fabrique des logiciels pour les cliniques vétérinaires, des outils sur mesure et des sites web, partout en France. Tout se fait par écrit : contact@meranto-studio.com.
+
+## Prix (TTC)
+
+- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel 49 € par mois (490 € par an), Clinique 89 € par mois (890 € par an), 5 utilisateurs compris, puis 10 € par mois par groupe de 5. Démo sans compte.
+- Assistant compte rendu pour vétérinaires : 29 € par mois ou 249 € par an, par poste. Essai gratuit d'une heure.
+- Outils sur mesure et sites web : sur devis, envoyé sous 48 heures ouvrées.
+
+## Logiciels
+
+- [HarmoVet, logiciel de planning pour clinique vétérinaire](https://meranto-studio.com/harmovet.html) : Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.
+- [Démo du logiciel HarmoVet, sans compte](https://meranto-studio.com/demo-harmovet.html) : Essayez HarmoVet dans votre navigateur, avec une clinique vétérinaire imaginaire : planning, congés, pharmacie, procédures. Sans compte, rien n'est enregistré.
+- [Assistant IA de compte rendu vétérinaire](https://meranto-studio.com/assistant-compte-rendu.html) : Il écoute la consultation, rédige l'anamnèse et l'examen, et remplit la fiche dans VetoPartner. 29 € TTC par mois et par poste, 1 heure d'essai gratuit.
+- [Logiciel sur mesure à la place du tableur](https://meranto-studio.com/sur-mesure.html) : Une application, un outil interne ou une automatisation conçus pour votre métier. Devis détaillé sous 48 heures ouvrées, sans engagement avant signature.
+- [Tarifs TTC des logiciels et des sites](https://meranto-studio.com/tarifs.html) : HarmoVet dès 49 € TTC par mois, assistant compte rendu à 29 € TTC par mois et par poste, sites web et outils sur mesure sur devis. Calculez votre prix.
+
+## Sites web
+
+- [Création et refonte de site web](https://meranto-studio.com/offres.html) : Rafraîchissement (jusqu'à 5 pages, 5 jours ouvrés) ou refonte complète (6 à 10 pages, 10 jours ouvrés) : comparez les formules et options. Devis sous 48 h.
+- [Méthode : de la demande à la mise en ligne](https://meranto-studio.com/methode.html) : De votre demande à la mise en ligne : 4 actions de votre côté, tout le reste est pour nous. Délais clairs, tout par e-mail, sans rendez-vous.
+- [Refonte du site d'une clinique vétérinaire](https://meranto-studio.com/exemple.html) : Refonte du site de la clinique vétérinaire de la Maison Bleue (Altkirch) : rendez-vous en un bouton, trois langues, chaque changement expliqué.
+- [Site web pour clinique vétérinaire](https://meranto-studio.com/site-web-veterinaire.html) : Refonte de site pour clinique vétérinaire : ouvert ou fermé, urgences, rendez-vous en ligne, équipe. Règles du code de déontologie prises en compte.
+- [Votre site est-il à refaire ? Le test](https://meranto-studio.com/tester-mon-site.html) : Dix questions simples pour savoir si votre site web est à refaire : téléphone, sécurité, vitesse, informations à jour. Bilan immédiat, rien n'est envoyé.
+- [Questions fréquentes sur votre futur site](https://meranto-studio.com/faq.html) : Délais, prix, paiement, propriété du site et du domaine, retouches, langues, référencement : les réponses aux questions les plus fréquentes.
+
+## Contact
+
+- [Nous écrire : devis, essai ou question](https://meranto-studio.com/contact.html) : Site web, HarmoVet, assistant compte rendu ou outil sur mesure : décrivez votre besoin en deux minutes. Réponse écrite sous 24 heures ouvrées.

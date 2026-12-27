@@ -47,8 +47,46 @@ function derniereModification(chemin) {
 const texte = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const echapper = (valeur) => valeur.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+// Les prix viennent du calculateur (site/assets/js/calcul.js) : un seul endroit à changer pour les données lues par les moteurs.
+const PRIX = Function(`return ${lire("site/assets/js/calcul.js").match(/const PRIX = (\{[\s\S]*?\n  \});/)[1]}`)();
+const offre = (nom, prix, unite) => ({
+  "@type": "Offer",
+  name: nom,
+  price: prix,
+  priceCurrency: "EUR",
+  priceSpecification: { "@type": "UnitPriceSpecification", price: prix, priceCurrency: "EUR", unitCode: unite },
+  seller: { "@id": ID_ORGANISATION },
+});
+// Codes d'unité : MON = par mois, ANN = par an.
+const LOGICIELS = {
+  harmovet: {
+    "@type": "WebApplication",
+    "@id": `${URL_SITE}/harmovet.html#logiciel`,
+    name: "HarmoVet",
+    description: "Application en ligne de gestion d'équipe pour cliniques vétérinaires : planning, congés, heures, pharmacie, procédures, tâches et messages.",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Tous (navigateur web)",
+    audience: { "@type": "BusinessAudience", audienceType: "Cliniques vétérinaires" },
+    featureList: ["Planning", "Hospit", "Congés et absences", "Heures supplémentaires et récupération", "Tâches", "Objectifs", "Statistiques", "Messages", "Pharmacie", "Stock", "Procédures", "Réunions et entretiens", "Recrutement"],
+    offers: Object.values(PRIX.harmovet).filter((f) => f.mois).flatMap((f) => [
+      offre(`Formule ${f.nom}, au mois, ${PRIX.harmovet.compris} utilisateurs compris`, f.mois, "MON"),
+      offre(`Formule ${f.nom}, à l'année, ${PRIX.harmovet.compris} utilisateurs compris`, f.an, "ANN"),
+    ]),
+  },
+  assistant: {
+    "@type": "SoftwareApplication",
+    "@id": `${URL_SITE}/assistant-compte-rendu.html#logiciel`,
+    name: "Assistant compte rendu Meranto Studio",
+    description: "Logiciel qui écoute la consultation vétérinaire, rédige l'anamnèse et l'examen clinique, et remplit la fiche dans VetoPartner. Le vétérinaire relit et valide.",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Windows 10, Windows 11",
+    audience: { "@type": "BusinessAudience", audienceType: "Vétérinaires" },
+    offers: [offre("Licence pour un poste, au mois", PRIX.assistant.mois, "MON"), offre("Licence pour un poste, à l'année", PRIX.assistant.an, "ANN")],
+  },
+};
+
 /** Données structurées (lues par les moteurs de recherche), au format JSON-LD. */
-function donneesStructurees(meta, contenu, chemin) {
+function donneesStructurees(meta, contenu, chemin, modifie) {
   const blocs = [];
   if (meta.nav === "accueil") {
     blocs.push({
@@ -59,7 +97,9 @@ function donneesStructurees(meta, contenu, chemin) {
       url: `${URL_SITE}/`,
       logo: URL_LOGO,
       email: "contact@meranto-studio.com",
-      description: meta.description,
+      description: "Meranto Studio fabrique des logiciels pour les cliniques vétérinaires (HarmoVet, assistant compte rendu), des outils sur mesure et des sites web.",
+      areaServed: { "@type": "Country", name: "France" },
+      knowsAbout: ["Logiciel de planning pour clinique vétérinaire", "Compte rendu de consultation vétérinaire", "Application métier sur mesure", "Création et refonte de sites web"],
       contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: "contact@meranto-studio.com", availableLanguage: "French" },
     });
     blocs.push({
@@ -72,19 +112,29 @@ function donneesStructurees(meta, contenu, chemin) {
     });
   }
   // Fil d'Ariane : repris du fil affiché en haut de la page (Accueil / Nom de la page).
-  const fil = contenu.match(/<p class="fil"><a href="\.\/">Accueil<\/a>([\s\S]*?)<\/p>/);
+  // Les pages sans fil affiché donnent son nom dans leur bloc meta ("fil").
+  const fil = meta.fil ? [null, meta.fil] : contenu.match(/<p class="fil"><a href="\.\/">Accueil<\/a>([\s\S]*?)<\/p>/);
   if (fil && meta.indexer !== false) {
-    const nom = texte(fil[1]).replace(/^\/\s*/, "");
+    const parents = [...fil[1].matchAll(/<a href="([\w-]+\.html)">([^<]+)<\/a>/g)].map((l) => ({ name: texte(l[2]), item: `${URL_SITE}/${l[1]}` }));
+    const nom = texte(fil[1]).split("/").pop().trim();
+    const etapes = [{ name: "Accueil", item: `${URL_SITE}/` }, ...parents, { name: nom, item: `${URL_SITE}/${chemin}` }];
     blocs.push({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Accueil", item: `${URL_SITE}/` },
-        { "@type": "ListItem", position: 2, name: nom, item: `${URL_SITE}/${chemin}` },
-      ],
+      itemListElement: etapes.map((e, i) => ({ "@type": "ListItem", position: i + 1, ...e })),
     });
   }
-  if (meta.service) {
+  if (meta.logiciel) {
+    blocs.push({
+      "@context": "https://schema.org",
+      ...LOGICIELS[meta.logiciel],
+      url: `${URL_SITE}/${chemin}`,
+      image: `${URL_SITE}/${IMAGE_DEFAUT}`,
+      inLanguage: "fr-FR",
+      ...(modifie ? { dateModified: modifie } : {}),
+      publisher: { "@type": "Organization", "@id": ID_ORGANISATION, name: "Meranto Studio", url: `${URL_SITE}/` },
+    });
+  } else if (meta.service) {
     blocs.push({
       "@context": "https://schema.org",
       "@type": "Service",
@@ -118,7 +168,10 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
   if (!m) throw new Error(`${fichier} : bloc <!--meta {...} --> absent`);
   const meta = JSON.parse(m[1]);
   for (const cle of ["titre", "description"]) if (!meta[cle]) throw new Error(`${fichier} : « ${cle} » manquant`);
-  const contenu = insecables(brut.slice(m[0].length));
+  const modifie = derniereModification(`src/pages/${fichier}`);
+  // {{maj}} dans une page : la date de sa dernière modification, écrite en toutes lettres.
+  const dateLongue = new Date(`${modifie ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const contenu = insecables(brut.slice(m[0].length).replaceAll("{{maj}}", dateLongue));
   // Lien de la page courante dans le menu : aria-current="page".
   const enteteActif = entete.replace(new RegExp(`data-nav="${meta.nav ?? "aucun"}"`, "g"), `data-nav="${meta.nav}" aria-current="page"`);
   const chemin = fichier === "index.html" ? "" : fichier;
@@ -132,7 +185,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
     .replace("{{ogurl}}", indexable ? `<meta property="og:url" content="${adresse}">` : "")
     .replace("{{image}}", `${URL_SITE}/${meta.image ?? IMAGE_DEFAUT}`)
     .replace("{{imagealt}}", echapper(meta.imageAlt ?? IMAGE_DEFAUT_ALT))
-    .replace("{{donnees}}", donneesStructurees(meta, contenu, chemin))
+    .replace("{{donnees}}", donneesStructurees(meta, contenu, chemin, modifie))
     .replace("{{base}}", meta.base ? `<base href="${meta.base}">` : "")
     .replaceAll("{{robots}}", indexable ? "index, follow" : "noindex, follow")
     .replace("{{entete}}", enteteActif)
@@ -142,7 +195,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
     .replace("{{scripts}}", (meta.scripts ?? []).map((s) => `<script src="assets/js/${s}" defer></script>`).join("\n  "));
   if (/\{\{[a-z]+\}\}/.test(html)) throw new Error(`${fichier} : variable du gabarit non remplacée`);
   writeFileSync(join(racine, "site", fichier), versionner(html));
-  if (indexable) pages.push({ chemin, modifie: derniereModification(`src/pages/${fichier}`) });
+  if (indexable) pages.push({ chemin, modifie, titre: meta.titre.replace(/ · Meranto Studio$/, ""), description: meta.description });
 }
 
 // Plan du site : l'accueil d'abord, puis les autres pages.
@@ -152,5 +205,38 @@ writeFileSync(join(racine, "site/sitemap.xml"), `<?xml version="1.0" encoding="U
 ${pages.map((p) => `  <url><loc>${URL_SITE}/${p.chemin}</loc>${p.modifie ? `<lastmod>${p.modifie}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
-writeFileSync(join(racine, "site/robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${URL_SITE}/sitemap.xml\n`);
+// Tous les robots sont admis, y compris ceux des IA (ChatGPT, Claude, Perplexity, Gemini…) : c'est ce qui permet d'être cité dans leurs réponses.
+writeFileSync(join(racine, "site/robots.txt"), `# Moteurs de recherche et assistants IA bienvenus.
+User-agent: *
+Allow: /
+
+Sitemap: ${URL_SITE}/sitemap.xml
+`);
+
+// llms.txt : un résumé du site en texte simple pour les assistants IA. Google n'en tient pas compte ; d'autres outils peuvent le lire.
+const parChemin = new Map(pages.map((p) => [p.chemin, p]));
+const lien = (chemin) => { const p = parChemin.get(chemin); return `- [${p.titre}](${URL_SITE}/${chemin}) : ${p.description}`; };
+const h = PRIX.harmovet, a = PRIX.assistant;
+writeFileSync(join(racine, "site/llms.txt"), `# Meranto Studio
+
+> Meranto Studio fabrique des logiciels pour les cliniques vétérinaires, des outils sur mesure et des sites web, partout en France. Tout se fait par écrit : contact@meranto-studio.com.
+
+## Prix (TTC)
+
+- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel ${h.essentiel.mois} € par mois (${h.essentiel.an} € par an), Clinique ${h.clinique.mois} € par mois (${h.clinique.an} € par an), ${h.compris} utilisateurs compris, puis ${h.parGroupe} € par mois par groupe de ${h.groupe}. Démo sans compte.
+- Assistant compte rendu pour vétérinaires : ${a.mois} € par mois ou ${a.an} € par an, par poste. Essai gratuit d'une heure.
+- Outils sur mesure et sites web : sur devis, envoyé sous 48 heures ouvrées.
+
+## Logiciels
+
+${["harmovet.html", "demo-harmovet.html", "assistant-compte-rendu.html", "sur-mesure.html", "tarifs.html"].map(lien).join("\n")}
+
+## Sites web
+
+${["offres.html", "methode.html", "exemple.html", "site-web-veterinaire.html", "tester-mon-site.html", "faq.html"].map(lien).join("\n")}
+
+## Contact
+
+${lien("contact.html")}
+`);
 console.log(`${String(pages.length)} pages indexables assemblées dans site/`);

@@ -1,3 +1,4 @@
+# Moteurs de recherche et assistants IA bienvenus.
 User-agent: *
 Allow: /
 

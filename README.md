@@ -25,7 +25,7 @@ Parti pris graphique (détail dans `DESIGN.md`) : l'accueil pose une question et
 ## Organisation
 - `src/pages/` : le contenu de chaque page (un bloc `<!--meta {...} -->` en tête : titre, description, lien actif du menu, et si besoin `styles` et `scripts` propres à la page, `image` / `imageAlt` pour l'image de partage, `faq` et `service` pour les données structurées).
 - `src/partials/` : en-tête et pied de page communs. `src/gabarit.html` : squelette commun.
-- `site/` : **le site prêt à publier** (pages assemblées, styles, scripts, polices, images, `.htaccess`, `sitemap.xml`, `robots.txt`).
+- `site/` : **le site prêt à publier** (pages assemblées, styles, scripts, polices, images, `.htaccess`, `sitemap.xml`, `robots.txt`, `llms.txt`).
 - `outils/assembler.mjs` : assemble `src/` vers `site/` ; ajoute aussi les données structurées (organisation, fil d'Ariane, services, questions fréquentes), le plan du site avec la date de dernière modification de chaque page, un numéro de version aux styles et scripts, et les espaces insécables du français (avant : ; ? ! » € %).
 - `DESIGN.md` : le système visuel (couleurs, polices, espacements, composants, mouvement). Les valeurs sont dans `site/assets/css/tokens.css`.
 - `site/assets/css/styles.css` : les styles communs. `atelier.css` : ce que partagent l'accueil et les pages logiciels (couleur de chaque activité, affiche des prix, calculateurs). Une page qui a ses propres éléments a sa propre feuille : `accueil.css`, `produits.css`, `demo-harmovet.css`, `consultation.css`, `tableur.css`, `mue.css` (Sites web et Sur mesure), `test.css`, `realisation.css`, `veterinaire.css`, `methode.css`.
@@ -51,6 +51,15 @@ Il envoie la demande à l'application Meranto (fonction `contactSite`) : un doss
 - Après le déploiement de l'application, renseigner son adresse dans `site/assets/js/config.js` (`ADRESSE_REELLE`).
 - Tant qu'elle est vide, le formulaire ouvre un e-mail prérempli vers contact@meranto-studio.com, avec un bouton « Copier le message » si aucune messagerie ne s'ouvre.
 - En local (`localhost`), il utilise les émulateurs de l'application.
+
+## Référencement (Google et assistants IA)
+Fait automatiquement par `outils/assembler.mjs`, à chaque `npm run construire` : titre et description propres à chaque page, adresse canonique, image et titre de partage, plan du site, `robots.txt` (tous les robots admis, ceux des IA compris), `llms.txt` (résumé du site en texte simple ; Google n'en tient pas compte, d'autres outils peuvent le lire) et données structurées : organisation, fil d'Ariane, logiciels avec leurs prix, services, questions fréquentes.
+- Une page qui change de nom : ajouter une ligne `RewriteRule … [L,R=301]` dans `site/.htaccess` (un modèle y est).
+- Une question fréquente se modifie dans la page : les données lues par les moteurs suivent.
+- `{{maj}}` dans une page affiche la date de sa dernière modification.
+- Ne jamais ajouter de faux avis ni de fausse note dans les données structurées.
+
+À faire une fois le site en ligne (comptes à votre nom) : Google Search Console et Bing Webmaster Tools (y envoyer le plan du site), fiche d'établissement Google si vous y avez droit, et un témoignage signé de la Maison Bleue. Les avis et citations réels d'autres sites comptent plus que les réglages.
 
 ## Avant publication
 - Vérifier que les prix affichés sont bien ceux que vous voulez, et ajouter la mention de TVA qui correspond à votre situation.
