@@ -8,7 +8,7 @@ Système visuel du site vitrine. Chaque page l'applique via les variables de `si
 - **Idée** : Meranto Studio range le désordre. L'accueil le montre au lieu de l'expliquer : un tas de blocs (« #REF! », « voir Marc », « Congés ? ») se range au fil du défilement et devient l'outil dont on parle.
 - **Règle d'écriture** : un écran, une phrase. Un titre qui porte le message, une ligne en dessous, un bouton. Ce qui dépasse va dans `faq.html` ou se déplie. Avant d'ajouter un paragraphe, chercher ce qui pourrait le montrer.
 - **Élément signature** : la scène 3D de l'accueil. Le reste du site est calme et reprend seulement son relief (cartes et touches posées sur une tranche plus sombre) et son clavier en fin de page.
-- **Sur chaque page, une chose qu'on manipule** : la démo et les modules (HarmoVet), la consultation (assistant), l'étoile (sur mesure, sites web), les dates (sites web), le comparateur (réalisation), les dix questions (test).
+- **Sur chaque page, une chose qu'on manipule** : la démo et le prix selon l'équipe (HarmoVet), la consultation (assistant), l'étoile (sur mesure, sites web), les dates (sites web), le comparateur (réalisation), les dix questions (test).
 
 ### La couleur de chaque activité
 | Activité | Jeton | Clair | Sombre |
@@ -47,8 +47,10 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 ## Espacements et formes
 - Beaucoup d'air : sections `clamp(4.5rem, 9vw, 8rem)`. Largeur de contenu : 76rem.
 - Les mises en page changent selon la place réelle **en rem** (`@container page` sur `body`, `@container entete` sur l'en-tête) : un texte agrandi à 200 % passe à la version étroite au lieu de déborder. Ne pas ajouter de `@media (width …)`.
-- Fenêtre basse (`@media (height <= 50rem)`, l'ordinateur portable courant) : titres un peu plus petits, mots alignés en haut. Le bouton principal d'une page se voit sans défiler dans une fenêtre de 1265 × 585.
-- Le relief : une carte importante (28 px de rayon) est posée sur une tranche plus sombre de 0,6rem, avec une ombre large et douce. Les modules d'HarmoVet sont des touches de 14 px ; hors formule, elles s'enfoncent.
+- Fenêtre basse (`@media (height <= 50rem)`, l'ordinateur portable courant) : titres un peu plus petits, mots alignés en haut. Le bouton principal d'une page se voit sans défiler dans une fenêtre de 1265 × 585 ; sur la page HarmoVet, c'est le « Suivant » de la présentation de l'appli.
+- Le relief : une carte importante (28 px de rayon) est posée sur une tranche plus sombre de 0,6rem, avec une ombre large et douce. Les modules d'HarmoVet sont des touches de 14 px : blanches pour Essentiel, corail pour ce que Clinique ajoute, sous la carte de prix de la même couleur.
+- Un prix (`.prix`) : le montant en très grand, et juste à côté, sur deux petites lignes, « TTC » puis le rythme (« par mois »). Rien d'autre ne sépare le montant de « TTC ».
+- Vidéo : jamais lancée toute seule, sans son, tout est écrit à l'image. L'image d'attente est une vraie image du film ; un seul bouton, en bas à droite, là où il ne cache rien.
 - Listes et questions : traits pleins de 2 px à l'encre, sans cadre.
 
 ## La scène de l'accueil (`scene3d.js`, `accueil.css`)

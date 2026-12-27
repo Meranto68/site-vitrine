@@ -43,7 +43,8 @@
 
 .calcul-texte { max-width: 30rem; margin: 1.2rem 0 1.6rem; color: var(--muted); font-size: 1.2rem; }
 .calcul[data-calcul="assistant"] .grand { max-width: 13ch; margin: 0; }
-.calcul[data-calcul="assistant"] .calcul-question { margin-top: 1.5rem; }
+.calcul-total .calcul-question { margin-top: 1.5rem; }
+.calcul-hors { max-width: 30rem; margin: 1.6rem 0 0; color: var(--muted); }
 
 @container page (width <= 30rem) {
   .cs-paroles,

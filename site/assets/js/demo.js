@@ -9,7 +9,10 @@
   };
   const demo = document.querySelector("[data-demo]");
   if (!demo) return;
-  const form = demo.querySelector("form"), cadre = demo.querySelector("iframe"), dit = demo.querySelector("[data-demo-dit]");
+  const form = demo.querySelector("form"), cadre = demo.querySelector("iframe"), dit = demo.querySelector("[data-demo-dit]"), voile = demo.querySelector("[data-demo-voile]");
+  // La présentation de l'appli s'ouvre à l'arrivée sur la page HarmoVet, puis plus : changer de formule ou de personne montre l'appli directement.
+  // Sur téléphone, le cadre n'est qu'un aperçu : elle s'ouvre avec l'appli en entier.
+  const tuto = voile.search.includes("tuto=1") ? "&tuto=1" : "";
   const missions = [...document.querySelectorAll("[data-missions] li")];
   const choix = () => ({ formule: form.elements.formule.value, vue: form.elements.vue.value });
 
@@ -21,7 +24,8 @@
     const { formule, vue } = choix(), adresse = `harmovet-app/index.html?formule=${formule}&vue=${vue}`;
     // « replace » : changer de formule n'ajoute pas d'étape au bouton Retour du navigateur
     if (cadre.contentWindow) cadre.contentWindow.location.replace(new URL(adresse, document.baseURI).href); else cadre.src = adresse;
-    for (const a of demo.querySelectorAll("[data-demo-plein]")) a.href = adresse;
+    demo.querySelector("[data-demo-plein]").href = adresse;
+    voile.href = adresse + tuto;
     dit.textContent = DIT[`${formule}-${vue}`];
     montrer();
   });

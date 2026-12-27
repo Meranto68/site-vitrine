@@ -70,27 +70,27 @@
           <h2 id="tarifsTitre" class="grand">Une licence par poste, pas par personne.</h2>
           <p class="calcul-texte">Commencez par une heure d'essai, sur votre PC et avec votre logiciel. Elle s'arrête seule : rien à résilier.</p>
           <a class="button button-secondary" href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Demander mon essai</a>
+          <p class="calcul-hors">L'abonnement éventuel à une IA n'est pas compris. TVA non applicable.</p>
         </div>
         <div class="calcul-total">
           <fieldset>
             <legend class="visually-hidden">Comment payer</legend>
             <div class="deux-choix">
               <label><input type="radio" name="rythme" value="mois"><span>Au mois</span></label>
-              <label><input type="radio" name="rythme" value="an" checked><span>À l'année</span></label>
+              <label><input type="radio" name="rythme" value="an" checked><span>À l'année<small data-zone="economie">28 % d'économie</small></span></label>
             </div>
           </fieldset>
-          <div aria-live="polite">
-            <p class="calcul-somme"><s><span class="visually-hidden">au lieu de </span><span data-avant>348 €</span></s><span data-somme>249 €</span></p>
-            <p class="calcul-unite" data-unite>TTC par an</p>
-          </div>
+          <s class="prix-avant"><span class="visually-hidden">au lieu de </span><span data-zone="avant">348 €</span></s>
+          <p class="prix"><span data-zone="somme">249 €</span> <small>TTC<br><span data-zone="rythme">par an</span></small></p>
+          <p class="calcul-note" data-zone="note">Vous économisez 99 €, soit 28 %, par rapport à 12 mois à 29 €.</p>
           <label class="calcul-question" for="nbPostes">Combien de postes ?</label>
           <div class="compteur">
             <button type="button" data-pas="-1" aria-label="Un poste de moins">−</button>
             <input id="nbPostes" name="nombre" type="number" inputmode="numeric" min="1" max="20" value="1">
             <button type="button" data-pas="1" aria-label="Un poste de plus">+</button>
           </div>
-          <p class="calcul-note" data-note>Au lieu de 12 mois à 29 €. L'abonnement éventuel à une IA n'est pas compris. TVA non applicable.</p>
-          <a class="button" href="contact.html?sujet=assistant">Demander l'assistant</a>
+          <p class="visually-hidden" role="status" data-annonce></p>
+          <a class="button" data-demande href="contact.html?sujet=assistant">Demander l'assistant</a>
         </div>
       </form>
     </section>

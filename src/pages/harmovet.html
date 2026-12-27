@@ -1,10 +1,8 @@
-<!--meta {"titre": "HarmoVet, logiciel de planning pour clinique vétérinaire", "description": "Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.", "nav": "harmovet", "service": "HarmoVet, logiciel de gestion d'équipe pour cliniques vétérinaires", "styles": ["pages.css", "demo.css"], "scripts": ["demo.js", "calcul.js"], "fil": "HarmoVet", "logiciel": "harmovet", "fin": {"titre": "Dites-nous combien vous êtes.", "texte": "Une personne vous répond par écrit, sous 24 heures ouvrées.", "lien": "contact.html?sujet=harmovet", "bouton": "Nous écrire"}} -->
+<!--meta {"titre": "HarmoVet, logiciel de planning pour clinique vétérinaire", "description": "Le planning, les congés, la pharmacie et les procédures de votre clinique vétérinaire, dans une appli. Essayez la démo sans compte. Dès 49 € TTC par mois.", "nav": "harmovet", "tuto": true, "service": "HarmoVet, logiciel de gestion d'équipe pour cliniques vétérinaires", "styles": ["pages.css", "demo.css"], "scripts": ["demo.js", "film.js", "calcul.js"], "video": {"titre": "HarmoVet en cinq questions", "texte": "Cinq questions entendues tous les jours dans une clinique vétérinaire, et la réponse dans HarmoVet : planning, congés, pharmacie, procédures et tâches. Vidéo sans son.", "fichier": "assets/video/harmovet.mp4", "image": "assets/video/harmovet.webp", "duree": "PT50S", "date": "2026-12-27"}, "fil": "HarmoVet", "logiciel": "harmovet", "fin": {"titre": "Dites-nous combien vous êtes.", "texte": "Une réponse écrite, sous 24 heures ouvrées.", "lien": "contact.html?sujet=harmovet", "bouton": "Nous écrire"}} -->
     <section class="tete tete-corail" aria-labelledby="titrePage">
       <div class="container tete-demo">
-        <div>
-          <img class="tete-logo" src="assets/img/logiciels/harmovet-blanc.svg" alt="HarmoVet" width="371" height="96">
-          <h1 id="titrePage">Le planning de la clinique, et tout le reste.</h1>
-        </div>
+        <img class="tete-logo" src="assets/img/logiciels/harmovet-blanc.svg" alt="HarmoVet" width="371" height="96">
+        <h1 id="titrePage">Le planning de la clinique, et tout le reste.</h1>
         <p>Voici l'appli, la vraie. Cliquez partout : sans compte, et rien n'est enregistré.</p>
       </div>
     </section>
@@ -15,18 +13,43 @@
       </div>
     </section>
 
+    <section class="section container film" id="video" aria-labelledby="filmTitre">
+      <div>
+        <h2 id="filmTitre" class="grand">Cinq questions, cinquante secondes.</h2>
+        <p>La vraie appli, filmée. Il n'y a pas de son.</p>
+      </div>
+      <div class="film-cadre" data-film>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/video/harmovet.webp" aria-labelledby="filmTitre" aria-describedby="filmTexte">
+          <source src="assets/video/harmovet.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p id="filmTexte" class="visually-hidden">Ce que montre la vidéo. Qui travaille samedi ? Le planning, le même pour toute l'équipe, sur l'ordinateur comme sur le téléphone. Et mon congé ? Léa le demande depuis son téléphone, Claire l'approuve d'un clic, et le planning est déjà à jour. Ça périme quand ? Dans la pharmacie, les dates changent de couleur en approchant. On fait comment ? La procédure est là, étape par étape. Qui s'en occupe ? Les tâches du jour, personne par personne.</p>
+    </section>
+
     <section class="section container" id="tarifs" aria-labelledby="tarifsTitre">
-      <h2 id="tarifsTitre" class="grand">Prenez ce qu'il vous faut.</h2>
-      <form class="calcul" data-calcul="harmovet">
-        <div>
-          <fieldset>
-            <legend class="visually-hidden">Formule</legend>
-            <div class="deux-choix">
-              <label><input type="radio" name="formule" value="essentiel"><span>Essentiel<small>9 modules</small></span></label>
-              <label><input type="radio" name="formule" value="clinique" checked><span>Clinique<small>22 modules</small></span></label>
-            </div>
-          </fieldset>
-          <ul class="modules" aria-label="Les modules : les neuf premiers dans les deux formules, les treize suivants avec Clinique">
+      <form class="formules" data-calcul="harmovet" autocomplete="off">
+        <h2 id="tarifsTitre" class="grand">Deux formules, au mois ou à l'année.</h2>
+        <div class="formules-nombre">
+          <label class="calcul-question" for="nbPersonnes">Combien êtes-vous ?</label>
+          <div class="compteur">
+            <button type="button" data-pas="-1" aria-label="Une personne de moins">−</button>
+            <input id="nbPersonnes" name="nombre" type="number" inputmode="numeric" min="1" max="60" value="5" aria-describedby="nbRegle">
+            <button type="button" data-pas="1" aria-label="Une personne de plus">+</button>
+          </div>
+          <p id="nbRegle">Cinq personnes sont comprises. Ensuite, chaque groupe de cinq ajoute 10 € TTC par mois.</p>
+          <p class="visually-hidden" role="status" data-annonce></p>
+        </div>
+        <div class="formule formule-essentiel">
+          <div class="formule-prix">
+            <h3>Essentiel</h3>
+            <p>Le planning et le suivi de l'équipe</p>
+            <p class="prix"><span data-zone="somme-essentiel">49 €</span> <small>TTC<br>par mois</small></p>
+            <p data-zone="detail-essentiel">Cinq personnes comprises</p>
+            <p class="formule-an">La formule à l'année : <strong>490 € TTC</strong>, deux mois offerts</p>
+            <a class="button" data-demande="essentiel" href="contact.html?sujet=harmovet&amp;choix=essentiel">Demander Essentiel</a>
+          </div>
+          <h4>9 modules</h4>
+          <ul class="modules">
             <li>Planning</li>
             <li>Hospit</li>
             <li>Congés et absences</li>
@@ -36,44 +59,41 @@
             <li>Statistiques</li>
             <li>Messages</li>
             <li>Anniversaires</li>
-            <li class="en-plus">Pharmacie</li>
-            <li class="en-plus">Pharmacie humaine</li>
-            <li class="en-plus">Stock</li>
-            <li class="en-plus">Procédures</li>
-            <li class="en-plus">Réclamations clients</li>
-            <li class="en-plus">Incidents</li>
-            <li class="en-plus">Réunions et entretiens</li>
-            <li class="en-plus">Demandes de 1:1</li>
-            <li class="en-plus">Humeur du jour</li>
-            <li class="en-plus">Réseaux sociaux</li>
-            <li class="en-plus">Boîte à idées</li>
-            <li class="en-plus">Recrutement</li>
-            <li class="en-plus">Stagiaires</li>
           </ul>
         </div>
-        <div class="calcul-total">
-          <label class="calcul-question" for="nbPersonnes">Combien êtes-vous ?</label>
-          <div class="compteur">
-            <button type="button" data-pas="-1" aria-label="Une personne de moins">−</button>
-            <input id="nbPersonnes" name="nombre" type="number" inputmode="numeric" min="1" max="60" value="12">
-            <button type="button" data-pas="1" aria-label="Une personne de plus">+</button>
+        <div class="formule formule-clinique">
+          <div class="formule-prix">
+            <h3>Clinique</h3>
+            <p>Toute la vie de la clinique</p>
+            <p class="prix"><span data-zone="somme-clinique">89 €</span> <small>TTC<br>par mois</small></p>
+            <p data-zone="detail-clinique">Cinq personnes comprises</p>
+            <p class="formule-an">La formule à l'année : <strong>890 € TTC</strong>, deux mois offerts</p>
+            <a class="button" data-demande="clinique" href="contact.html?sujet=harmovet&amp;choix=clinique">Demander Clinique</a>
           </div>
-          <div aria-live="polite">
-            <p class="calcul-somme" data-somme>109 €</p>
-            <p class="calcul-unite">TTC par mois, pour toute la clinique</p>
-          </div>
-          <p class="calcul-note">Cinq utilisateurs compris, puis 10 € par groupe de cinq. TVA non applicable.</p>
-          <a class="button" href="contact.html?sujet=harmovet">Demander HarmoVet</a>
+          <h4>22 modules : les 9 d'Essentiel, et ceux-ci</h4>
+          <ul class="modules">
+            <li>Pharmacie</li>
+            <li>Pharmacie humaine</li>
+            <li>Stock</li>
+            <li>Procédures</li>
+            <li>Réclamations clients</li>
+            <li>Incidents</li>
+            <li>Réunions et entretiens</li>
+            <li>Demandes de 1:1</li>
+            <li>Humeur du jour</li>
+            <li>Réseaux sociaux</li>
+            <li>Boîte à idées</li>
+            <li>Recrutement</li>
+            <li>Stagiaires</li>
+          </ul>
         </div>
       </form>
-      <p class="a-cote">Mise en place : 300 €, une seule fois. À l'année, Clinique passe à 890 € au lieu de 1 068 €. À vos couleurs : 200 €, en option. Plusieurs cliniques : sur devis.</p>
-    </section>
-
-    <section class="section container" aria-label="D'où vient HarmoVet">
-      <figure class="mot">
-        <blockquote><p>Ma conjointe devenait responsable dans une clinique, avec un tableur par sujet. J'en ai fait une seule appli.</p></blockquote>
-        <figcaption>Nicolas, Meranto Studio</figcaption>
-      </figure>
+      <dl class="lignes formules-suite">
+        <div><dt>Mise en place</dt><dd><strong>300 € TTC, une seule fois.</strong> Nous installons votre clinique et importons votre équipe.</dd></div>
+        <div><dt>À vos couleurs, en option</dt><dd><strong>200 € TTC, une seule fois.</strong> Votre logo et vos couleurs dans l'appli.</dd></div>
+        <div><dt>Plusieurs cliniques</dt><dd>Sur devis.</dd></div>
+      </dl>
+      <p class="a-cote">TVA non applicable : le prix affiché est le prix payé.</p>
     </section>
 
     <section class="section container questions-page" aria-label="Questions fréquentes">

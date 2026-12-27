@@ -1,1 +1,0 @@
-import{ic as e,oc as t}from"./index-Ck4JE6Mu.js";var n=t(e(),1),r=window.matchMedia(`(max-width: 760px)`),i=e=>(r.addEventListener(`change`,e),()=>r.removeEventListener(`change`,e)),a=()=>n.useSyncExternalStore(i,()=>r.matches);export{a as t};

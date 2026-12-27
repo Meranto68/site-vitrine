@@ -42,20 +42,45 @@
 :root[data-contrast="high"] .demo-choix input:checked + span,
 :root[data-contrast="high"] .demo-choix input:checked + span b { background: #fff; color: #000; }
 
-/* Page HarmoVet : le titre à gauche, l'invitation à droite, et la démo à cheval sur le corail. */
-.tete-demo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: 1.2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2rem, 4vw, 3.4rem) clamp(1.8rem, 3vw, 2.6rem); }
-.tete-demo p { margin: 0 0 .4rem; }
+/* Page HarmoVet : une ouverture courte, pour que l'appli et sa présentation se voient dès l'arrivée, même sur un ordinateur portable.
+   Le choix de la formule et de la personne passe sous le cadre (outils/assembler.mjs). */
+.tete-corail:has(.tete-demo) { background: radial-gradient(70rem 100% at 78% 0%, rgb(255 255 255 / 16%), transparent 96%), var(--corail); }
+.tete-demo { padding-block: clamp(1.3rem, 2vw, 2rem) 1.2rem; }
+.tete-demo .tete-logo { height: 2.2rem; margin-bottom: .8rem; }
+.tete .tete-demo h1 { font-size: clamp(2.6rem, 4.85cqw, 4rem); }
+.tete .container.tete-demo > p { max-width: none; margin-top: .6rem; }
 .demo-accroche { background: linear-gradient(var(--corail) 0 22rem, transparent 22rem); scroll-margin-top: 0; }
 
-@media (height <= 50rem) {
-  .tete-demo { padding-block: 1.8rem 1.6rem; }
+:root[data-contrast="high"] .demo-accroche { padding-top: 2rem; background: none; }
+
+/* La vidéo, à côté de son titre : elle tient toujours entière dans la fenêtre. */
+.film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); align-items: center; gap: 2rem clamp(1.5rem, 4vw, 3.5rem); }
+.film .grand { max-width: 9ch; }
+.film .grand + p { margin-top: 1.1rem; }
+.film-cadre { position: relative; overflow: hidden; border-radius: 22px; background: #C5432B; box-shadow: 0 .6rem 0 color-mix(in srgb, var(--corail) 70%, #000), 0 2.4rem 3rem -1.4rem rgb(8 14 36 / 45%); }
+.film-cadre video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.film-lire { position: absolute; inset: 0; display: grid; place-items: end; width: 100%; padding: 4%; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+.film-lire[hidden] { display: none; }
+.film-lire .button { gap: .7rem; background: #fff; color: #1E2433; }
+.film-lire:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+.film-lire:active .button { transform: scale(.97); }
+
+@media (hover: hover) {
+  .film-lire:hover .button { background: #F6E3DE; }
 }
 
 @container page (width <= 61.25rem) {
-  .tete-demo { grid-template-columns: minmax(0, 1fr); }
+  .film { grid-template-columns: minmax(0, 1fr); }
+  .film .grand { max-width: none; }
 }
 
-:root[data-contrast="high"] .demo-accroche { padding-top: 2rem; background: none; }
+@container page (width <= 43.75rem) {
+  .film-lire { padding: 2.5%; }
+  .film-lire .button { min-height: 44px; padding: .4rem 1rem; gap: .5rem; font-size: 1rem; }
+}
+
+:root[data-contrast="high"] .film-cadre { border: 2px solid var(--ink); box-shadow: none; }
+:root[data-contrast="high"] .film-lire .button { background: #fff; color: #000; }
 
 /* Page Démo : le titre, ce qu'il y a à essayer, puis l'appli. */
 .page-demo { padding-block: clamp(1.8rem, 3.5vw, 3rem) 1rem; }

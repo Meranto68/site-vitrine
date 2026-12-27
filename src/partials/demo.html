@@ -1,9 +1,10 @@
 <div class="demo" data-demo>
+<!--barre-->
   <form class="demo-barre" autocomplete="off">
     <fieldset class="demo-choix">
       <legend>Formule</legend>
-      <label><input type="radio" name="formule" value="essentiel"><span><b>Essentiel</b> 49 €, 9 modules</span></label>
-      <label><input type="radio" name="formule" value="clinique" checked><span><b>Clinique</b> 89 €, 22 modules</span></label>
+      <label><input type="radio" name="formule" value="essentiel"><span><b>Essentiel</b> 49 € TTC, 9 modules</span></label>
+      <label><input type="radio" name="formule" value="clinique" checked><span><b>Clinique</b> 89 € TTC, 22 modules</span></label>
     </fieldset>
     <fieldset class="demo-choix">
       <legend>Vous êtes</legend>
@@ -12,9 +13,11 @@
     </fieldset>
     <a class="button button-secondary" data-demo-plein href="harmovet-app/index.html?formule=clinique&amp;vue=responsable">Plein écran</a>
   </form>
+<!--cadre-->
   <div class="demo-cadre">
-    <iframe title="L'application HarmoVet, avec une clinique imaginaire" src="harmovet-app/index.html?formule=clinique&amp;vue=responsable" loading="lazy"></iframe>
-    <a class="demo-voile" data-demo-plein href="harmovet-app/index.html?formule=clinique&amp;vue=responsable"><span class="button button-primary">Ouvrir la démo</span></a>
+    <iframe title="L'application HarmoVet, avec une clinique imaginaire" src="harmovet-app/index.html?formule=clinique&amp;vue=responsable{{tuto}}" loading="lazy"></iframe>
+    <a class="demo-voile" data-demo-voile href="harmovet-app/index.html?formule=clinique&amp;vue=responsable{{tuto}}"><span class="button button-primary">Ouvrir la démo</span></a>
   </div>
+<!--suite-->
   <p class="demo-dit" data-demo-dit role="status">Formule Clinique, vue par Claire, la responsable : tous les modules sont dans le menu.</p>
 </div>

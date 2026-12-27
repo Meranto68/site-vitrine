@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- La vidéo d'HarmoVet, dessinée image par image : dessiner(t) place tout pour la seconde t, filmer.py photographie.
+     Pour la regarder ici : python3 -m http.server 8900 à la racine du dépôt, puis http://localhost:8900/outils/film/film.html (ou ?t=12.5 pour une image). -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HarmoVet, le film</title>
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../../site/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: Figtree; src: url("../../site/assets/fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; }
+  * { box-sizing: border-box; margin: 0; }
+  body { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #C5432B; color: #fff; font-family: Figtree, sans-serif; -webkit-font-smoothing: antialiased; }
+  .fond { position: absolute; inset: 0; background: radial-gradient(1500px 820px at 80% 0, rgb(255 255 255 / 17%), transparent 72%), #C5432B; }
+  .a { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+
+  /* Ouverture : les questions de l'équipe */
+  .bulle { display: flex; align-items: center; gap: 26px; white-space: nowrap; }
+  .bulle.droite { flex-direction: row-reverse; }
+  .avatar { display: grid; place-items: center; width: 128px; height: 128px; border-radius: 50%; background: var(--fond); font-size: 74px; line-height: 1; box-shadow: 0 0 0 6px #fff, 0 18px 40px -12px rgb(60 10 0 / 55%); }
+  .bulle p { position: relative; padding: 30px 46px 34px; border-radius: 44px; background: #fff; color: #1E2433; font: 700 70px/1 "Bricolage Grotesque"; letter-spacing: -.035em; box-shadow: 0 26px 50px -18px rgb(60 10 0 / 55%); }
+  .bulle p::before { content: ""; position: absolute; left: -16px; top: 50%; width: 40px; height: 40px; margin-top: -20px; background: #fff; border-radius: 6px 0 10px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bulle.droite p::before { left: auto; right: -16px; }
+
+  .carton { display: grid; justify-items: center; width: 1920px; text-align: center; }
+  .carton img { display: block; height: 210px; }
+  .carton p { font: 700 76px/1.1 "Bricolage Grotesque"; letter-spacing: -.035em; }
+  .carton .adresse { font: 600 52px/1 Figtree; letter-spacing: 0; }
+  .carton .essai { padding: 30px 56px 34px; border-radius: 80px; background: #fff; color: #1E2433; font: 700 60px/1 "Bricolage Grotesque"; letter-spacing: -.03em; }
+
+  /* La question en grand, la réponse dessous */
+  .titre { display: flex; align-items: center; gap: 34px; font: 700 112px/1 "Bricolage Grotesque"; letter-spacing: -.045em; white-space: nowrap; }
+  .titre .avatar { width: 116px; height: 116px; font-size: 68px; }
+  .reponse { font: 600 57px/1 Figtree; letter-spacing: -.012em; white-space: nowrap; }
+
+  /* La fenêtre : la vraie appli, et une caméra qui s'approche */
+  .fenetre { left: 80px; top: 306px; width: 1760px; height: 860px; overflow: hidden; border-radius: 28px; background: #FAF6EF; box-shadow: 0 0 0 2px rgb(30 36 51 / 55%), 0 60px 120px -24px rgb(50 8 0 / 75%); }
+  .fenetre img { position: absolute; left: 0; top: 0; width: 1280px; height: 1200px; transform-origin: 0 0; }
+  .voile { position: absolute; inset: 0; background: rgb(24 29 45); }
+  .halo { position: absolute; left: 0; top: 0; border: 7px solid #C5432B; border-radius: 16px; box-shadow: 0 0 0 5px rgb(255 255 255 / 85%), 0 18px 40px -8px rgb(24 29 45 / 60%); }
+  .souris { left: 0; top: 0; width: 46px; height: 60px; transform-origin: 4px 4px; filter: drop-shadow(0 6px 8px rgb(24 29 45 / 45%)); }
+  .onde { left: -70px; top: -70px; width: 140px; height: 140px; border: 8px solid #C5432B; border-radius: 50%; }
+
+  /* Les téléphones */
+  .tel { left: 1268px; top: 200px; width: 560px; height: 1130px; padding: 16px; border-radius: 78px; background: #10141F; box-shadow: inset 0 0 0 3px #4A5268, 0 60px 110px -20px rgb(40 6 0 / 80%); }
+  .ecran { position: relative; width: 528px; height: 1098px; overflow: hidden; border-radius: 62px; background: #FAF6EF; }
+  .ecran img { position: absolute; left: 0; top: 0; width: 528px; }
+  .ecran .tete { position: absolute; left: 0; top: 0; width: 528px; height: 82px; background-size: 528px auto; }
+  .ecran .barre { position: absolute; left: 0; top: 0; width: 528px; height: 40px; background: #1E2433; }
+  .doigt { left: -48px; top: -48px; width: 96px; height: 96px; border-radius: 50%; background: rgb(197 67 43 / 32%); box-shadow: inset 0 0 0 5px #C5432B; }
+</style>
+</head>
+<body>
+<div class="fond"></div>
+<script src="places.js"></script>
+<script>
+const DUREE = 50;
+// Mouvements : une valeur va de 0 à 1 entre deux secondes, en freinant (sortie) ou en douceur aux deux bouts (trajet).
+const sortie = (p) => 1 - (1 - p) ** 4, trajet = (p) => (p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+const part = (t, debut, duree, e = sortie) => e(Math.min(1, Math.max(0, duree ? (t - debut) / duree : Number(t >= debut))));
+const mix = (a, b, p) => a + (b - a) * p;
+// Suite d'étapes [seconde, durée, ...valeurs] : où en est-on à la seconde t ?
+const suivre = (etapes, t) => etapes.slice(1).reduce((v, [d, l, ...cible]) => (t < d ? v : v.map((x, i) => mix(x, cible[i], part(t, d, l, trajet)))), etapes[0].slice(2));
+const milieu = ([x, y, l, h]) => [x + l / 2, y + h / 2];
+
+// ---------- Le scénario ----------
+const EQUIPE = { hugo: ["🐶", "#FDE68A"], lea: ["🐰", "#BBF7D0"], ines: ["🐱", "#FBCFE8"], nora: ["🦔", "#DDD6FE"], paul: ["🦉", "#BFDBFE"] };
+const QUESTIONS = [["hugo", "Qui travaille samedi ?"], ["lea", "Et mon congé ?"], ["ines", "Ça périme quand ?"], ["nora", "On fait comment ?"], ["paul", "Qui s'en occupe ?"]];
+const BULLES = [[.25, 120, 112, 0], [.75, 930, 286, 1], [1.25, 250, 464, 0], [1.7, 905, 644, 1], [2.1, 150, 822, 0]]; // seconde, x, y, avatar à droite
+const LOGO = [3.35, 5.1], FENETRE = [5.15, 45.1], FIN = 45.5;
+const SCENES = [5.5, 14.4, 26.2, 32.5, 39.2]; // seconde où chaque question s'affiche en grand
+const REPONSES = [
+  [6, "Le planning, le même pour toute l'équipe."], [10.7, "Sur l'ordinateur comme sur le téléphone."],
+  [14.8, "Léa le demande depuis son téléphone."], [19.7, "Claire répond d'un clic."], [22.9, "Le planning est déjà à jour."],
+  [26.6, "Les dates changent de couleur en approchant."], [32.9, "La procédure est là, étape par étape."], [39.6, "Les tâches du jour, personne par personne."],
+];
+const VUES = [[0, "accueil"], [7.25, "planning"], [19.5, "validation"], [21.35, "validation2"], [22.75, "planning2"], [27.75, "pharmacie"], [34.05, "procedures"], [35.4, "urgence"], [40.75, "taches"]];
+// Ce que montre la fenêtre : [seconde, durée, x, y, largeur] dans l'appli. 1280 = toute la largeur, 1018 = sans le menu.
+const CAMERA = [
+  [0, 0, 0, 0, 1280], [7.7, 1, 262, 476, 1018],
+  [19.5, 0, 262, 118, 1018], [22.75, 0, 262, 476, 1018],
+  [26.3, .8, 0, 0, 1280], [28.1, 1, 262, 440, 1018],
+  [32.6, .8, 0, 60, 1280], [35.7, 1, 144, 374, 992],
+  [39.3, .8, 0, 130, 1280], [41.1, 1, 262, 712, 1018],
+];
+const P = PLACES;
+const SOURIS = [
+  [0, 0, 760, 420], [6.3, .8, ...milieu(P["m-planning"])], [7.7, 1.1, 900, 860],
+  [17.6, 0, 760, 520], [20.2, .9, ...milieu(P.approuver)], [21.6, .8, 1010, 480], [22.75, 0, 700, 880],
+  [26.8, .8, ...milieu(P["m-pharmacie"])], [28.1, 1, 760, 860],
+  [32.9, .9, ...milieu(P["m-procedures"])], [34.3, .8, ...milieu(P.urgence)], [35.7, .9, 1020, 700],
+  [39.7, .9, ...milieu(P["m-taches"])], [41.1, 1, 1010, 1130],
+];
+const SOURIS_VISIBLE = [[6.1, 9], [19.9, 22.6], [26.6, 29], [32.7, 36.4], [39.5, 42]];
+const CLICS = [7.15, 21.25, 27.65, 33.95, 35.3, 40.65];
+// Ce qu'on montre du doigt : [début, fin, rectangle dans l'appli, second trou dans le voile]
+const [sx, sy, sl] = P.samedi, [nx, , nl] = P.noms, bas = P.grille[1] + P.grille[3];
+const [vx, vy, , vh] = P.vaccin, [cx, cy, cl, ch] = P.conge;
+const HALOS = [
+  [9, 10.9, [sx, sy, sl, bas - sy], [nx, sy, nl, bas - sy]],
+  [23.2, 26.1, [cx, cy, cl, ch]],
+  [29.4, 32.3, [vx - 10, vy - 7, 960, vh + 14]],
+];
+const TELS = [
+  { entre: 10.8, sort: 14.35, vues: [[0, "tel-hugo1"], [12.3, "tel-hugo2"]], defile: [[0, 0, 300], [12.7, .8, 372]], doigts: [[12.15, ...milieu(P["t-samedi"])]] },
+  { entre: 14.75, sort: 19.55, vues: [[0, "tel-lea1"], [16.35, "tel-lea2"], [18.35, "tel-lea3"]], defile: [[0, 0, 440], [16.9, .9, 700]], doigts: [[16.2, ...milieu(P["t-du"])], [18.2, ...milieu(P["t-envoyer"])]] },
+];
+
+// ---------- Les éléments ----------
+const creer = (classe, dans = document.body, html = "", balise = "div") => { const e = document.createElement(balise); e.className = classe; e.innerHTML = html; dans.append(e); return e; };
+const image = (nom, dans) => { const i = new Image(); i.src = `vues/${nom}.jpg`; dans.append(i); return i; };
+const avatar = (qui) => `<span class="avatar" style="--fond:${EQUIPE[qui][1]}">${EQUIPE[qui][0]}</span>`;
+const typo = (s) => s.replace(/ ([?!:»])/g, "\u00a0$1");
+const LOGO_IMG = '<img src="../../site/assets/img/logiciels/harmovet-blanc.svg" alt="">';
+
+const fenetre = creer("a fenetre"), vues = VUES.map(([, nom]) => image(nom, fenetre)), voile = creer("voile", fenetre), halo = creer("halo", fenetre);
+const onde = creer("a onde", fenetre), souris = creer("a souris", fenetre, '<svg viewBox="0 0 23 30" width="46" height="60"><path d="M2 2v21.5l5.3-4.7 3.4 8.2 4.4-1.9-3.4-8h7.2z" fill="#1E2433" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>');
+const bulles = QUESTIONS.map(([qui, q], i) => creer(`a bulle${BULLES[i][3] ? " droite" : ""}`, document.body, `${avatar(qui)}<p>${typo(q)}</p>`));
+const titres = QUESTIONS.map(([qui, q]) => creer("a titre", document.body, `${avatar(qui)}<span>«\u00a0${typo(q)}\u00a0»</span>`));
+const reponses = REPONSES.map(([, r]) => creer("a reponse", document.body, typo(r)));
+const tels = TELS.map((d) => { const e = creer("a tel"), ecran = creer("ecran", e), v = d.vues.map(([, nom]) => image(nom, ecran)), tete = creer("tete", ecran), doigt = creer("a doigt", ecran); tete.style.backgroundImage = `url(vues/${d.vues[0][1]}.jpg)`; return { ...d, e, v, doigt }; });
+const carton = creer("a carton", document.body, `${LOGO_IMG}<p style="margin-top:44px">Les réponses sont dans l'appli.</p>`);
+const fin = [creer("a carton", document.body, LOGO_IMG), creer("a carton", document.body, "<p>Toutes les réponses au même endroit.</p>"), creer("a carton", document.body, '<p class="essai">Essayez-la, sans compte</p>'), creer("a carton", document.body, '<p class="adresse">meranto-studio.com</p>')];
+
+// ---------- Une image ----------
+let empreinte;
+const poser = (e, x, y, o = 1, s = 1) => {
+  e.style.visibility = o > .002 ? "inherit" : "hidden"; // « inherit » : ce qui est dans un téléphone sorti du cadre disparaît avec lui
+  if (o <= .002) { empreinte.push(0); return; }
+  e.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)${s === 1 ? "" : ` scale(${s.toFixed(4)})`}`;
+  e.style.opacity = o.toFixed(3);
+  empreinte.push(e.style.transform, e.style.opacity);
+};
+// Un texte entre en montant, puis s'efface juste avant le suivant.
+const texte = (e, t, x, y, debut, fin) => { const p = part(t, debut, .55); poser(e, x, y + 46 * (1 - p), p * (1 - part(t, fin - .22, .22, trajet))); };
+// Images superposées : chacune apparaît à son heure. Celle qui s'en va garde le cadrage qu'elle avait (deuxième valeur donnée à dessiner).
+const montrer = (images, etapes, t, dessiner) => images.forEach((im, i) => {
+  const o = part(t, etapes[i][0], .16, (p) => p), couvert = i + 1 < etapes.length && t >= etapes[i + 1][0] + .16;
+  im.style.visibility = o > 0 && !couvert ? "inherit" : "hidden"; im.style.opacity = o; empreinte.push(couvert ? 0 : o); dessiner(im, Math.min(t, (etapes[i + 1]?.[0] ?? 99) - .001));
+});
+
+function dessiner(t) {
+  empreinte = [];
+  // Ouverture : cinq questions, puis le logo
+  bulles.forEach((b, i) => {
+    const [d, x, y] = BULLES[i], p = part(t, d, .5), q = part(t, LOGO[0] - .25 + i * .03, .4, trajet);
+    poser(b, mix(x, x + (960 - b.offsetWidth / 2 - x) * .35, q), mix(y + 40 * (1 - p), y + (476 - y) * .35, q), p * (1 - q), mix(mix(.86, 1, p), .7, q));
+  });
+  const l = part(t, LOGO[0], .6), m = part(t, LOGO[1], .35, trajet);
+  poser(carton, 0, 350 - 90 * m, l * (1 - m), mix(.9, 1, l));
+
+  // Questions et réponses
+  const suite = [...SCENES.slice(1), FIN - .3];
+  titres.forEach((e, i) => texte(e, t, 80, 66, SCENES[i], suite[i]));
+  reponses.forEach((e, i) => texte(e, t, 232, 206, REPONSES[i][0], Math.min(REPONSES[i + 1]?.[0] ?? 99, SCENES.find((s) => s > REPONSES[i][0]) ?? FIN - .3)));
+
+  // La fenêtre et sa caméra
+  const f = part(t, FENETRE[0], .9), g = part(t, FENETRE[1], .6, trajet);
+  poser(fenetre, 0, 840 * (1 - f) + 840 * g, 1);
+  const [x0, y0, large] = suivre(CAMERA, t), z = 1760 / large, X = (x) => (x - x0) * z, Y = (y) => (y - y0) * z;
+  montrer(vues, VUES, t, (im, quand) => { const [x, y, l] = suivre(CAMERA, quand), k = 1760 / l; im.style.transform = `translate(${(-x * k).toFixed(2)}px, ${(-y * k).toFixed(2)}px) scale(${k.toFixed(5)})`; });
+  empreinte.push(x0.toFixed(2), y0.toFixed(2), large.toFixed(2));
+
+  // Ce qu'on montre : le reste s'assombrit
+  const h = HALOS.find(([a, b]) => t >= a && t < b), o = h ? part(t, h[0], .35, trajet) * (1 - part(t, h[1] - .3, .3, trajet)) : 0;
+  const trou = ([x, y, w, hh]) => { const a = X(x) - 4, b = Y(y) - 4, c = w * z + 8, d = hh * z + 8, r = 14; return `M${a + r} ${b}h${c - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${d - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(c - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(d - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z`; };
+  poser(voile, 0, 0, o * .5); poser(halo, h ? X(h[2][0]) - 8 : 0, h ? Y(h[2][1]) - 8 : 0, o);
+  if (h) { voile.style.clipPath = `path(evenodd, "M0 0H1760V860H0Z${trou(h[2])}${h[3] ? trou(h[3]) : ""}")`; halo.style.width = `${h[2][2] * z + 16}px`; halo.style.height = `${h[2][3] * z + 16}px`; }
+
+  // La souris et ses clics
+  const [mx, my] = suivre(SOURIS, t), clic = CLICS.find((c) => t >= c - .12 && t < c + .5), vis = SOURIS_VISIBLE.reduce((v, [a, b]) => Math.max(v, part(t, a, .25, trajet) * (1 - part(t, b - .3, .3, trajet))), 0);
+  const appui = clic === undefined ? 0 : t < clic ? part(t, clic - .12, .12, trajet) : 1 - part(t, clic, .2, trajet);
+  poser(souris, X(mx) - 4, Y(my) - 4, vis, 1 - .16 * appui);
+  const w = clic === undefined || t < clic ? 1 : part(t, clic, .5);
+  poser(onde, X(mx), Y(my), vis * (1 - w), mix(.15, 1, w));
+
+  // Les téléphones
+  for (const d of tels) {
+    const p = part(t, d.entre, .7), q = part(t, d.sort, .5, trajet), k = 528 / 390, [y] = suivre(d.defile, t);
+    poser(d.e, 0, 1010 * (1 - p) + 1010 * q, p > 0 && q < 1 ? 1 : 0);
+    if (p === 0 || q === 1) continue;
+    montrer(d.v, d.vues, t, (im) => { im.style.transform = `translateY(${(-y * k).toFixed(2)}px)`; });
+    const c = d.doigts.find(([s]) => t >= s - .3 && t < s + .45);
+    if (c) { const a = part(t, c[0] - .3, .3), b = part(t, c[0], .45); poser(d.doigt, c[1] * k, (c[2] - y) * k, a * (1 - b), mix(1.25, .8, a) + .5 * b); } else poser(d.doigt, 0, 0, 0);
+    empreinte.push(y.toFixed(2));
+  }
+
+  // Fin
+  [[0, 196], [.3, 470], [.75, 640], [1.1, 838]].forEach(([r, y], i) => { const p = part(t, FIN + r, .6); poser(fin[i], 0, y + 46 * (1 - p), p); });
+  return empreinte.join("|");
+}
+
+window.pret = Promise.all([document.fonts.load('700 80px "Bricolage Grotesque"'), document.fonts.load("600 50px Figtree"), ...[...document.images].map((i) => i.decode())]).then(() => { dessiner(0); return DUREE; });
+const demande = new URLSearchParams(location.search).get("t");
+if (demande) window.pret.then(() => dessiner(Number(demande)));
+else if (!navigator.webdriver) window.pret.then(() => { const depart = performance.now(); (function tourner() { dessiner(((performance.now() - depart) / 1000) % DUREE); requestAnimationFrame(tourner); })(); });
+</script>
+</body>
+</html>

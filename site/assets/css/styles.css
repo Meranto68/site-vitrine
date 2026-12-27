@@ -556,7 +556,7 @@ p { text-wrap: pretty; }
 :root[data-espace="oui"] body { word-spacing: .16em; }
 :root[data-espace="oui"] :is(p, li, dt, dd, summary, small, label) { line-height: 1.9 !important; }
 :root[data-espace="oui"] p + p { margin-top: 1.6em; }
-:root:is([data-espace="oui"], [data-police="oui"]) :is(h1, h2, h3, .calcul-somme, .lignes dt, .modules li, .cs-paroles .dit, .paroles) { line-height: 1.25 !important; letter-spacing: normal !important; }
+:root:is([data-espace="oui"], [data-police="oui"]) :is(h1, h2, h3, .prix, .lignes dt, .modules li, .cs-paroles .dit, .paroles) { line-height: 1.25 !important; letter-spacing: normal !important; }
 
 :root[data-liens="oui"] a:not(.button, .brand, .nav-cta) { text-decoration: underline !important; text-decoration-thickness: .14em !important; text-underline-offset: .2em; }
 :root[data-doux="oui"] { filter: saturate(.4) brightness(.97); }

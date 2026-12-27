@@ -15,8 +15,10 @@ const appliBranchee = /ADRESSE_REELLE = "[^"]+"/.test(lire("site/assets/js/confi
 const selonAppli = (html) => html.replace(/<!--si-appli-->([\s\S]*?)<!--sinon-->([\s\S]*?)<!--fin-->/g, (_, avec, sans) => (appliBranchee ? avec : sans));
 const gabarit = lire("src/gabarit.html");
 const entete = lire("src/partials/entete.html");
-// Démo d'HarmoVet, la même sur deux pages : {{demo}}
-const demo = lire("src/partials/demo.html").trim();
+// Démo d'HarmoVet, la même sur deux pages : {{demo}}. "tuto": true dans le bloc meta (page HarmoVet) : la présentation de l'appli
+// s'ouvre à l'arrivée, et le choix de la formule passe sous le cadre pour qu'elle se voie sans défiler.
+const [demoDebut, demoBarre, demoCadre, demoSuite] = lire("src/partials/demo.html").trim().split(/<!--(?:barre|cadre|suite)-->\n/);
+const demo = (tuto) => (tuto ? [demoDebut, demoCadre, demoBarre, demoSuite] : [demoDebut, demoBarre, demoCadre, demoSuite]).join("").replaceAll("{{tuto}}", tuto ? "&amp;tuto=1" : "");
 const pied = selonAppli(lire("src/partials/pied.html"));
 
 const URL_LOGO = `${URL_SITE}/assets/logos/icone-512.png`;
@@ -25,11 +27,11 @@ const ID_ORGANISATION = `${URL_SITE}/#organisation`;
 const IMAGE_DEFAUT = "assets/img/og-image.png";
 const IMAGE_DEFAUT_ALT = "Le désordre, on s'en occupe. Logiciels, outils sur mesure et sites web, Meranto Studio";
 
-/** Ajoute « ?v=empreinte » aux feuilles de style et scripts : après une mise à jour, les navigateurs
+/** Ajoute « ?v=empreinte » aux feuilles de style, aux scripts et à la vidéo : après une mise à jour, les navigateurs
  *  rechargent les fichiers modifiés au lieu de garder l'ancienne version en cache (7 jours chez l'hébergeur). */
 const empreintes = new Map();
 function versionner(html) {
-  return html.replace(/(["'])(assets\/(?:css|js)\/[\w.-]+\.(?:css|js))\1/g, (tout, guillemet, chemin) => {
+  return html.replace(/(["'])(assets\/(?:css|js|video)\/[\w.-]+\.(?:css|js|mp4|webp))\1/g, (tout, guillemet, chemin) => {
     if (!empreintes.has(chemin)) {
       empreintes.set(chemin, createHash("sha256").update(readFileSync(join(racine, "site", chemin))).digest("hex").slice(0, 8));
     }
@@ -148,6 +150,21 @@ function donneesStructurees(meta, contenu, chemin, modifie) {
       provider: { "@type": "Organization", "@id": ID_ORGANISATION, name: "Meranto Studio", url: `${URL_SITE}/` },
     });
   }
+  if (meta.video) {
+    const v = meta.video;
+    blocs.push({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: v.titre,
+      description: v.texte,
+      thumbnailUrl: `${URL_SITE}/${v.image}`,
+      contentUrl: `${URL_SITE}/${v.fichier}`,
+      uploadDate: `${v.date}T12:00:00+01:00`,
+      duration: v.duree,
+      inLanguage: "fr-FR",
+      publisher: { "@id": ID_ORGANISATION },
+    });
+  }
   if (meta.faq) {
     // Questions et réponses tirées de la page elle-même : toujours identiques à ce qui est affiché.
     const questions = [...contenu.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>/g)].map((m) => ({
@@ -187,7 +204,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
   const modifie = derniereModification(`src/pages/${fichier}`);
   // {{maj}} dans une page : la date de sa dernière modification, écrite en toutes lettres.
   const dateLongue = new Date(`${modifie ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const contenu = insecables(selonAppli(brut.slice(m[0].length)).replaceAll("{{maj}}", dateLongue).replace("{{demo}}", demo) + (meta.fin ? finDePage(meta.fin) : ""));
+  const contenu = insecables(selonAppli(brut.slice(m[0].length)).replaceAll("{{maj}}", dateLongue).replace("{{demo}}", demo(meta.tuto)) + (meta.fin ? finDePage(meta.fin) : ""));
   // Lien de la page courante dans le menu : aria-current="page".
   const enteteActif = entete.replace(new RegExp(`data-nav="${meta.nav ?? "aucun"}"`, "g"), `data-nav="${meta.nav}" aria-current="page"`);
   const chemin = fichier === "index.html" ? "" : fichier;

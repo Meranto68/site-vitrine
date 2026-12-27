@@ -37,10 +37,13 @@
   // Recopié à la main : remis en forme dès qu'on quitte le champ.
   champCode.addEventListener("blur", () => { champCode.value = codeParrain(champCode.value) || champCode.value; });
 
-  // Arrivée depuis une page logiciel : le sujet coche le bon choix et, pour une démo ou un essai, prépare le message.
+  // Arrivée depuis une page logiciel : le sujet coche le bon choix et prépare le message (essai, ou formule et nombre choisis sous les prix).
+  const compter = (nom, max, mot) => { const n = Number(parametres.get(nom)); return Number.isInteger(n) && n >= 1 && n <= max ? `${n} ${mot}${n > 1 ? "s" : ""}` : ""; };
+  const personnes = compter("personnes", 60, "personne"), postes = compter("postes", 20, "poste");
+  const formuleHarmoVet = { essentiel: "Essentiel", clinique: "Clinique" }[parametres.get("choix")];
   const SUJETS = {
-    harmovet: { choix: "HarmoVet" },
-    assistant: { choix: "Assistant compte rendu" },
+    harmovet: { choix: "HarmoVet", message: formuleHarmoVet && `Formule ${formuleHarmoVet}${personnes && `, pour ${personnes}`}.\n` },
+    assistant: { choix: "Assistant compte rendu", message: postes && `Assistant compte rendu pour ${postes}, payé ${parametres.get("rythme") === "mois" ? "au mois" : "à l'année"}.\n` },
     "essai-assistant": { choix: "Assistant compte rendu", message: "Je souhaite essayer l'assistant compte rendu pendant 1 heure.\nLogiciel vétérinaire utilisé : " },
     "sur-mesure": { choix: "Sur mesure" },
   };
