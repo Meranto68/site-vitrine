@@ -271,7 +271,7 @@
 
 .ticket h3 { font-size: 1.65rem; letter-spacing: -.035em; }
 .ticket ul { padding: 0; margin: 1rem 0 0; list-style: none; }
-.ticket li { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); grid-template-rows: 1fr; align-items: baseline; gap: 0 1rem; font-size: 1.12rem; line-height: 1.3; overflow: clip; box-shadow: inset 0 -1px #C9D3E8; transition: grid-template-rows .24s var(--ease-out), visibility .24s; }
+.ticket li { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); grid-template-rows: 1fr; align-items: baseline; gap: 0 1rem; font-size: 1.12rem; line-height: 1.3; overflow: clip; background: linear-gradient(#C9D3E8 0 0) bottom / 100% 1px no-repeat; transition: grid-template-rows .24s var(--ease-out), visibility .24s; }
 .ticket li > * { min-height: 0; padding-block: .52rem; transition: padding .24s var(--ease-out); }
 .ticket li:first-child { padding-bottom: .5rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; }
 .ticket li b { text-align: right; }
