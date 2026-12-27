@@ -84,8 +84,8 @@
 .hv-menu :focus-visible { outline-color: #fff; }
 
 .hv-couleurs { display: flex; align-items: center; gap: .45rem; padding: 0 .5rem; color: #C9CEDA; font-size: .85rem; }
-.hv-couleurs span { margin-right: auto; }
-.hv-couleurs button { width: 24px; height: 24px; padding: 0; border: 2px solid rgb(255 255 255 / 55%); border-radius: 50%; background: var(--c); }
+.hv-couleurs span { margin-right: auto; white-space: nowrap; font-size: .8rem; }
+.hv-couleurs button { flex: 0 0 auto; width: 24px; height: 24px; padding: 0; border: 2px solid rgb(255 255 255 / 55%); border-radius: 50%; background: var(--c); }
 .hv-couleurs button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--hv-menu), 0 0 0 4px #fff; }
 
 /* ---------- Page ---------- */
@@ -147,6 +147,8 @@
 .hv-table tbody .hv-case small,
 .hv-journee .hv-case small { color: inherit; font-size: .76rem; }
 .hv-repos { background: repeating-linear-gradient(-45deg, #EFEAE2 0 5px, #F7F3ED 5px 10px); color: var(--hv-gris); }
+.hv-ferie { background: #EFE3C6; color: #5B430B; }
+.hv-choisie { box-shadow: inset 0 0 0 3px var(--hv-encre) !important; }
 .hv-conge { background: #1F7A57; color: #fff; }
 
 /* ---------- Tiroir : modifier une case ---------- */
@@ -165,6 +167,9 @@
   box-shadow: 0 0 0 1px var(--hv-trait), 0 24px 50px -14px rgb(8 14 36 / 45%);
   animation: hv-monte .2s var(--ease-out);
 }
+
+/* La case modifiée reste visible : le tiroir s'ouvre de l'autre côté. */
+.hv-gauche { right: auto; left: 12.5rem; }
 
 @keyframes hv-monte { from { opacity: 0; transform: translateY(10px); } }
 
@@ -254,7 +259,8 @@
 }
 
 .hv .hv-message.visible { opacity: 1; transform: translate(-50%, 0); }
-.hv:has(.hv-fiche) .hv-message { left: 1rem; max-width: min(22rem, calc(100% - 28rem)); transform: none; }
+.hv:has(.hv-fiche) .hv-message { left: 12.5rem; max-width: min(22rem, calc(100% - 39rem)); transform: none; }
+.hv:has(.hv-gauche) .hv-message { right: 1rem; left: auto; }
 
 /* ---------- Un jour à la fois (téléphone, texte agrandi) ---------- */
 
@@ -280,9 +286,10 @@
   .hv-page { padding: .9rem .8rem 1.2rem; }
   .hv-table-cadre { display: none; }
   .hv-journee { display: block; }
-  .hv-fiche { right: .6rem; bottom: .6rem; width: calc(100% - 1.2rem); }
+  .hv-fiche { right: .6rem; bottom: .6rem; left: .6rem; width: auto; }
+  .hv:has(.hv-gauche) .hv-message,
   .hv:has(.hv-fiche) .hv-message,
-  .hv .hv-message { bottom: auto; top: .6rem; left: .6rem; width: auto; max-width: calc(100% - 1.2rem); transform: none; }
+  .hv .hv-message { bottom: auto; top: .6rem; right: .6rem; left: .6rem; width: auto; max-width: calc(100% - 1.2rem); transform: none; }
   .hv-etapes li { margin-right: 3%; }
   .hv-etapes li:nth-child(even) { margin-left: 3%; }
   .hv-imaginaire { font-size: .8rem; text-align: right; }

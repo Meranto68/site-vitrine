@@ -87,19 +87,32 @@
   const plages = (c) => HORAIRES[c.h].h.map(([a, b]) => `${heure(a)}–${heure(b)}`);
   const jourPlus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const lundiDe = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return jourPlus(x, -((x.getDay() + 6) % 7)); };
+  // Jours fériés de métropole (Pâques : calcul de Meeus). Les cases de ces jours sont fermées, comme dans l'appli.
+  const paques = (a) => {
+    const g = a % 19, c = Math.floor(a / 100), h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30;
+    const i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11));
+    const l = i - ((a + Math.floor(a / 4) + i + 2 - c + Math.floor(c / 4)) % 7), m = 3 + Math.floor((l + 40) / 44);
+    return new Date(a, m - 1, l + 28 - 31 * Math.floor(m / 4));
+  };
+  const estFerie = (d) => {
+    const jm = `${d.getDate()}/${d.getMonth() + 1}`, p = paques(d.getFullYear());
+    return ["1/1", "1/5", "8/5", "14/7", "15/8", "1/11", "11/11", "25/12"].includes(jm)
+      || [1, 39, 50].some((n) => jourPlus(p, n).toDateString() === d.toDateString());
+  };
   const lire = (code) => { if (code === "-") return { t: "repos" }; const [p, h] = code.split(" "); return { t: "travail", p, h }; };
 
   function monter(racine) {
-    // Le dimanche, la clinique est fermée : la démo montre la semaine qui vient.
+    // La démo s'ouvre sur une semaine complète : celle en cours, ou la suivante sans jour férié (le dimanche, on montre la semaine qui vient).
     const maintenant = new Date();
     const auj = maintenant.getDay() === 0 ? jourPlus(maintenant, 1) : maintenant;
-    const lundi0 = lundiDe(auj);
-    const indexAuj = (auj.getDay() + 6) % 7;
+    let lundi0 = lundiDe(auj);
+    while (JOURS.some((_, j) => estFerie(jourPlus(lundi0, j)))) lundi0 = jourPlus(lundi0, 7);
+    const indexAuj = lundi0 > auj ? -1 : (auj.getDay() + 6) % 7;
     const semaines = new Map();
     let numeroDemande = 3;
     const dansMois = (n) => new Date(auj.getFullYear(), auj.getMonth() + n + 1, 0);
     const etat = {
-      vue: "planning", semaine: 0, jour: indexAuj, fiche: null, message: null, filtre: 1, procedure: 0, pertes: 0,
+      vue: "planning", semaine: 0, jour: Math.max(0, indexAuj), fiche: null, message: null, filtre: 1, procedure: 0, pertes: 0,
       demandes: [
         { n: 1, qui: "lea", semaine: 0, jours: [4], statut: "attente", motif: "Mariage de ma sœur" },
         { n: 2, qui: "nora", semaine: 1, jours: [0, 1], statut: "attente", motif: "" },
@@ -122,9 +135,11 @@
 
     const lettre = (s) => (Math.abs(s) % 2 ? "B" : "A");
     function planning(s) {
-      if (!semaines.has(s)) semaines.set(s, Object.fromEntries(EQUIPE.map((p) => [p.id, TYPES[lettre(s)][p.id].map(lire)])));
+      if (!semaines.has(s)) semaines.set(s, Object.fromEntries(EQUIPE.map((p) => [p.id, TYPES[lettre(s)][p.id].map((c, j) => (estFerie(dateDe(s, j)) ? { t: "ferie" } : lire(c)))])));
       return semaines.get(s);
     }
+    // Un jour férié en semaine retire un cinquième du contrat à faire.
+    const contratDe = (s, p) => p.contrat - planning(s)[p.id].filter((c, j) => c.t === "ferie" && j < 5).length * (p.contrat / 5);
     const total = (s, id) => planning(s)[id].reduce((t, c) => t + heures(c), 0);
     const attente = () => etat.demandes.filter((d) => d.statut === "attente").length;
     const dateDe = (s, j) => jourPlus(lundi0, s * 7 + j);
@@ -134,23 +149,24 @@
     const signaler = (type) => racine.dispatchEvent(new CustomEvent("harmovet:action", { bubbles: true, detail: { type } }));
 
     // ---------- Contenu d'une case ----------
-    const resume = (c) => (c.t === "repos" ? "repos" : c.t === "conge" ? "en congé" : `${POSTES[c.p].nom}, ${plages(c).join(" et ")}`);
-    const contenuCase = (c) => (c.t === "repos" ? "<span>Repos</span>" : c.t === "conge" ? "<strong>Congés</strong>"
+    const resume = (c) => (c.t === "ferie" ? "jour férié" : c.t === "repos" ? "repos" : c.t === "conge" ? "en congé" : `${POSTES[c.p].nom}, ${plages(c).join(" et ")}`);
+    const contenuCase = (c) => (c.t === "ferie" ? "<strong>Férié</strong>" : c.t === "repos" ? "<span>Repos</span>" : c.t === "conge" ? "<strong>Congés</strong>"
       : `${plages(c).map((p) => `<b>${p}</b>`).join("")}<small>${POSTES[c.p].nom}</small>`);
     const classeCase = (c) => `hv-case hv-${c.t}`;
     const styleCase = (c) => (c.t === "travail" ? ` style="--p:${POSTES[c.p].c}"` : "");
-    const boutonCase = (p, j, c) => `<button type="button" class="${classeCase(c)}"${styleCase(c)} data-k="case-${p.id}-${j}" data-a="case" data-qui="${p.id}" data-jour="${j}"
-      aria-label="${p.court}, ${JOURS[j]} : ${resume(c)}. Modifier">${contenuCase(c)}</button>`;
+    const choisie = (p, j) => etat.fiche && etat.fiche.qui === p.id && etat.fiche.jour === j;
+    const boutonCase = (p, j, c) => `<button type="button" class="${classeCase(c)}${choisie(p, j) ? " hv-choisie" : ""}"${c.t === "ferie" ? " disabled" : ""}${styleCase(c)} data-k="case-${p.id}-${j}" data-a="case" data-qui="${p.id}" data-jour="${j}"
+      aria-label="${p.court}, ${JOURS[j]} : ${resume(c)}${c.t === "ferie" ? "" : ". Modifier"}">${contenuCase(c)}</button>`;
 
     // ---------- Vues ----------
     function vuePlanning() {
       const s = etat.semaine, plan = planning(s);
-      const depasse = EQUIPE.map((p) => [p, total(s, p.id) - p.contrat]).filter(([, e]) => e > 2);
+      const depasse = EQUIPE.map((p) => [p, total(s, p.id) - contratDe(s, p)]).filter(([, e]) => e > 2);
       const debut = dateDe(s, 0), fin = dateDe(s, 5);
       const memeMois = debut.getMonth() === fin.getMonth();
       const periode = `${debut.toLocaleDateString("fr-FR", { day: "numeric", ...(memeMois ? {} : { month: "short" }) })} au ${fin.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
       const ecart = (p) => {
-        const e = total(s, p.id) - p.contrat;
+        const e = total(s, p.id) - contratDe(s, p);
         return `<span class="hv-ecart ${e > 0 ? "plus" : e < 0 ? "moins" : ""}">${e === 0 ? "=" : `${e > 0 ? "+" : "−"}${duree(e)}`}</span>`;
       };
       return `
@@ -234,7 +250,7 @@
       if (!etat.fiche) return "";
       const { qui, jour } = etat.fiche, p = personne(qui), c = planning(etat.semaine)[qui][jour];
       const poste = c.t === "travail" ? c.p : "", h = c.t === "travail" ? c.h : "";
-      return `<div class="hv-fiche" role="dialog" aria-label="Modifier la journée de ${p.court}">
+      return `<div class="hv-fiche${jour > 2 ? " hv-gauche" : ""}" role="dialog" aria-label="Modifier la journée de ${p.court}">
         <div class="hv-fiche-tete"><strong>${p.nom}</strong><span>${jourLong(etat.semaine, jour)}</span>
           <button type="button" class="hv-x" data-k="fermer" data-a="fermer" aria-label="Fermer">×</button></div>
         <div role="group" aria-label="Poste" class="hv-choix">${Object.entries(POSTES).map(([k, v]) => `<button type="button" style="--p:${v.c}" data-k="poste-${k}" data-a="poste" data-v="${k}" aria-pressed="${k === poste}">${v.nom}</button>`).join("")}</div>
@@ -287,7 +303,7 @@
       const { qui, jour } = etat.fiche, plan = planning(etat.semaine)[qui], avant = plan[jour];
       const base = avant.t === "travail" ? avant : { t: "travail", p: "accueil", h: "journee" };
       plan[jour] = maj === "repos" ? { t: "repos" } : { ...base, t: "travail", ...maj };
-      const p = personne(qui), e = total(etat.semaine, qui) - p.contrat;
+      const p = personne(qui), e = total(etat.semaine, qui) - contratDe(etat.semaine, p);
       afficher();
       dire(`${p.court}, ${JOURS[jour]} : ${resume(plan[jour])}. Total ${duree(total(etat.semaine, qui))}${e > 0 ? `, soit ${duree(e)} de plus que son contrat` : ""}.`);
       signaler("planning");
@@ -311,7 +327,7 @@
       valider: (b) => {
         const d = etat.demandes.find((x) => x.n === Number(b.dataset.n));
         d.statut = "valide";
-        for (const j of d.jours) planning(d.semaine)[d.qui][j] = { t: "conge" };
+        for (const j of d.jours) if (planning(d.semaine)[d.qui][j].t !== "ferie") planning(d.semaine)[d.qui][j] = { t: "conge" };
         afficher("vue-planning");
         dire(`C'est validé. ${personne(d.qui).court} est en congé dans le planning, ${joursDemande(d)}.`);
         signaler("conge");
