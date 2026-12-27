@@ -16,7 +16,7 @@
       const p = PRIX.assistant, an = form.elements.rythme.value === "an";
       return {
         somme: n * (an ? p.an : p.mois), avant: an ? n * p.mois * 12 : 0, unite: an ? "TTC par an" : "TTC par mois",
-        note: `${an ? `Au lieu de 12 mois à ${euros(p.mois)}.` : `Engagement de ${p.engagement} mois.`} L'abonnement éventuel à une IA n'est pas compris.`,
+        note: `${an ? `Au lieu de 12 mois à ${euros(p.mois)}.` : `Engagement de ${p.engagement} mois.`} L'abonnement éventuel à une IA n'est pas compris. TVA non applicable.`,
       };
     },
   };
