@@ -30,9 +30,10 @@
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=1f5e7df8">
-  <link rel="stylesheet" href="assets/css/styles.css?v=f83a1e4e">
-  <link rel="stylesheet" href="assets/css/pages.css?v=714309f9">
-  <link rel="stylesheet" href="assets/css/consultation.css?v=85e262c9">
+  <link rel="stylesheet" href="assets/css/styles.css?v=de193666">
+  <link rel="stylesheet" href="assets/css/pages.css?v=f4eca706">
+  <link rel="stylesheet" href="assets/css/prix.css?v=600192cd">
+  <link rel="stylesheet" href="assets/css/consultation.css?v=73614a56">
   <script src="assets/js/preferences.js?v=316139b7"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://meranto-studio.com/"},{"@type":"ListItem","position":2,"name":"Assistant compte rendu","item":"https://meranto-studio.com/assistant-compte-rendu.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://meranto-studio.com/assistant-compte-rendu.html#logiciel","name":"Assistant compte rendu Meranto Studio","description":"Logiciel qui écoute la consultation vétérinaire, rédige l'anamnèse et l'examen clinique, et remplit la fiche du logiciel vétérinaire : seul dans VetoPartner, avec un collage guidé dans les autres. Le vétérinaire relit et valide.","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","audience":{"@type":"BusinessAudience","audienceType":"Vétérinaires"},"offers":[{"@type":"Offer","name":"Licence pour un poste, au mois, engagement de 6 mois","price":29,"priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":29,"priceCurrency":"EUR","unitCode":"MON"},"seller":{"@id":"https://meranto-studio.com/#organisation"}},{"@type":"Offer","name":"Licence pour un poste, à l'année","price":249,"priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":249,"priceCurrency":"EUR","unitCode":"ANN"},"seller":{"@id":"https://meranto-studio.com/#organisation"}}],"url":"https://meranto-studio.com/assistant-compte-rendu.html","image":"https://meranto-studio.com/assets/img/og-image.png","inLanguage":"fr-FR","dateModified":"2026-12-27","publisher":{"@type":"Organization","@id":"https://meranto-studio.com/#organisation","name":"Meranto Studio","url":"https://meranto-studio.com/"}}</script>
@@ -122,7 +123,7 @@
           <p>L'assistant écoute la consultation, rédige l'anamnèse et l'examen clinique, puis remplit votre logiciel vétérinaire. Vous relisez, vous validez.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Essayer 1 heure, gratuitement</a>
-            <strong>29 € TTC par mois</strong>
+            <strong>29 € TTC par mois <span class="remise">−28 % à l'année</span></strong>
           </div>
         </div>
 
@@ -181,32 +182,36 @@
     </section>
 
     <section class="section container" id="tarifs" aria-labelledby="tarifsTitre">
-      <form class="calcul" data-calcul="assistant">
+      <form class="abonnements abo-assistant" data-calcul="assistant" autocomplete="off">
         <div>
           <h2 id="tarifsTitre" class="grand">Une licence par poste, pas par personne.</h2>
-          <p class="calcul-texte">Commencez par une heure d'essai, sur votre PC et avec votre logiciel. Elle s'arrête seule : rien à résilier.</p>
+          <p class="abo-texte">Commencez par une heure d'essai, sur votre PC et avec votre logiciel. Elle s'arrête seule : rien à résilier.</p>
           <a class="button button-secondary" href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Demander mon essai</a>
-          <p class="calcul-hors">L'abonnement éventuel à une IA n'est pas compris. TVA non applicable.</p>
+          <p class="abo-hors">L'abonnement éventuel à une IA n'est pas compris. Prix barré : douze paiements au mois. TVA non applicable.</p>
         </div>
-        <div class="calcul-total">
-          <fieldset>
+        <div class="abos-reglages">
+          <fieldset class="bascule">
             <legend class="visually-hidden">Comment payer</legend>
-            <div class="deux-choix">
-              <label><input type="radio" name="rythme" value="mois"><span>Au mois</span></label>
-              <label><input type="radio" name="rythme" value="an" checked><span>À l'année<small data-zone="economie">28 % d'économie</small></span></label>
-            </div>
+            <label><input type="radio" name="rythme" value="mois"><span>Au mois</span></label>
+            <label><input type="radio" name="rythme" value="an" checked><span>À l'année <b data-zone="pourcent">−28 %</b></span></label>
           </fieldset>
-          <s class="prix-avant"><span class="visually-hidden">au lieu de </span><span data-zone="avant">348 €</span></s>
-          <p class="prix"><span data-zone="somme">249 €</span> <small>TTC<br><span data-zone="rythme">par an</span></small></p>
-          <p class="calcul-note" data-zone="note">Vous économisez 99 €, soit 28 %, par rapport à 12 mois à 29 €.</p>
-          <label class="calcul-question" for="nbPostes">Combien de postes ?</label>
-          <div class="compteur">
-            <button type="button" data-pas="-1" aria-label="Un poste de moins">−</button>
-            <input id="nbPostes" name="nombre" type="number" inputmode="numeric" min="1" max="20" value="1">
-            <button type="button" data-pas="1" aria-label="Un poste de plus">+</button>
+          <div class="abo">
+            <h3 data-zone="titre">1 poste</h3>
+            <p class="macaron"><b data-zone="pourcent">−28 %</b>à l'année</p>
+            <p class="prix"><span data-zone="somme">249 €</span> <small><s><span class="visually-hidden">au lieu de </span><span data-zone="avant">348 €</span></s>TTC<br><span data-zone="rythme">par an</span></small></p>
+            <p class="abo-gain"><span data-zone="gain">Plus de 3 mois offerts : 99 € d'économie</span><button type="button" data-passer="an" data-zone="passer">À l'année, 99 € de moins</button></p>
+            <p data-zone="soit">Moins de 21 € par mois</p>
+            <div class="combien">
+              <label for="nbPostes">Combien de postes ?</label>
+              <div class="compteur">
+                <button type="button" data-pas="-1" aria-label="Un poste de moins">−</button>
+                <input id="nbPostes" name="nombre" type="number" inputmode="numeric" min="1" max="20" value="1">
+                <button type="button" data-pas="1" aria-label="Un poste de plus">+</button>
+              </div>
+            </div>
+            <a class="button" data-demande href="contact.html?sujet=assistant">Demander l'assistant</a>
           </div>
           <p class="visually-hidden" role="status" data-annonce></p>
-          <a class="button" data-demande href="contact.html?sujet=assistant">Demander l'assistant</a>
         </div>
       </form>
     </section>
@@ -272,7 +277,7 @@
   <script src="assets/js/app.js?v=c7588f37" defer></script>
   <script src="assets/js/mesure.js?v=69383ef0" defer></script>
   <script src="assets/js/consultation.js?v=b184bc0d" defer></script>
-  <script src="assets/js/calcul.js?v=9529df70" defer></script>
+  <script src="assets/js/calcul.js?v=f88305a7" defer></script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

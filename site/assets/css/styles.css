@@ -387,6 +387,7 @@ p { text-wrap: pretty; }
   border: 1.5px solid transparent;
   border-radius: 999px;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, transform .15s var(--ease-out);
@@ -398,6 +399,10 @@ p { text-wrap: pretty; }
 .button-secondary { border-color: var(--border); color: var(--ink); background: transparent; }
 .button-secondary:hover { background: var(--surface-soft); }
 .button[disabled] { opacity: .6; cursor: default; transform: none; }
+
+/* À côté d'un prix, sur un panneau de couleur : ce qu'on gagne à l'année. */
+strong:has(> .remise) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.remise { padding: .22rem .75rem .3rem; border-radius: 1rem; background: #fff; color: var(--fond); font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 
 .lien-fort {
   color: var(--ink);
@@ -555,7 +560,7 @@ p { text-wrap: pretty; }
 :root[data-espace="oui"] { --user-leading: 1.9; --user-letter-spacing: .06em; }
 :root[data-espace="oui"] body { word-spacing: .16em; }
 :root[data-espace="oui"] :is(p, li, dt, dd, summary, small, label) { line-height: 1.9 !important; }
-:root[data-espace="oui"] p + p { margin-top: 1.6em; }
+:root[data-espace="oui"] p + p:not(.prix) { margin-top: 1.6em; }
 :root:is([data-espace="oui"], [data-police="oui"]) :is(h1, h2, h3, .prix, .lignes dt, .modules li, .cs-paroles .dit, .paroles) { line-height: 1.25 !important; letter-spacing: normal !important; }
 
 :root[data-liens="oui"] a:not(.button, .brand, .nav-cta) { text-decoration: underline !important; text-decoration-thickness: .14em !important; text-underline-offset: .2em; }
@@ -571,7 +576,7 @@ p { text-wrap: pretty; }
 
 @media (forced-colors: active) {
   .button,
-  .calcul-total,
+  .abo,
   .formule,
   .tarifs a,
   .modules li { border: 1px solid CanvasText; }

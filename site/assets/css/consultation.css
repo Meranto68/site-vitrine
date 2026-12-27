@@ -41,10 +41,6 @@
 .pas-a-pas .a-venir { opacity: 0; transform: translateY(8px); }
 .pas-a-pas .neuve { background: #CFEDE6; font-weight: 600; }
 
-.calcul-texte { max-width: 30rem; margin: 1.2rem 0 1.6rem; color: var(--muted); font-size: 1.2rem; }
-.calcul[data-calcul="assistant"] .grand { max-width: 13ch; margin: 0; }
-.calcul-total .calcul-question { margin-top: 1.5rem; }
-.calcul-hors { max-width: 30rem; margin: 1.6rem 0 0; color: var(--muted); }
 
 @container page (width <= 30rem) {
   .cs-paroles,

@@ -19,7 +19,7 @@
     return /^[A-HJ-NP-Z2-9]{6}$/.test(code) ? `P-${code}` : "";
   }
 
-  // Arrivée depuis une autre page : formule (Offres), activité (page vétérinaires), points relevés (Tester mon site),
+  // Arrivée depuis une autre page : formule et options (Sites web), activité (page vétérinaires), points relevés (Tester mon site),
   // ou depuis le lien qu'un client a transmis (« contact.html#parrain=P-AB3CD4 »).
   // Seuls des codes connus sont acceptés : rien de ce qui est écrit dans l'adresse n'est recopié tel quel.
   const parametres = new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`);
@@ -27,6 +27,14 @@
   if (formule === "A" || formule === "B") {
     const radio = form.querySelector(`input[name="formule"][value^="${formule} "]`);
     if (radio) radio.checked = true;
+    // Options cochées sur la page Sites web (« Et avec ceci ? », options.js).
+    const OPTIONS = { textes: "la rédaction des textes", fiche: "la fiche Google", page: "des pages en plus", referencement: "le référencement", langue: "une autre langue", suivi: "le suivi mensuel" };
+    const choisies = [...new Set(parametres.getAll("options"))].filter((o) => Object.hasOwn(OPTIONS, o)).map((o) => OPTIONS[o]);
+    if (choisies.length) {
+      document.getElementById("message").value = `Avec : ${choisies.join(", ")}.\n`;
+      document.getElementById("messageRepris").textContent = "Vos options sont reprises ici. Complétez ou effacez ce que vous voulez.";
+      document.getElementById("messageRepris").hidden = false;
+    }
   }
 
   const champCode = document.getElementById("codeParrain"), recommande = codeParrain(parametres.get("parrain") ?? "");
@@ -41,9 +49,10 @@
   const compter = (nom, max, mot) => { const n = Number(parametres.get(nom)); return Number.isInteger(n) && n >= 1 && n <= max ? `${n} ${mot}${n > 1 ? "s" : ""}` : ""; };
   const personnes = compter("personnes", 60, "personne"), postes = compter("postes", 20, "poste");
   const formuleHarmoVet = { essentiel: "Essentiel", clinique: "Clinique" }[parametres.get("choix")];
+  const payeeA = { an: "à l'année", mois: "au mois" }[parametres.get("rythme")] ?? "";
   const SUJETS = {
-    harmovet: { choix: "HarmoVet", message: formuleHarmoVet && `Formule ${formuleHarmoVet}${personnes && `, pour ${personnes}`}.\n` },
-    assistant: { choix: "Assistant compte rendu", message: postes && `Assistant compte rendu pour ${postes}, payé ${parametres.get("rythme") === "mois" ? "au mois" : "à l'année"}.\n` },
+    harmovet: { choix: "HarmoVet", message: formuleHarmoVet && `Formule ${formuleHarmoVet}${payeeA && ` ${payeeA}`}${personnes && `, pour ${personnes}`}.\n` },
+    assistant: { choix: "Assistant compte rendu", message: postes && `Assistant compte rendu${payeeA && ` ${payeeA}`}, pour ${postes}.\n` },
     "essai-assistant": { choix: "Assistant compte rendu", message: "Je souhaite essayer l'assistant compte rendu pendant 1 heure.\nLogiciel vétérinaire utilisé : " },
     "sur-mesure": { choix: "Sur mesure" },
   };

@@ -1,4 +1,4 @@
-<!--meta {"titre": "Assistant IA de compte rendu vétérinaire · Meranto Studio", "description": "Il écoute la consultation, rédige l'anamnèse et l'examen, et remplit la fiche dans VetoPartner. 29 € TTC par mois et par poste, 1 heure d'essai gratuit.", "nav": "assistant", "service": "Assistant de compte rendu de consultation pour vétérinaires", "styles": ["pages.css", "consultation.css"], "scripts": ["consultation.js", "calcul.js"], "fil": "Assistant compte rendu", "logiciel": "assistant", "fin": {"titre": "Et si vous partiez à l'heure ce soir ?", "texte": "Dites-nous quel logiciel vous utilisez. Réponse écrite sous 24 heures ouvrées.", "lien": "contact.html?sujet=assistant", "bouton": "Nous écrire"}} -->
+<!--meta {"titre": "Assistant IA de compte rendu vétérinaire · Meranto Studio", "description": "Il écoute la consultation, rédige l'anamnèse et l'examen, et remplit la fiche dans VetoPartner. 29 € TTC par mois et par poste, 1 heure d'essai gratuit.", "nav": "assistant", "service": "Assistant de compte rendu de consultation pour vétérinaires", "styles": ["pages.css", "prix.css", "consultation.css"], "scripts": ["consultation.js", "calcul.js"], "fil": "Assistant compte rendu", "logiciel": "assistant", "fin": {"titre": "Et si vous partiez à l'heure ce soir ?", "texte": "Dites-nous quel logiciel vous utilisez. Réponse écrite sous 24 heures ouvrées.", "lien": "contact.html?sujet=assistant", "bouton": "Nous écrire"}} -->
     <section class="tete tete-vert" aria-labelledby="titrePage">
       <div class="container tete-grille">
         <div>
@@ -6,7 +6,7 @@
           <p>L'assistant écoute la consultation, rédige l'anamnèse et l'examen clinique, puis remplit votre logiciel vétérinaire. Vous relisez, vous validez.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Essayer 1 heure, gratuitement</a>
-            <strong>29 € TTC par mois</strong>
+            <strong>29 € TTC par mois <span class="remise">−28 % à l'année</span></strong>
           </div>
         </div>
 
@@ -65,32 +65,36 @@
     </section>
 
     <section class="section container" id="tarifs" aria-labelledby="tarifsTitre">
-      <form class="calcul" data-calcul="assistant">
+      <form class="abonnements abo-assistant" data-calcul="assistant" autocomplete="off">
         <div>
           <h2 id="tarifsTitre" class="grand">Une licence par poste, pas par personne.</h2>
-          <p class="calcul-texte">Commencez par une heure d'essai, sur votre PC et avec votre logiciel. Elle s'arrête seule : rien à résilier.</p>
+          <p class="abo-texte">Commencez par une heure d'essai, sur votre PC et avec votre logiciel. Elle s'arrête seule : rien à résilier.</p>
           <a class="button button-secondary" href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Demander mon essai</a>
-          <p class="calcul-hors">L'abonnement éventuel à une IA n'est pas compris. TVA non applicable.</p>
+          <p class="abo-hors">L'abonnement éventuel à une IA n'est pas compris. Prix barré : douze paiements au mois. TVA non applicable.</p>
         </div>
-        <div class="calcul-total">
-          <fieldset>
+        <div class="abos-reglages">
+          <fieldset class="bascule">
             <legend class="visually-hidden">Comment payer</legend>
-            <div class="deux-choix">
-              <label><input type="radio" name="rythme" value="mois"><span>Au mois</span></label>
-              <label><input type="radio" name="rythme" value="an" checked><span>À l'année<small data-zone="economie">28 % d'économie</small></span></label>
-            </div>
+            <label><input type="radio" name="rythme" value="mois"><span>Au mois</span></label>
+            <label><input type="radio" name="rythme" value="an" checked><span>À l'année <b data-zone="pourcent">−28 %</b></span></label>
           </fieldset>
-          <s class="prix-avant"><span class="visually-hidden">au lieu de </span><span data-zone="avant">348 €</span></s>
-          <p class="prix"><span data-zone="somme">249 €</span> <small>TTC<br><span data-zone="rythme">par an</span></small></p>
-          <p class="calcul-note" data-zone="note">Vous économisez 99 €, soit 28 %, par rapport à 12 mois à 29 €.</p>
-          <label class="calcul-question" for="nbPostes">Combien de postes ?</label>
-          <div class="compteur">
-            <button type="button" data-pas="-1" aria-label="Un poste de moins">−</button>
-            <input id="nbPostes" name="nombre" type="number" inputmode="numeric" min="1" max="20" value="1">
-            <button type="button" data-pas="1" aria-label="Un poste de plus">+</button>
+          <div class="abo">
+            <h3 data-zone="titre">1 poste</h3>
+            <p class="macaron"><b data-zone="pourcent">−28 %</b>à l'année</p>
+            <p class="prix"><span data-zone="somme">249 €</span> <small><s><span class="visually-hidden">au lieu de </span><span data-zone="avant">348 €</span></s>TTC<br><span data-zone="rythme">par an</span></small></p>
+            <p class="abo-gain"><span data-zone="gain">Plus de 3 mois offerts : 99 € d'économie</span><button type="button" data-passer="an" data-zone="passer">À l'année, 99 € de moins</button></p>
+            <p data-zone="soit">Moins de 21 € par mois</p>
+            <div class="combien">
+              <label for="nbPostes">Combien de postes ?</label>
+              <div class="compteur">
+                <button type="button" data-pas="-1" aria-label="Un poste de moins">−</button>
+                <input id="nbPostes" name="nombre" type="number" inputmode="numeric" min="1" max="20" value="1">
+                <button type="button" data-pas="1" aria-label="Un poste de plus">+</button>
+              </div>
+            </div>
+            <a class="button" data-demande href="contact.html?sujet=assistant">Demander l'assistant</a>
           </div>
           <p class="visually-hidden" role="status" data-annonce></p>
-          <a class="button" data-demande href="contact.html?sujet=assistant">Demander l'assistant</a>
         </div>
       </form>
     </section>

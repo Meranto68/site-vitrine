@@ -49,7 +49,7 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 - Les mises en page changent selon la place réelle **en rem** (`@container page` sur `body`, `@container entete` sur l'en-tête) : un texte agrandi à 200 % passe à la version étroite au lieu de déborder. Ne pas ajouter de `@media (width …)`.
 - Fenêtre basse (`@media (height <= 50rem)`, l'ordinateur portable courant) : titres un peu plus petits, mots alignés en haut. Le bouton principal d'une page se voit sans défiler dans une fenêtre de 1265 × 585 ; sur la page HarmoVet, c'est le « Suivant » de la présentation de l'appli.
 - Le relief : une carte importante (28 px de rayon) est posée sur une tranche plus sombre de 0,6rem, avec une ombre large et douce. Les modules d'HarmoVet sont des touches de 14 px : blanches pour Essentiel, corail pour ce que Clinique ajoute, sous la carte de prix de la même couleur.
-- Un prix (`.prix`) : le montant en très grand, et juste à côté, sur deux petites lignes, « TTC » puis le rythme (« par mois »). Rien d'autre ne sépare le montant de « TTC ».
+- Un prix (`.prix`) : le montant en très grand (jusqu'à 7,4rem, graisse 800), et juste à côté, en petit, l'ancien prix barré, « TTC », puis le rythme (« par an »).
 - Vidéo : jamais lancée toute seule, sans son, tout est écrit à l'image. L'image d'attente est une vraie image du film ; un seul bouton, en bas à droite, là où il ne cache rien.
 - Listes et questions : traits pleins de 2 px à l'encre, sans cadre.
 
@@ -66,7 +66,8 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 - Étapes (`.etapes`) : une vraie séquence, reliée par le ruban ; avec des dates sur la page Sites web.
 - À déplier (`.deplier`) : questions, tableau des formules, règles de la profession.
 - Onglets (`.onglets`) : un sujet à la fois ; les autres restent trouvables par la recherche du navigateur.
-- Prix (`.calcul`) : on règle, le total change dans la carte colorée. Prix barré seulement pour comparer 12 mois au prix à l'année, toujours expliqué.
+- Abonnement (`prix.css`) : l'année est choisie d'office, et tout dit ce qu'elle fait gagner : le pourcentage dans la bascule (`.bascule`), le macaron collé sur le coin de la carte (`.macaron`), l'ancien prix barré, les mois offerts et l'économie en euros. Au mois, ces éléments s'effacent sans que rien ne bouge, et la même ligne propose de passer à l'année. Prix barré : toujours douze paiements au mois, et c'est écrit dessous. Jamais de remise inventée ni de compte à rebours.
+- Options d'un site (`.caisse`, page Sites web) : la caisse d'un commerçant. Une touche par option (« + » : à ajouter ; enfoncée, blanche et cochée : choisie ou déjà comprise), et le ticket qui s'imprime avec la formule, les tours de retouches et les options. Les dessins ont une seule partie qui bouge, quand on coche.
 - Consultation : une phrase à la fois en grand, la fiche se remplit dessous ; pause, précédent, suivant.
 - Fenêtre avant / après (`mue.css`) : petits sites imaginés, dessinés en HTML et SVG ; aucun n'a les couleurs de Meranto.
 - Réalisation : ordinateur et téléphone en CSS 3D ; comparateur à défiler, avec un vrai cadre de téléphone.

@@ -258,7 +258,7 @@ writeFileSync(join(racine, "site/llms.txt"), `# Meranto Studio
 
 ## Prix (TTC)
 
-- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel ${h.essentiel.mois} € par mois (${h.essentiel.an} € par an), Clinique ${h.clinique.mois} € par mois (${h.clinique.an} € par an), ${h.compris} utilisateurs compris, puis ${h.parGroupe} € par mois par groupe de ${h.groupe}. Démo sans compte : la vraie application, en formule Essentiel ou Clinique.
+- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel ${h.essentiel.mois} € par mois (${h.essentiel.an} € par an), Clinique ${h.clinique.mois} € par mois (${h.clinique.an} € par an), ${h.compris} utilisateurs compris, puis ${h.parGroupe.mois} € par mois (${h.parGroupe.an} € par an) par groupe de ${h.groupe}. Démo sans compte : la vraie application, en formule Essentiel ou Clinique.
 - Assistant compte rendu pour vétérinaires : ${a.mois} € par mois (engagement de ${a.engagement} mois) ou ${a.an} € par an, par poste. Essai gratuit d'une heure. Plusieurs IA peuvent être connectées, même gratuites avec leurs limites (Gemini, Mistral, GitHub Copilot, OpenRouter), ou avec un abonnement (ChatGPT, Claude, Grok).
 - Outils sur mesure et sites web : sur devis, envoyé sous 48 heures ouvrées.
 

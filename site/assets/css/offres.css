@@ -1,4 +1,4 @@
-/* Page Sites web : les deux formules et leur pile de pages, le tableau replié, les dates calculées. */
+/* Page Sites web : les deux formules et leur pile de pages, le tableau replié, les options (touches de caisse et ticket), les dates calculées. */
 
 .formules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
 
@@ -7,7 +7,7 @@
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
   gap: .3rem 1rem;
   padding: clamp(1.6rem, 3vw, 2.6rem);
   border-radius: 28px;
@@ -69,12 +69,10 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-cyan) 60%, transparent);
 }
 
-.formule-b .pile > span { background: color-mix(in srgb, #fff calc(62% + var(--i) * 3%), var(--brand-sky)); }
+.formule-b .pile > span:not(:last-child) { background: color-mix(in srgb, #fff calc(62% + var(--i) * 3%), var(--brand-sky)); }
 .formule-b .pile > span:last-child { --surface: #fff; --muted: #46557A; --action: #2159E6; }
 
 .deplis { margin-top: clamp(2rem, 4vw, 3rem); }
-.liste-options { display: grid; gap: .7rem; padding: 0; margin: 0; list-style: none; }
-.liste-options strong { color: var(--ink); }
 
 /* ---------- Le tableau, ligne par ligne ---------- */
 
@@ -161,6 +159,133 @@
 }
 
 
+/* ---------- « Et avec ceci ? » : une touche par option ; enfoncée, elle s'allume et sa ligne s'imprime sur le ticket ---------- */
+
+.caisse { padding-block: clamp(3.2rem, 5.6vw, 5rem) clamp(3.8rem, 6.4vw, 5.8rem); background: radial-gradient(64rem 44rem at 10% 0%, rgb(255 255 255 / 13%), transparent 72%), var(--cobalt); color: #fff; }
+.caisse :focus-visible { outline-color: #fff; }
+.caisse-grille { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr); align-items: start; gap: 3rem clamp(1.8rem, 3.6vw, 3.2rem); }
+.caisse-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; }
+.caisse-tete .grand + p { margin: .8rem 0 0; color: inherit; font-size: 1.25rem; }
+.caisse-tete .deux-choix { min-width: 0; border: 0; margin: 0; background: rgb(6 20 72 / 34%); }
+.caisse-tete input:checked + span { background: #fff; color: #0A1A3F; }
+.caisse-tete input:focus-visible + span { outline-color: #fff; }
+
+.touches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.65rem 1.1rem; padding: 0; margin: 2rem 0 0; list-style: none; }
+
+.touche {
+  --papier: rgb(255 255 255 / 17%);
+  --pli: rgb(255 255 255 / 30%);
+  --trait: #fff;
+  --vif: #A9F1FF;
+  --sur-vif: #0A1A3F;
+  --bord: color-mix(in srgb, var(--cobalt) 62%, #000);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.4rem;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: .5rem 1rem;
+  height: 100%;
+  min-height: 9.4rem;
+  padding: 1.25rem 1.2rem 1.2rem 1.4rem;
+  border-radius: 22px;
+  background: color-mix(in srgb, #fff 9%, var(--cobalt));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%), 0 .7rem 0 var(--bord), 0 1.9rem 1.8rem -.6rem rgb(4 14 52 / 55%);
+  cursor: pointer;
+  transition: transform .16s var(--ease-out), box-shadow .16s var(--ease-out), background-color .2s ease, color .2s ease;
+}
+
+.touche:has(:checked) {
+  --papier: #DCE7FD;
+  --pli: #B4C9F6;
+  --trait: #0A1A3F;
+  --vif: #2257E7;
+  --sur-vif: #fff;
+  --bord: #A9BBEA;
+
+  background: #fff;
+  color: #0A1A3F;
+  box-shadow: inset 0 0 0 1px rgb(10 26 63 / 8%), 0 .25rem 0 var(--bord), 0 .8rem 1rem -.4rem rgb(4 14 52 / 50%);
+  transform: translateY(.45rem);
+}
+
+.touche:active:not(:has(:disabled)) { transform: translateY(.6rem); }
+.touche:has(:disabled) { cursor: default; }
+.touche:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 5px; }
+.touche input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+/* Le rond « + », devant le nom, devient une coche. */
+.touche-nom { position: relative; padding-left: 2.2rem; font-family: var(--font-display); font-size: clamp(1.3rem, 1.8vw, 1.55rem); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; }
+.touche-nom::before { content: ""; position: absolute; top: 0; left: 0; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: linear-gradient(#fff 0 0) center / .8rem 2px no-repeat, linear-gradient(#fff 0 0) center / 2px .8rem no-repeat; box-shadow: inset 0 0 0 2px #fff; }
+.touche:has(:checked) .touche-nom::before { background: #2257E7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.500l2.5 2.500L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 86% no-repeat; box-shadow: none; }
+.touche-mots { grid-column: 1; font-size: 1.05rem; line-height: 1.38; text-wrap: pretty; }
+.touche:has(:checked) .touche-mots { color: #46557A; }
+.caisse-grille:has([value="B"]:checked) .si-a,
+.caisse-grille:has([value="A"]:checked) .si-b { display: none; }
+
+@media (hover: hover) {
+  .touche:hover:not(:has(:checked)) { background: color-mix(in srgb, #fff 16%, var(--cobalt)); }
+}
+
+/* Les dessins : la partie vive bouge quand l'option est choisie. */
+.touche svg { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; overflow: visible; }
+.touche svg :is(path, rect, circle) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.touche svg .papier { fill: var(--papier); stroke: var(--trait); stroke-width: 2; }
+.touche svg .pli { fill: var(--pli); stroke: var(--trait); stroke-width: 2; }
+.touche svg .vif { fill: var(--vif); }
+.touche svg .trait { stroke: var(--trait); stroke-width: 2.4; }
+.touche svg .ecrit { stroke: var(--trait); stroke-width: 3.4; }
+.touche svg .sur-vif { stroke: var(--sur-vif); stroke-width: 2.6; }
+.touche svg .verre { fill: var(--sur-vif); }
+.touche svg .manche { stroke: var(--vif); stroke-width: 6.5; }
+.touche svg .jours { stroke: var(--trait); stroke-width: 4.6; }
+.touche svg text { fill: var(--trait); font-family: var(--font-display); font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; text-anchor: middle; }
+.touche svg .dit-vif { fill: var(--sur-vif); }
+.touche svg :is(.crayon, .epingle, .volante, .loupe, .reponse, .faits) { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .34s cubic-bezier(.34, 1.4, .64, 1), opacity .2s ease; }
+.touche:not(:has(:checked)) .crayon { transform: translate(7px, -7px); }
+.touche:not(:has(:checked)) .epingle { transform: translateY(-5px); }
+.touche:has(:checked) .volante { transform: translateY(12.5px); }
+.touche:not(:has(:checked)) .loupe { transform: translateX(6px); }
+.touche:not(:has(:checked)) .reponse { opacity: .55; transform: translateY(4px) scale(.88); }
+.touche:not(:has(:checked)) .faits { opacity: 0; transform: scale(.7); }
+
+/* Le ticket sort de sa fente ; le bas est découpé en dents de scie. */
+.imprimante { position: relative; filter: drop-shadow(0 1.6rem 1.4rem rgb(4 14 52 / 38%)); }
+.imprimante::before { content: ""; position: absolute; top: -.6rem; left: -.9rem; right: -.9rem; height: 1.2rem; border-radius: .6rem; background: #071232; box-shadow: 0 1px 0 rgb(255 255 255 / 28%); }
+
+.ticket {
+  --surface-soft: #E6EDF8;
+  --ink: #0A1A3F;
+  --action: #2257E7;
+  --action-hover: #1A47BA;
+  --action-text: #fff;
+  --focus: #2159E6;
+
+  position: relative;
+  padding: 1.9rem 1.5rem 2.3rem;
+  background: linear-gradient(rgb(10 26 63 / 26%), transparent .9rem) no-repeat, #fff;
+  color: #0A1A3F;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 1.1rem 100%;
+}
+
+.ticket h3 { font-size: 1.65rem; letter-spacing: -.035em; }
+.ticket ul { padding: 0; margin: 1rem 0 0; list-style: none; }
+.ticket li { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); grid-template-rows: 1fr; align-items: baseline; gap: 0 1rem; font-size: 1.12rem; line-height: 1.3; box-shadow: inset 0 -1px #C9D3E8; transition: grid-template-rows .24s var(--ease-out), visibility .24s; }
+.ticket li > * { min-height: 0; padding-block: .52rem; overflow: hidden; transition: padding .24s var(--ease-out); }
+.ticket li:first-child { padding-bottom: .5rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; }
+.ticket li b { text-align: right; }
+.ticket li.absente { grid-template-rows: 0fr; visibility: hidden; }
+.ticket li.absente > * { padding-block: 0; }
+.ticket p:not(.visually-hidden) { display: grid; gap: 0 1rem; margin: 1rem 0 0; font-size: 1.12rem; line-height: 1.3; }
+.ticket p b { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -.025em; text-wrap: balance; }
+.ticket .button { width: 100%; margin-top: 1.2rem; background: var(--action); color: #fff; font-size: 1.12rem; }
+.ticket :focus-visible { outline-color: var(--focus); }
+
+@media (hover: hover) {
+  .ticket .button:hover { background: var(--action-hover); }
+}
+
 /* ---------- Les dates ---------- */
 
 #datesTitre { max-width: 21ch; }
@@ -176,6 +301,8 @@
 
 @container page (width <= 61.25rem) {
   .formules { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .caisse-grille { grid-template-columns: minmax(0, 1fr); }
+  .imprimante { width: min(100% - 1.8rem, 26rem); margin-inline: auto; }
 }
 
 @container page (width <= 43.75rem) {
@@ -196,12 +323,28 @@
   .comparatif tfoot td:first-child { display: none; }
   .comparatif tfoot td { padding: 1rem .6rem; }
   .comparatif tfoot .button { padding-inline: .7rem; }
+  .touches { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .touche { grid-template-columns: minmax(0, 1fr) 5.4rem; min-height: 7.6rem; padding: 1.1rem 1.1rem 1.1rem 1.2rem; }
+  .caisse-tete .deux-choix { width: 100%; }
+  .caisse-tete .deux-choix span { padding-inline: .6rem; }
   .formule .pile { width: 6rem; }
   .formule .button { grid-column: 1 / -1; justify-self: stretch; }
 }
 
 @container page (width <= 24rem) {
   .formule .pile { display: none; }
+}
+
+/* Texte très agrandi : le nom et l'explication passent avant le dessin. */
+@container page (width <= 19rem) {
+  .touche { grid-template-columns: minmax(0, 1fr); }
+  .touche svg { display: none; }
+  .imprimante { width: 100%; }
+  .imprimante::before { left: -.4rem; right: -.4rem; }
+  .ticket { padding-inline: .9rem; }
+  .ticket li { grid-template-columns: minmax(0, 1fr); }
+  .ticket li b { padding-top: 0; text-align: left; }
+  .ticket li.absente { display: none; }
 }
 
 @container page (width <= 17rem) {
@@ -230,3 +373,14 @@
 :root[data-contrast="high"] .formule { border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: none; }
 :root[data-contrast="high"] .formule .button { background: var(--action); color: var(--action-text); }
 :root[data-contrast="high"] .formule :focus-visible { outline-color: var(--focus); }
+
+:root[data-contrast="high"] .caisse { border-block: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+:root[data-contrast="high"] .caisse .deux-choix { background: var(--surface-soft); }
+:root[data-contrast="high"] .caisse .deux-choix input:checked + span { background: var(--ink); color: var(--paper); }
+:root[data-contrast="high"] .caisse .deux-choix input:focus-visible + span,
+:root[data-contrast="high"] .touche:has(:focus-visible) { outline-color: var(--focus); }
+:root[data-contrast="high"] .touche { --papier: transparent; --pli: transparent; --trait: currentcolor; --vif: currentcolor; --sur-vif: var(--paper); border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: none; }
+:root[data-contrast="high"] .touche:has(:checked) { --sur-vif: var(--ink); background: var(--ink); color: var(--paper); }
+:root[data-contrast="high"] .touche:has(:checked) .touche-mots { color: inherit; }
+:root[data-contrast="high"] .touche:not(:has(:checked)) .touche-nom::before { background: linear-gradient(var(--ink) 0 0) center / .8rem 2px no-repeat, linear-gradient(var(--ink) 0 0) center / 2px .8rem no-repeat; box-shadow: inset 0 0 0 2px var(--ink); }
+:root[data-contrast="high"] .ticket { --ink: #000; --action: #003A75; --action-hover: #002650; --focus: #000; border: 2px solid #000; background: #fff; color: #000; mask: none; }

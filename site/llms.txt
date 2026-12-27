@@ -4,7 +4,7 @@
 
 ## Prix (TTC)
 
-- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel 49 € par mois (490 € par an), Clinique 89 € par mois (890 € par an), 5 utilisateurs compris, puis 10 € par mois par groupe de 5. Démo sans compte : la vraie application, en formule Essentiel ou Clinique.
+- HarmoVet, gestion d'équipe pour clinique vétérinaire : Essentiel 49 € par mois (490 € par an), Clinique 89 € par mois (890 € par an), 5 utilisateurs compris, puis 10 € par mois (100 € par an) par groupe de 5. Démo sans compte : la vraie application, en formule Essentiel ou Clinique.
 - Assistant compte rendu pour vétérinaires : 29 € par mois (engagement de 6 mois) ou 249 € par an, par poste. Essai gratuit d'une heure. Plusieurs IA peuvent être connectées, même gratuites avec leurs limites (Gemini, Mistral, GitHub Copilot, OpenRouter), ou avec un abonnement (ChatGPT, Claude, Grok).
 - Outils sur mesure et sites web : sur devis, envoyé sous 48 heures ouvrées.
 

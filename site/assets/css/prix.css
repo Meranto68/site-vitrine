@@ -1,0 +1,147 @@
+/* Les abonnements (HarmoVet, assistant) et la page Tarifs : au mois ou à l'année, et tout ce que l'année fait gagner.
+   Une carte (.abo) porte la couleur de son activité ; le macaron et le bouton prennent la couleur inverse. */
+
+/* ---------- Au mois / à l'année ---------- */
+
+.bascule { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .4rem; border: 0; border-radius: 1.6rem; margin: 0; background: var(--surface-soft); }
+.bascule::before { content: ""; position: absolute; inset: .4rem 50% .4rem .4rem; border-radius: 1.25rem; background: var(--ink); transition: transform .28s var(--ease-out); }
+.bascule:has([value="an"]:checked)::before { transform: translateX(100%); }
+.bascule legend { position: absolute; }
+.bascule label { position: relative; cursor: pointer; }
+.bascule input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bascule label > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .7rem; min-height: 3.4rem; padding: .3rem .8rem; border-radius: 1.25rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; transition: color .2s ease; }
+.bascule input:checked + span { color: var(--paper); }
+.bascule input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bascule b { padding: .22rem .6rem .28rem; border-radius: .7rem; background: var(--plein); color: #fff; font-variant-numeric: tabular-nums; }
+
+/* ---------- La carte d'un abonnement ---------- */
+
+.abo { --encre: #fff; --macaron: #fff; --tranche: color-mix(in srgb, var(--plein) 70%, #000); position: relative; container: abo / inline-size; padding: clamp(1.3rem, 2vw, 1.7rem) clamp(1.5rem, 2.8vw, 2.2rem) clamp(1.5rem, 2.2vw, 1.9rem); border-radius: 28px; background: radial-gradient(34rem 20rem at 88% 0%, rgb(255 255 255 / 15%), transparent 72%), var(--plein); color: var(--encre); box-shadow: 0 .6rem 0 var(--tranche), 0 2.4rem 3rem -1.4rem rgb(8 14 36 / 45%); }
+.abo-blanc { --encre: #0A1A3F; --macaron: var(--plein); --tranche: #CCD6EA; background: #fff; box-shadow: inset 0 0 0 1px rgb(10 26 63 / 8%), 0 .6rem 0 var(--tranche), 0 2.4rem 3rem -1.4rem rgb(8 14 36 / 45%); }
+.abo h3 { padding-right: 6.6rem; font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.abo p { margin: 0; font-size: 1.12rem; line-height: 1.4; }
+
+/* Le prix, en très grand ; juste à côté, l'ancien prix barré, « TTC » et le rythme. */
+.prix { display: flex; flex-wrap: wrap; align-items: last baseline; gap: 0 .7rem; margin: 0; font-family: var(--font-display); font-size: clamp(3.6rem, 6.6vw, 5.6rem); font-weight: 800; line-height: .92; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.prix small { font-family: var(--font-body); font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: 0; }
+.prix s { display: block; margin-bottom: .15rem; font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; text-decoration-thickness: 2px; }
+/* La hauteur ne dépend pas du montant : les deux cartes restent alignées, et rien ne saute quand le prix change. */
+.abo .prix { --taille: clamp(3.5rem, 23cqi, 7.4rem); align-content: end; min-height: max(var(--taille), 5.2rem); margin: 1.25rem 0 .95rem; font-size: var(--taille); line-height: .92; }
+/* Quatre chiffres : un peu plus petit, pour que « TTC par an » reste à côté du montant. */
+.abo .prix-long { font-size: calc(var(--taille) * .84); }
+
+/* Ce que l'année fait gagner. Au mois, la même ligne propose de passer à l'année. */
+.abo .abo-gain { display: grid; margin: 0 0 .35rem; font-family: var(--font-display); font-size: clamp(1.32rem, 2vw, 1.62rem); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+.abo .abo-gain > * { grid-area: 1 / 1; font-size: inherit; line-height: inherit; }
+.abo-gain button { position: relative; justify-self: start; min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; cursor: pointer; }
+.abo-gain button::after { content: ""; position: absolute; inset: -.5rem -.6rem; }
+
+.abo .button { width: 100%; margin-top: 1.2rem; background: var(--encre); color: var(--plein); font-size: 1.12rem; }
+.abo-blanc .button { color: #fff; }
+.abo :focus-visible { outline-color: var(--encre); }
+
+@media (hover: hover) {
+  .abo .button:hover { background: color-mix(in srgb, var(--encre) 88%, var(--plein)); }
+}
+
+/* Le macaron : la remise, collée sur le coin de la carte. */
+.macaron { position: absolute; top: -1.9rem; right: clamp(.8rem, 1.6vw, 1.4rem); display: grid; place-content: center; width: 7.4rem; aspect-ratio: 1; color: var(--plein); text-align: center; transform: rotate(9deg); filter: drop-shadow(0 .3rem 0 color-mix(in srgb, var(--macaron) 72%, #1B2A55)) drop-shadow(0 .8rem .7rem rgb(8 14 36 / 26%)); transition: transform .42s cubic-bezier(.34, 1.56, .64, 1), opacity .14s ease; }
+.macaron::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--macaron); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50%204A11.5%2011.5%200%200%201%2070%208.6A11.5%2011.5%200%200%201%2086%2021.3A11.5%2011.5%200%200%201%2094.8%2039.8A11.5%2011.5%200%200%201%2094.8%2060.2A11.5%2011.5%200%200%201%2086%2078.7A11.5%2011.5%200%200%201%2070%2091.4A11.5%2011.5%200%200%201%2050%2096A11.5%2011.5%200%200%201%2030%2091.4A11.5%2011.5%200%200%201%2014%2078.7A11.5%2011.5%200%200%201%205.2%2060.2A11.5%2011.5%200%200%201%205.2%2039.8A11.5%2011.5%200%200%201%2014%2021.3A11.5%2011.5%200%200%201%2030%208.6A11.5%2011.5%200%200%201%2050%204Z'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.abo-blanc .macaron { color: #fff; }
+.abo .macaron { font-size: 1.02rem; font-weight: 700; line-height: 1.1; }
+.macaron b { display: block; font-family: var(--font-display); font-size: 2.05rem; font-weight: 800; line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
+
+/* Au mois : ni ancien prix, ni macaron. Leur place est gardée, rien ne bouge sous le doigt. */
+.abonnements:has([value="mois"]:checked) .macaron { opacity: 0; transform: rotate(-24deg) scale(.4); }
+.abonnements:has([value="mois"]:checked) :is(.prix s, .abo-gain > span) { visibility: hidden; }
+.abonnements:has([value="an"]:checked) .abo-gain button { visibility: hidden; }
+
+/* ---------- Combien : personnes ou postes ---------- */
+
+.combien { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.4rem; }
+.combien label { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; }
+.compteur { display: flex; align-items: center; gap: .8rem; }
+.compteur button { width: 52px; height: 52px; padding: 0; border: 2px solid currentcolor; border-radius: 50%; background: transparent; color: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.compteur button:disabled { opacity: .45; cursor: default; }
+.compteur input { width: 5.4rem; height: 52px; padding: 0 .3rem; border: 0; border-bottom: 2px solid currentcolor; border-radius: 0; background: transparent; color: inherit; font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; text-align: center; appearance: textfield; }
+.compteur input::-webkit-inner-spin-button { display: none; }
+
+@media (hover: hover) {
+  .compteur button:hover:not(:disabled) { background: color-mix(in srgb, currentcolor 14%, transparent); }
+}
+
+/* ---------- HarmoVet : deux formules côte à côte. Blanc pour Essentiel, corail pour ce que Clinique ajoute ; les modules sont des touches de la même couleur ---------- */
+
+.abos-harmovet { --plein: var(--corail); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 2.4rem clamp(1.4rem, 3vw, 2.4rem); }
+.abos-harmovet .grand { align-self: center; max-width: 12ch; margin: 0; }
+.abos-reglages { display: grid; gap: .8rem; margin: 0; }
+.abos-harmovet h4 { margin: 2.3rem 0 1rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+.modules { display: flex; flex-wrap: wrap; gap: 1.05rem .6rem; padding: 0; margin: 0; list-style: none; }
+.modules li { padding: .7rem 1.15rem .75rem; border-radius: 14px; background: #fff; color: #0A1A3F; font-family: var(--font-display); font-size: clamp(1.02rem, 1.3vw, 1.2rem); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; box-shadow: inset 0 0 0 1px rgb(10 26 63 / 8%), 0 .5rem 0 #CCD6EA, 0 1.1rem 1.2rem -.3rem rgb(10 26 63 / 26%); }
+.modules-plus li { background: var(--corail); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%), 0 .5rem 0 color-mix(in srgb, var(--corail) 68%, #000), 0 1.1rem 1.2rem -.3rem rgb(10 26 63 / 26%); }
+.abos-suite { margin-top: clamp(3rem, 5vw, 4.4rem); }
+
+/* ---------- Assistant : une licence par poste ---------- */
+
+.abo-assistant { --plein: var(--vert); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.abo-assistant .grand { max-width: 13ch; margin: 0; }
+.abo-assistant .abos-reglages { gap: 2.4rem; }
+.abo-texte { max-width: 30rem; margin: 1.2rem 0 1.6rem; color: var(--muted); font-size: 1.2rem; }
+.abo-hors { max-width: 30rem; margin: 1.6rem 0 0; color: var(--muted); }
+.abo .combien { margin-top: 1rem; }
+
+/* ---------- Écrans étroits ---------- */
+
+@container page (width <= 61.25rem) {
+  .abo-assistant { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container page (width <= 43.75rem) {
+  .abos-harmovet { grid-template-columns: minmax(0, 1fr); }
+  .abos-harmovet .grand { max-width: none; }
+  .abos-harmovet > div + div { margin-top: 1.2rem; }
+  .bascule label > span { font-size: 1.15rem; }
+}
+
+/* Texte très agrandi sur un petit écran : les deux choix l'un sous l'autre, compteur plus court. */
+@container page (width <= 19rem) {
+  .bascule { grid-template-columns: minmax(0, 1fr); }
+  .bascule::before { display: none; }
+  .bascule input:checked + span { background: var(--ink); }
+  .compteur { gap: .4rem; }
+  .compteur input { width: 3.4rem; }
+}
+
+/* Selon la largeur de la carte elle-même, et non de la page : deux cartes côte à côte sur une tablette sont aussi étroites que sur un téléphone. */
+@container abo (width <= 23rem) {
+  .abo .macaron { top: -1.7rem; width: 6.3rem; font-size: .92rem; }
+  .abo .macaron b { font-size: 1.72rem; }
+  .abo h3 { padding-right: 5.6rem; }
+  .abo .abo-gain { font-size: 1.22rem; }
+  .abo .prix small { font-size: 1.08rem; }
+  .abo .prix s { font-size: 1.4rem; }
+}
+
+@container abo (width <= 20rem) {
+  .abo .abo-gain { font-size: 1.15rem; }
+}
+
+@container abo (width <= 16rem) {
+  .abo .prix { --taille: 3rem; }
+}
+
+/* Plus la place pour le macaron à côté du nom : il passe dessous. */
+@container abo (width <= 13rem) {
+  .abo h3 { padding-right: 0; }
+  .abo .macaron { position: relative; top: auto; right: auto; margin-top: .9rem; }
+}
+
+/* ---------- Contraste renforcé ---------- */
+
+:root[data-contrast="high"] .abo { border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: none; }
+:root[data-contrast="high"] .abo .button { background: var(--action); color: var(--action-text); }
+:root[data-contrast="high"] .abo :focus-visible { outline-color: var(--focus); }
+:root[data-contrast="high"] .macaron { color: var(--paper); filter: none; }
+:root[data-contrast="high"] .macaron::before { background: var(--ink); }
+:root[data-contrast="high"] .bascule b { background: #000; color: #fff; }
+:root[data-contrast="high"] .modules li { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
