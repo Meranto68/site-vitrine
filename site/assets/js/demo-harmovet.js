@@ -1,4 +1,4 @@
-// Démo d'HarmoVet : une clinique imaginaire qu'on manipule dans la page (accueil, page HarmoVet, page démo).
+// Démo d'HarmoVet : une clinique imaginaire qu'on manipule dans la page (page HarmoVet, page démo).
 // Version simplifiée, sans compte et sans serveur : rien n'est enregistré ni envoyé, tout s'efface en quittant la page.
 // Posée dans chaque <div data-harmovet>. Elle signale ce que fait le visiteur par l'événement « harmovet:action » (page démo).
 (() => {
@@ -78,6 +78,7 @@
   const VUES = [["planning", "Planning"], ["conges", "Congés"], ["pharmacie", "Pharmacie"], ["procedures", "Procédures"], ["taches", "Mes tâches"]];
 
   const icone = (cle) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[cle]}</svg>`;
+  const de = (prenom) => (/^[AEIOUÉÈ]/.test(prenom) ? `d'${prenom}` : `de ${prenom}`);
   const personne = (id) => EQUIPE.find((p) => p.id === id);
   const heure = (v) => `${Math.floor(v)}h${v % 1 ? String(Math.round((v % 1) * 60)).padStart(2, "0") : ""}`;
   const duree = (v) => { const s = Math.abs(v); return `${heure(s)}`; };
@@ -250,7 +251,7 @@
       if (!etat.fiche) return "";
       const { qui, jour } = etat.fiche, p = personne(qui), c = planning(etat.semaine)[qui][jour];
       const poste = c.t === "travail" ? c.p : "", h = c.t === "travail" ? c.h : "";
-      return `<div class="hv-fiche${jour > 2 ? " hv-gauche" : ""}" role="dialog" aria-label="Modifier la journée de ${p.court}">
+      return `<div class="hv-fiche${jour > 2 ? " hv-gauche" : ""}" role="dialog" aria-label="Modifier la journée ${de(p.court)}">
         <div class="hv-fiche-tete"><strong>${p.nom}</strong><span>${jourLong(etat.semaine, jour)}</span>
           <button type="button" class="hv-x" data-k="fermer" data-a="fermer" aria-label="Fermer">×</button></div>
         <div role="group" aria-label="Poste" class="hv-choix">${Object.entries(POSTES).map(([k, v]) => `<button type="button" style="--p:${v.c}" data-k="poste-${k}" data-a="poste" data-v="${k}" aria-pressed="${k === poste}">${v.nom}</button>`).join("")}</div>
@@ -301,7 +302,7 @@
     const fermerFiche = () => { etat.fiche = null; afficher(retour); };
     function changer(maj) {
       const { qui, jour } = etat.fiche, plan = planning(etat.semaine)[qui], avant = plan[jour];
-      const base = avant.t === "travail" ? avant : { t: "travail", p: "accueil", h: "journee" };
+      const base = avant.t === "travail" ? avant : { t: "travail", p: personne(qui).role === "Vétérinaire" ? "consult" : "accueil", h: "journee" };
       plan[jour] = maj === "repos" ? { t: "repos" } : { ...base, t: "travail", ...maj };
       const p = personne(qui), e = total(etat.semaine, qui) - contratDe(etat.semaine, p);
       afficher();
@@ -336,7 +337,7 @@
         const d = etat.demandes.find((x) => x.n === Number(b.dataset.n));
         d.statut = "refuse";
         afficher("vue-conges");
-        dire(`Demande de ${personne(d.qui).court} refusée. Le planning ne change pas.`);
+        dire(`Demande ${de(personne(d.qui).court)} refusée. Le planning ne change pas.`);
       },
       filtre: (b) => { etat.filtre = Number(b.dataset.mois); afficher(); },
       retirer: (b) => {

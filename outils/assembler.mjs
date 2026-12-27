@@ -17,7 +17,7 @@ const URL_LOGO = `${URL_SITE}/assets/logos/icone-512.png`;
 const ID_ORGANISATION = `${URL_SITE}/#organisation`;
 // Image de partage par défaut (réseaux sociaux, messageries). Une page peut avoir la sienne : "image" et "imageAlt" dans son bloc meta.
 const IMAGE_DEFAUT = "assets/img/og-image.png";
-const IMAGE_DEFAUT_ALT = "Un ancien site à gauche, le même remis à neuf à droite : Votre site web, remis à neuf en une à deux semaines, Meranto Studio";
+const IMAGE_DEFAUT_ALT = "Qu'est-ce qui vous fait perdre du temps ? Les quatre activités de Meranto Studio : HarmoVet, assistant compte rendu, outil sur mesure, site web";
 
 /** Ajoute « ?v=empreinte » aux feuilles de style et scripts : après une mise à jour, les navigateurs
  *  rechargent les fichiers modifiés au lieu de garder l'ancienne version en cache (7 jours chez l'hébergeur). */
