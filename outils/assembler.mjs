@@ -9,9 +9,13 @@ import { fileURLToPath } from "node:url";
 const racine = join(dirname(fileURLToPath(import.meta.url)), "..");
 const URL_SITE = "https://meranto-studio.com";
 const lire = (chemin) => readFileSync(join(racine, chemin), "utf8");
+// <!--si-appli-->A<!--sinon-->B<!--fin--> : A quand l'application Meranto est branchée (adresse dans site/assets/js/config.js), B sinon.
+// Les pages légales disent ainsi toujours ce que le site fait vraiment.
+const appliBranchee = /ADRESSE_REELLE = "[^"]+"/.test(lire("site/assets/js/config.js"));
+const selonAppli = (html) => html.replace(/<!--si-appli-->([\s\S]*?)<!--sinon-->([\s\S]*?)<!--fin-->/g, (_, avec, sans) => (appliBranchee ? avec : sans));
 const gabarit = lire("src/gabarit.html");
 const entete = lire("src/partials/entete.html");
-const pied = lire("src/partials/pied.html");
+const pied = selonAppli(lire("src/partials/pied.html"));
 
 const URL_LOGO = `${URL_SITE}/assets/logos/icone-512.png`;
 const ID_ORGANISATION = `${URL_SITE}/#organisation`;
@@ -171,7 +175,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
   const modifie = derniereModification(`src/pages/${fichier}`);
   // {{maj}} dans une page : la date de sa dernière modification, écrite en toutes lettres.
   const dateLongue = new Date(`${modifie ?? new Date().toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const contenu = insecables(brut.slice(m[0].length).replaceAll("{{maj}}", dateLongue));
+  const contenu = insecables(selonAppli(brut.slice(m[0].length)).replaceAll("{{maj}}", dateLongue));
   // Lien de la page courante dans le menu : aria-current="page".
   const enteteActif = entete.replace(new RegExp(`data-nav="${meta.nav ?? "aucun"}"`, "g"), `data-nav="${meta.nav}" aria-current="page"`);
   const chemin = fichier === "index.html" ? "" : fichier;
@@ -193,6 +197,8 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
     .replace("{{contenu}}", contenu)
     .replace("{{styles}}", (meta.styles ?? []).map((f) => `<link rel="stylesheet" href="assets/css/${f}">`).join("\n  "))
     .replace("{{scripts}}", (meta.scripts ?? []).map((s) => `<script src="assets/js/${s}" defer></script>`).join("\n  "));
+  const vides = [...contenu.matchAll(/class="a-completer">([^<]+)</g)].map((v) => v[1]);
+  if (vides.length) console.warn(`À compléter avant publication, src/pages/${fichier} : ${vides.join(" ")}`);
   if (/\{\{[a-z]+\}\}/.test(html)) throw new Error(`${fichier} : variable du gabarit non remplacée`);
   writeFileSync(join(racine, "site", fichier), versionner(html));
   if (indexable) pages.push({ chemin, modifie, titre: meta.titre.replace(/ · Meranto Studio$/, ""), description: meta.description });

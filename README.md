@@ -51,6 +51,7 @@ Il envoie la demande à l'application Meranto (fonction `contactSite`) : un doss
 - Après le déploiement de l'application, renseigner son adresse dans `site/assets/js/config.js` (`ADRESSE_REELLE`).
 - Tant qu'elle est vide, le formulaire ouvre un e-mail prérempli vers contact@meranto-studio.com, avec un bouton « Copier le message » si aucune messagerie ne s'ouvre.
 - En local (`localhost`), il utilise les émulateurs de l'application.
+- Les pages légales et le pied de page suivent : dès que l'adresse est renseignée, `npm run construire` y remet les paragraphes sur l'application et la mesure d'audience (blocs `<!--si-appli-->…<!--sinon-->…<!--fin-->`). D'autres points sont alors à compléter.
 
 ## Référencement (Google et assistants IA)
 Fait automatiquement par `outils/assembler.mjs`, à chaque `npm run construire` : titre et description propres à chaque page, adresse canonique, image et titre de partage, plan du site, `robots.txt` (tous les robots admis, ceux des IA compris), `llms.txt` (résumé du site en texte simple ; Google n'en tient pas compte, d'autres outils peuvent le lire) et données structurées : organisation, fil d'Ariane, logiciels avec leurs prix, services, questions fréquentes.
@@ -62,7 +63,7 @@ Fait automatiquement par `outils/assembler.mjs`, à chaque `npm run construire` 
 À faire une fois le site en ligne (comptes à votre nom) : Google Search Console et Bing Webmaster Tools (y envoyer le plan du site), fiche d'établissement Google si vous y avez droit, et un témoignage signé de la Maison Bleue. Les avis et citations réels d'autres sites comptent plus que les réglages.
 
 ## Avant publication
-- Vérifier que les prix affichés sont bien ceux que vous voulez, et ajouter la mention de TVA qui correspond à votre situation.
+- Prix confirmés par Nicolas le 27 décembre 2026. Ajouter la mention de TVA qui correspond à votre situation.
 - Compléter les éléments surlignés « À COMPLÉTER » des pages Mentions légales et Confidentialité, puis les faire relire (À VALIDER PAR UN PROFESSIONNEL).
 - Faire relire la partie « Les règles de la profession » de la page vétérinaires (À VALIDER PAR UN PROFESSIONNEL). Elle résume les articles R. 242-35 et R. 242-72 du code rural, lus sur Légifrance le 21 décembre 2026 ; à revérifier si le code change.
 - Vérifier que l'accord écrit de la Clinique Maison Bleue est archivé (page Réalisation : captures du site, photos de l'équipe floutées).
