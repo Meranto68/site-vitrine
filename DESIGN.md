@@ -3,13 +3,24 @@
 Système visuel du site vitrine. Chaque page l'applique via les variables de `site/assets/css/tokens.css` : jamais de valeur en dur dans les pages.
 
 ## Direction
-- **Pour qui** : dirigeants de petites entreprises et de cliniques vétérinaires, peu techniciens, qui veulent un site à jour sans y passer de temps.
-- **Ce que le site doit faire** : rassurer (méthode claire, réalisation réelle) et mener à la demande de devis.
-- **Sensation** : un studio moderne et précis, pas une start-up tape-à-l'œil. Sérieux dans le texte, une seule audace visuelle : l'étoile 3D du logo, qui transforme un vieux site.
-- **Élément signature** : l'étoile du logo (3D à facettes, WebGL, sans bibliothèque) traverse la fenêtre de l'accueil et laisse derrière elle le site remis à neuf. On la fait glisser, ou on change de métier : elle repasse. C'est la promesse de l'agence, montrée plutôt que racontée. On la retrouve seule sur la page 404. Le dégradé du ruban sert de fil conducteur fin (frise des étapes de l'accueil, phases de la page Méthode). Il n'est jamais utilisé derrière du texte.
+- **Pour qui** : cliniques vétérinaires et petites entreprises, peu techniciennes, qui veulent régler un problème précis sans y passer de temps.
+- **Ce que le site doit faire** : montrer que Meranto Studio fait des logiciels, des outils sur mesure **et** des sites, puis envoyer chacun vers la bonne page. Donner les prix sans détour.
+- **Idée** : on part de la phrase que la personne dit déjà au travail (« Qui travaille mardi ? », « Le tableur a encore cassé. »), et on lui met le produit dans les mains. Pas de promesse générale, pas de carte d'arguments.
+- **Élément signature** : les **quatre portes** de l'accueil, bord à bord, en couleur pleine. Chaque porte montre un vrai morceau de ce qu'il y a derrière. Aucune activité ne passe avant les autres.
+- **Sur chaque page, une chose qu'on manipule** : la démo (HarmoVet), la consultation de Rose (assistant), l'étoile sur le tableur (sur mesure), l'étoile sur le vieux site (sites web), les calculateurs (tarifs). Le reste de la page est calme.
+
+### La couleur de chaque activité
+| Activité | Jeton | Clair | Sombre |
+|---|---|---|---|
+| HarmoVet | `--corail` | `#C5432B` | `#B23A24` |
+| Assistant compte rendu | `--vert` | `#0B6B5D` | `#0A5D51` |
+| Outil sur mesure | `--feuille` | `#FFFFFF` quadrillé | `#E9EEF7` quadrillé |
+| Sites web | `--cobalt` | `#2257E7` | `#1D4CCB` |
+
+Définies dans `atelier.css`. Elles servent à la porte de l'accueil, à l'en-tête de la page du logiciel et au total du calculateur, toujours en aplat, texte blanc dessus (≥ 4,5:1). Les autres éléments gardent les couleurs de Meranto ci-dessous.
 
 ## Couleurs
-Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC`, étoile `#EEF2F8`.
+Couleurs communes, tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC`, étoile `#EEF2F8`.
 
 | Jeton | Sombre (défaut) | Clair | Rôle |
 |---|---|---|---|
@@ -31,7 +42,7 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 ## Typographie
 - **Titres** : Bricolage Grotesque (variable 200–800), graisse 700, interlettrage serré. Caractère éditorial, sans rien de « par défaut ».
 - **Texte** : Figtree (variable 300–900), 400 / 600, proche des formes rondes du mot « Studio » du logo.
-- Échelle (rem) : 0,875 · 1 · 1,0625 (texte) · 1,25 · 1,5 · 2 · 3 · titre d'accueil `clamp(2.7rem, 4.7vw, 4.2rem)`.
+- Échelle (rem) : 0,875 · 1 · 1,0625 (texte) · 1,25 · 1,5 · 2 · 3 · titre d'accueil `clamp(2.7rem, 5vw, 4.5rem)`, titres de produit jusqu'à 6,4rem.
 - Lignes de 60 à 70 caractères ; titres en casse de phrase, sans capitales décoratives ni mot isolé en couleur.
 
 ## Espacements et formes
@@ -42,23 +53,27 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 
 ## Composants
 - Boutons : principal (plein), secondaire (contour), discret (lien souligné). Survol, focus visible 3 px, désactivé. Pas de flèche ajoutée au texte.
-- Frise des étapes (accueil) et phases (Méthode) : vraies séquences, donc numérotées ; reliées par le fil dégradé, mêmes pastilles numérotées.
-- Cartes des formules (accueil et Offres) : un seul composant. La pile de feuilles en 3D (CSS) donne le nombre de pages d'un coup d'œil : 5 feuilles pour la A, 10 pour la B ; la feuille du dessus est une page de site en miniature. Au survol, la pile s'évase.
+- Phases (Méthode) : vraie séquence, donc numérotée ; reliée par le fil dégradé.
+- Cartes des formules (Sites web). La pile de feuilles en 3D (CSS) donne le nombre de pages d'un coup d'œil : 5 feuilles pour la A, 10 pour la B ; la feuille du dessus est une page de site en miniature. Au survol, la pile s'évase.
 - Tableau des formules : sur téléphone, chaque ligne devient une fiche (A et B côte à côte), sans défilement horizontal.
 - Coches des listes : une seule pastille (`--coche`), déclinée pour chaque thème.
 - Questions fréquentes : sommaire des thèmes à côté des questions (en pastilles sur téléphone).
 - Scène 3D d'appareils (ordinateur + téléphone, qui ne se chevauchent pas) : CSS 3D, caméra et léger reflet sur les écrans, s'incline au survol, l'écran défile avec la page ; bascule Avant / Après en fondu (l'ancien site n'est chargé qu'au premier clic).
 - Comparateur avant / après : poignée à glisser (réglette au clavier), défilement de haut en bas dans l'écran ; en mode téléphone, un vrai cadre de téléphone.
-- Fenêtre avant / après de l'accueil (`mue.css`, `mue.js`) : quatre petits sites imaginés, dessinés en HTML et SVG (aucune image à charger). Les anciens reprennent les vrais défauts d'époque (compteur, menus gris, « Non sécurisé ») ; chaque nouveau a sa propre identité, jamais les couleurs de Meranto.
+- Fenêtre avant / après des pages Sites web et Sur mesure (`mue.css`, `mue.js`) : quatre petits sites imaginés, dessinés en HTML et SVG (aucune image à charger). Les anciens reprennent les vrais défauts d'époque (compteur, menus gris, « Non sécurisé ») ; chaque nouveau a sa propre identité, jamais les couleurs de Meranto.
 - Six besoins de la Réalisation (`realisation.css`) : texte, image avant, image maintenant. Le nouveau est un peu plus grand, cadré de turquoise. Les autres changements restent dans un tableau : Sujet · Avant · Maintenant.
 - Test (`test.css`, `test.js`) : la pile de feuilles des formules devient un bilan, une feuille par question ; elle se teinte de turquoise (bien) ou se décale en ambre (à revoir). Le compte est toujours écrit en toutes lettres à côté.
 - Page vétérinaires (`veterinaire.css`) : de vraies captures sur un téléphone incliné, trois repères reliés par un trait ; soleil le mardi matin, lune le dimanche soir.
 - Estimation des dates (`methode.css`) : une barre proportionnelle aux jours, mêmes couleurs que les repères « Vous » et « Nous ».
 
-- Pages logiciels (`logiciels.css`) : cartes produit (le produit mis en avant prend le fil du logo, comme la formule B), grilles de tarifs, lignes « en plus », exemple de calcul, encart démo ou essai. Le corail d'HarmoVet reste dans son logo : les pages gardent les couleurs de Meranto.
+- Affiche des prix (`.affiche`) : une ligne par prix, comme un tarif au mur. Pas de cartes de tarif.
+- Calculateur (`.calcul`) : à gauche les questions, à droite le total dans la couleur du logiciel, avec le détail ligne par ligne. Pour HarmoVet, l'équipe est dessinée par groupes de cinq : on voit d'où vient chaque tranche de 10 €.
+- Démo HarmoVet (`demo-harmovet.css`) : garde ses propres couleurs (corail, encre, sable) quel que soit le thème du site, comme l'appli chez une clinique. Tableau de la semaine si la place suffit, sinon un jour à la fois.
+- Consultation (`consultation.css`) : les paroles à gauche, la fiche à droite ; toucher une phrase montre où elle arrive. Une parole écartée est barrée, avec la raison en toutes lettres.
+- Tableur (`tableur.css`) : les vrais défauts d'un fichier fatigué (« NE PAS TOUCHER », #REF!). L'outil « après » n'a jamais les couleurs de Meranto.
 
 ## Mouvement
-- Un seul moment orchestré : l'étoile traverse la fenêtre de l'accueil (1,9 s, une seule fois, quand la fenêtre est visible).
+- Un seul moment orchestré : l'étoile traverse la fenêtre (Sites web, Sur mesure) ou la fiche de Rose se remplit (assistant), une fois par page (étoile : 1,9 s, une seule fois, quand la fenêtre est visible).
 - D'une page à l'autre : fondu court, l'en-tête reste en place (navigateurs récents).
 - Le fil des phases (Méthode) se dessine au défilement, là où le navigateur le permet ; sinon il est simplement affiché.
 - Le reste ne bouge qu'en réponse au visiteur (survol, défilement, clic), en `ease-out`, 150 à 250 ms.
@@ -66,5 +81,5 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 
 ## Images
 - Captures réelles de réalisations, publiées avec l'accord du client, visages flous.
-- Images de partage (1200 × 630) : `og-image.png` par défaut, `og-realisation.png` pour la page Réalisation ; mêmes couleurs et polices que le site.
+- Images de partage (1200 × 630) : `og-image.png` par défaut (modèle : `outils/image-partage.html`), `og-sites.png` pour la page Sites web, `og-realisation.png` pour la page Réalisation ; mêmes couleurs et polices que le site.
 - Icônes : trait 1,8 px, coins arrondis, même jeu partout. Pas d'émoji.
