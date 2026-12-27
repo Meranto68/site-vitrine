@@ -129,7 +129,7 @@
   left: 0;
   width: 10.6rem;
   aspect-ratio: 1;
-  transform: translate(calc(clamp(4cqw, var(--place), 96cqw) - 50%), -50%);
+  transform: translate(calc(clamp(max(4cqw, 1.4rem), var(--place), min(96cqw, 100cqw - 3.4rem)) - 50%), -50%); /* toujours entière dans la page */
   cursor: grab;
   touch-action: pan-y;
   filter: drop-shadow(0 8px 14px rgb(7 20 48 / 42%));

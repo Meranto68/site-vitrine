@@ -237,7 +237,7 @@
   function ranger(debout) {
     dessous = debout;
     for (const cle of [...etiquettes.keys()]) if (!CAPTURES[cle]) etiquettes.delete(cle); // celles de l'autre format d'écran
-    rangements = SUITE.map((s) => { const d = s.faire(debout); completer(d.blocs); return { ...d, arret: s.arret }; });
+    rangements = SUITE.map((s) => { const d = s.faire(debout); completer(d.blocs); return { ...d, arret: s.arret, etoileLibre: d.etoile }; });
     for (let k = 1; k < rangements.length; k++) {
       const a = rangements[k - 1], b = rangements[k];
       b.blocs = attribuer(a.blocs, b.blocs, [a.l, a.h], [b.l, b.h]);
@@ -590,6 +590,16 @@
     return { ou: [s[0], s[1] + arc * .3 + Math.sin(temps * .9) * .06, s[2] + arc * 2, s[3] * mel(.3, 1, ae) * (ae > 0 ? 1 : 0)], tour: produitQ(tourner(.1, 0, 0), tourner(0, angle, 0)), k, f, force: [0, 1].map((n) => mel((A.ombre ?? OMBRE_MUR)[n], (B.ombre ?? OMBRE_MUR)[n], f) * (n ? 1 : 1 - .6 * Math.sin(f * Math.PI))) }; // en plein vol, les ombres s'adoucissent
   }
 
+  /** Fenêtre basse : l'étoile descend juste assez pour ne pas passer sous l'en-tête. */
+  function sousEntete([x, y, z, t], c) {
+    const r = rotation(c.rx, c.ry, c.rz);
+    for (let tour = 0; tour < 3; tour++) {
+      const p = appliquer(r, x, y + t * 1.08, z), w = c.dist - p[2], trop = p[1] * FOCALE / w + c.sy - (1 - 24 / vue.h);
+      if (trop > 0) y -= trop * w / FOCALE / r[1][1];
+    }
+    return [x, y, z, t];
+  }
+
   /** Mélange des deux cadrages, plus un léger suivi de la souris. */
   function camera(k, f) {
     const a = vue.cadres[k], b = vue.cadres[k + 1], t = doux((f - .06) / .88), c = {};
@@ -699,6 +709,7 @@
       return { x, y: vue.h * .1, l: vue.l - x - Math.max(m, vue.l * .035), h: vue.h * .83 };
     });
     vue.cadres = rangements.map((d) => cadrer(d, libres[d.arret]));
+    rangements.forEach((d, i) => { d.etoile = sousEntete(d.etoileLibre, vue.cadres[i]); });
     // À quel moment du défilement passe-t-on d'un rangement au suivant ?
     const haut = parseFloat(getComputedStyle(scene).top) || 0;
     const debuts = arrets.map((a) => a.getBoundingClientRect().top + window.scrollY - haut);
@@ -734,17 +745,15 @@
   }
 
   // Défilement saccadé : la netteté baisse d'un cran, puis d'un autre. Si rien n'y fait (écran limité à 30 images par seconde), elle revient.
-  const rythme = { n: 0, somme: 0, depart: 0, fini: false };
+  const rythme = { durees: [], depart: 0, fini: false };
   function rythmer(duree) {
-    if (rythme.fini) return;
-    rythme.somme += Math.min(duree, 250);
-    if (++rythme.n < 24) return;
-    const moyenne = rythme.somme / rythme.n, suivante = etat.echelle * .8;
-    rythme.n = rythme.somme = 0;
-    if (moyenne < 22) return;
-    if (etat.echelle === 1) rythme.depart = moyenne;
+    if (rythme.fini || rythme.durees.push(duree) < 24) return;
+    const mediane = rythme.durees.sort((a, b) => a - b)[12], suivante = etat.echelle * .8; // la médiane : un à-coup isolé ne compte pas
+    rythme.durees = [];
+    if (mediane < 22) return;
+    if (etat.echelle === 1) rythme.depart = mediane;
     if (suivante * Math.min(window.devicePixelRatio || 1, 1.75) >= .8) etat.echelle = suivante;
-    else { rythme.fini = true; if (moyenne < 45 && moyenne > rythme.depart * .85) etat.echelle = 1; }
+    else { rythme.fini = true; if (mediane < 45 && mediane > rythme.depart * .85) etat.echelle = 1; }
     dimensionner();
   }
 

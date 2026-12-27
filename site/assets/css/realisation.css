@@ -1,7 +1,7 @@
 /* Page Réalisation (et vétérinaires) : le comparateur, puis six détails, un à la fois. */
 
 .realisation-tete { overflow: clip; }
-.realisation-tete .tete-grille { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+.realisation-tete .tete-grille { align-items: center; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
 
 .comparer-grille { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); }
 .comparer-texte { position: sticky; top: 7rem; }
@@ -161,7 +161,7 @@
   padding: .75cqw;
   border-radius: 3.4cqw;
   background: linear-gradient(160deg, #2A3552, #0B1222 55%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%), var(--shadow);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%), 0 3.4cqw 2.6cqw -2.6cqw rgb(1 6 20 / 60%); /* seulement dessous : plus large, elle serait coupée net par l'ordinateur */
   transform: translateZ(3cqw) rotateY(-6deg);
 }
 

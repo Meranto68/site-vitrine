@@ -142,6 +142,10 @@
 .regle-article { display: block; margin-top: .15rem; color: var(--muted); font-size: .9rem; }
 .regles-source { max-width: 48rem; margin-top: 1.4rem; }
 
+@media (height <= 50rem) {
+  .vet-tete { align-items: start; padding-top: 2.6rem; }
+}
+
 @container page (width <= 70rem) {
   .vet-tete { grid-template-columns: 1fr; }
   .vet-demo { max-width: 40rem; }

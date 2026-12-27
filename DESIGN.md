@@ -47,13 +47,14 @@ Tirées du logo : ruban bleu `#2460EA` → cyan `#3FC3F2` → turquoise `#1FE0BC
 ## Espacements et formes
 - Beaucoup d'air : sections `clamp(4.5rem, 9vw, 8rem)`. Largeur de contenu : 76rem.
 - Les mises en page changent selon la place réelle **en rem** (`@container page` sur `body`, `@container entete` sur l'en-tête) : un texte agrandi à 200 % passe à la version étroite au lieu de déborder. Ne pas ajouter de `@media (width …)`.
+- Fenêtre basse (`@media (height <= 50rem)`, l'ordinateur portable courant) : titres un peu plus petits, mots alignés en haut. Le bouton principal d'une page se voit sans défiler dans une fenêtre de 1265 × 585.
 - Le relief : une carte importante (28 px de rayon) est posée sur une tranche plus sombre de 0,6rem, avec une ombre large et douce. Les modules d'HarmoVet sont des touches de 14 px ; hors formule, elles s'enfoncent.
 - Listes et questions : traits pleins de 2 px à l'encre, sans cadre.
 
 ## La scène de l'accueil (`scene3d.js`, `accueil.css`)
 - 44 blocs, sept rangements : vrac, planning (seul le mardi est écrit), onde et fiche, tableur cassé, outil, site (carreaux d'une vraie capture ; l'ordinateur et le téléphone ne se chevauchent jamais), clavier.
 - Le défilement commande : rien ne se range tout seul. Au repos, de petits mouvements (le tas flotte, la voix ondule, le clavier tape « bonjour ») et l'étoile qui tourne.
-- La scène est un décor (`aria-hidden`) : tout ce qui compte est écrit à côté. Elle tourne à 30 images par seconde au repos, s'arrête hors écran, baisse sa netteté sur une machine lente.
+- La scène est un décor (`aria-hidden`) : tout ce qui compte est écrit à côté. Elle tourne à 30 images par seconde au repos, s'arrête hors écran, baisse sa netteté si le défilement saccade (et la reprend si cela n'aide pas). Objectif : moins de 7 ms par image sur une carte graphique de portable (Intel UHD 620).
 - Le logo n'est jamais mis en 3D ; seule l'étoile l'est.
 - Texte à gauche et blocs à droite ; sur écran étroit, blocs en haut et mots en bas ; dernier écran, clavier sur toute la largeur.
 

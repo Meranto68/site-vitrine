@@ -47,6 +47,10 @@
 .tete-demo p { margin: 0 0 .4rem; }
 .demo-accroche { background: linear-gradient(var(--corail) 0 22rem, transparent 22rem); scroll-margin-top: 0; }
 
+@media (height <= 50rem) {
+  .tete-demo { padding-block: 1.8rem 1.6rem; }
+}
+
 @container page (width <= 61.25rem) {
   .tete-demo { grid-template-columns: minmax(0, 1fr); }
 }
