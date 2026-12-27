@@ -108,6 +108,9 @@ function donneesStructurees(meta, contenu, chemin) {
   return blocs.map((b) => `<script type="application/ld+json">${JSON.stringify(b).replace(/</g, "\\u003c")}</script>`).join("\n  ");
 }
 
+/** Espaces insécables du français (avant : ; ? ! » € % et après «), dans le texte seulement, jamais dans les balises ni les scripts. */
+const insecables = (html) => html.replace(/>[^<]+/g, (t) => t.replace(/ ([:;?!»€%])/g, "\u00a0$1").replace(/« /g, "«\u00a0"));
+
 const pages = [];
 for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.endsWith(".html")).sort()) {
   const brut = lire(`src/pages/${fichier}`);
@@ -115,7 +118,7 @@ for (const fichier of readdirSync(join(racine, "src/pages")).filter((f) => f.end
   if (!m) throw new Error(`${fichier} : bloc <!--meta {...} --> absent`);
   const meta = JSON.parse(m[1]);
   for (const cle of ["titre", "description"]) if (!meta[cle]) throw new Error(`${fichier} : « ${cle} » manquant`);
-  const contenu = brut.slice(m[0].length);
+  const contenu = insecables(brut.slice(m[0].length));
   // Lien de la page courante dans le menu : aria-current="page".
   const enteteActif = entete.replace(new RegExp(`data-nav="${meta.nav ?? "aucun"}"`, "g"), `data-nav="${meta.nav}" aria-current="page"`);
   const chemin = fichier === "index.html" ? "" : fichier;

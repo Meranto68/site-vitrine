@@ -27,12 +27,12 @@
 
 .cs-paroles .veto button { border-color: transparent; border-radius: 16px 4px 16px 16px; background: rgb(0 24 20 / 42%); }
 .cs-paroles button:hover { background: rgb(255 255 255 / 16%); }
-.cs-paroles button span { display: block; font-size: .86rem; font-weight: 700; opacity: .85; }
+.cs-paroles button span { display: block; }
+.cs-paroles button span:first-child { font-size: .86rem; font-weight: 700; opacity: .85; }
 .cs-paroles .choisie button { border-color: #fff; background: #fff; color: #0A3B33; }
 .cs-paroles small { display: block; padding: .2rem .95rem 0; font-size: .95rem; font-weight: 600; }
-.cs-paroles .ecarte button { text-decoration: line-through; text-decoration-color: rgb(255 255 255 / 75%); }
-.cs-paroles .ecarte button span { text-decoration: none; display: inline-block; }
-.cs-paroles .ecarte.choisie button { text-decoration-color: #B3261E; }
+.cs-paroles .ecarte .dit { text-decoration: line-through; text-decoration-color: rgb(255 255 255 / 75%); }
+.cs-paroles .ecarte.choisie .dit { text-decoration-color: #B3261E; }
 
 .cs-fiche { position: sticky; top: 6rem; border-radius: 8px; background: #fff; color: #17211F; box-shadow: 0 30px 60px -28px rgb(0 20 16 / 80%); color-scheme: light; }
 .cs-champ { padding: 1.1rem 1.4rem; border-bottom: 1px solid #D5DCDA; }
@@ -72,8 +72,8 @@
 .cs .cachee { visibility: hidden; opacity: 0; transform: translateY(8px); }
 [data-etat="ecoute"] .cs-paroles small,
 [data-etat="redaction"] .cs-paroles small { visibility: hidden; }
-[data-etat="ecoute"] .ecarte button,
-[data-etat="redaction"] .ecarte button { text-decoration: none; }
+[data-etat="ecoute"] .ecarte .dit,
+[data-etat="redaction"] .ecarte .dit { text-decoration: none; }
 .cs-note { max-width: 46rem; margin: 1.8rem 0 0; font-size: .97rem; }
 
 @container page (width <= 61.25rem) {

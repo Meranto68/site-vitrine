@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css?v=c610e09b">
   <link rel="stylesheet" href="assets/css/styles.css?v=d7bf6e32">
   <link rel="stylesheet" href="assets/css/atelier.css?v=93980607">
-  <link rel="stylesheet" href="assets/css/consultation.css?v=895368c4">
+  <link rel="stylesheet" href="assets/css/consultation.css?v=441ad663">
   <link rel="stylesheet" href="assets/css/produits.css?v=bcd0da29">
   <script src="assets/js/preferences.js?v=f157ef80"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Assistant de compte rendu de consultation pour vétérinaires","description":"Il écoute la consultation, rédige l'anamnèse et l'examen clinique, et remplit la fiche dans VetoPartner. 29 € TTC par mois et par poste, essai gratuit d'une heure.","url":"https://meranto-studio.com/assistant-compte-rendu.html","areaServed":{"@type":"Country","name":"France"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://meranto-studio.com/contact.html"},"provider":{"@type":"Organization","@id":"https://meranto-studio.com/#organisation","name":"Meranto Studio","url":"https://meranto-studio.com/"}}</script>
@@ -114,39 +114,39 @@
         </div>
         <div class="cs-grille">
           <ol class="cs-paroles" aria-label="Ce qui est dit pendant la consultation">
-            <li class="proprio"><button type="button" data-vers="a1 a2" aria-pressed="false"><span>Propriétaire</span>Rose vomit depuis hier soir, quatre fois. Elle a peut-être mangé quelque chose dans la poubelle.</button></li>
-            <li class="proprio ecarte"><button type="button" data-vers="" aria-pressed="false"><span>Propriétaire</span>Elle pèse quinze kilos, je crois.</button><small>Écarté : un poids supposé. Seule la pesée compte.</small></li>
-            <li class="proprio ecarte"><button type="button" data-vers="" aria-pressed="false"><span>Propriétaire</span>C'est une gastro, non ?</button><small>Écarté : l'idée du propriétaire n'est pas un diagnostic.</small></li>
-            <li class="proprio ecarte"><button type="button" data-vers="" aria-pressed="false"><span>Propriétaire</span>Si besoin, mon numéro, c'est le 06…</button><small>Retiré avant l'envoi à l'IA, comme les noms.</small></li>
-            <li class="veto"><button type="button" data-vers="c1" aria-pressed="false"><span>Vétérinaire</span>Sur la balance : treize virgule huit kilos.</button></li>
-            <li class="veto"><button type="button" data-vers="c2" aria-pressed="false"><span>Vétérinaire</span>Température trente-neuf deux.</button><small>Voix incertaine : gardé, mais signalé.</small></li>
-            <li class="veto"><button type="button" data-vers="c3 c4" aria-pressed="false"><span>Vétérinaire</span>Muqueuses rose pâle. Abdomen souple, un peu sensible en région crâniale, pas de masse palpée.</button><small>« Rose », ici, ce n'est pas le nom de la chienne.</small></li>
-            <li class="veto"><button type="button" data-vers="c5" aria-pressed="false"><span>Vétérinaire</span>Je propose une prise de sang.</button></li>
-            <li class="proprio"><button type="button" data-vers="c5" aria-pressed="false"><span>Propriétaire</span>On préfère attendre.</button></li>
-            <li class="veto"><button type="button" data-vers="c6" aria-pressed="false"><span>Vétérinaire</span>Une injection de maropitant, deux milligrammes par kilo, non pardon, un milligramme par kilo, en sous-cutanée.</button><small>Il s'est repris : la dernière dose compte.</small></li>
-            <li class="veto"><button type="button" data-vers="c7 c8" aria-pressed="false"><span>Vétérinaire</span>Diète de douze heures, puis alimentation digestive en petites quantités. Si elle revomit ou si elle est abattue, revenez.</button></li>
+            <li class="proprio"><button type="button" data-vers="a1 a2" aria-pressed="false"><span>Propriétaire</span><span class="dit">Rose vomit depuis hier soir, quatre fois. Elle a peut-être mangé quelque chose dans la poubelle.</span></button></li>
+            <li class="proprio ecarte"><button type="button" data-vers="" aria-pressed="false"><span>Propriétaire</span><span class="dit">Elle pèse quinze kilos, je crois.</span></button><small>Écarté : un poids supposé. Seule la pesée compte.</small></li>
+            <li class="proprio ecarte"><button type="button" data-vers="" aria-pressed="false"><span>Propriétaire</span><span class="dit">C'est une gastro, non ?</span></button><small>Écarté : l'idée du propriétaire n'est pas un diagnostic.</small></li>
+            <li class="proprio ecarte"><button type="button" data-vers="" aria-pressed="false"><span>Propriétaire</span><span class="dit">Si besoin, mon numéro, c'est le 06…</span></button><small>Retiré avant l'envoi à l'IA, comme les noms.</small></li>
+            <li class="veto"><button type="button" data-vers="c1" aria-pressed="false"><span>Vétérinaire</span><span class="dit">Sur la balance : treize virgule huit kilos.</span></button></li>
+            <li class="veto"><button type="button" data-vers="c2" aria-pressed="false"><span>Vétérinaire</span><span class="dit">Température trente-neuf deux.</span></button><small>Voix incertaine : gardé, mais signalé.</small></li>
+            <li class="veto"><button type="button" data-vers="c3 c4" aria-pressed="false"><span>Vétérinaire</span><span class="dit">Muqueuses rose pâle. Abdomen souple, un peu sensible en région crâniale, pas de masse palpée.</span></button><small>« Rose », ici, ce n'est pas le nom de la chienne.</small></li>
+            <li class="veto"><button type="button" data-vers="c5" aria-pressed="false"><span>Vétérinaire</span><span class="dit">Je propose une prise de sang.</span></button></li>
+            <li class="proprio"><button type="button" data-vers="c5" aria-pressed="false"><span>Propriétaire</span><span class="dit">On préfère attendre.</span></button></li>
+            <li class="veto"><button type="button" data-vers="c6" aria-pressed="false"><span>Vétérinaire</span><span class="dit">Une injection de maropitant, deux milligrammes par kilo, non pardon, un milligramme par kilo, en sous-cutanée.</span></button><small>Il s'est repris : la dernière dose compte.</small></li>
+            <li class="veto"><button type="button" data-vers="c7 c8" aria-pressed="false"><span>Vétérinaire</span><span class="dit">Diète de douze heures, puis alimentation digestive en petites quantités. Si elle revomit ou si elle est abattue, revenez.</span></button></li>
           </ol>
           <div class="cs-fiche" aria-label="La fiche remplie par l'assistant" role="group">
             <div class="cs-champ"><strong>Anamnèse</strong><p data-l="a1">Vomit depuis hier soir, 4 fois</p><p data-l="a2">A peut-être mangé quelque chose dans la poubelle (rapporté par le propriétaire)</p></div>
             <div class="cs-champ"><strong>Clinique</strong><p data-l="c1">Poids 13,8 kg <mark>à vérifier</mark></p><p data-l="c2">T 39,2 °C <mark>à vérifier</mark></p><p data-l="c3">Muqueuses rose pâle</p><p data-l="c4">Abdomen souple, un peu sensible en région crâniale, pas de masse palpée</p><p data-l="c5">Prise de sang proposée, refusée par le propriétaire (attendre)</p><p data-l="c6">Maropitant 1 mg/kg en sous-cutanée <mark>à vérifier</mark></p><p data-l="c7">Diète de 12 heures puis alimentation digestive en petites quantités</p><p data-l="c8">Revenir si vomissements ou abattement</p></div>
             <div class="cs-barre" hidden>
               <span class="cs-voyant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <p role="status"><strong data-titre>Rose : fiche remplie</strong><span data-detail>3 points à vérifier avant de valider</span></p>
+              <p role="status"><strong data-titre>Rose : fiche remplie</strong><span data-detail>3 points à vérifier avant de valider</span></p>
               <button type="button">Rejouer</button>
             </div>
           </div>
         </div>
-        <p class="cs-note">Dialogue écrit pour nos essais, compte rendu attendu de l'assistant. Votre relecture reste indispensable : il aide, il ne valide pas à votre place.</p>
+        <p class="cs-note">Dialogue écrit pour nos essais, compte rendu attendu de l'assistant. Votre relecture reste indispensable : il aide, il ne valide pas à votre place.</p>
       </div>
     </section>
 
     <section class="section container" aria-labelledby="regleTitre">
-      <h2 id="regleTitre" class="titre-large">Rien d'inventé, rien d'oublié : il se relit avant vous</h2>
+      <h2 id="regleTitre" class="titre-large">Rien d'inventé, rien d'oublié : il se relit avant vous</h2>
       <ul class="regles">
-        <li><strong>Un mot que personne n'a dit ?</strong><p>Un médicament, une dose, un examen ou un « normal » absent de la conversation est renvoyé pour correction. Ce qui reste vous est montré.</p></li>
-        <li><strong>Un mot dit, mais oublié ?</strong><p>Un poids, une dose ou un acte prononcé et absent du texte est redemandé, puis signalé.</p></li>
-        <li><strong>Un nom de médicament écorché ?</strong><p>« Ronaxant » devient Ronaxan. Il compare ce qu'il entend à la liste officielle des médicaments vétérinaires autorisés en France.</p></li>
-        <li><strong>Qui parle ?</strong><p>Vous lisez un court texte une fois. Ensuite, seules vos paroles vont dans « Clinique ». Celles du propriétaire servent au motif et à l'histoire.</p></li>
+        <li><strong>Un mot que personne n'a dit ?</strong><p>Un médicament, une dose, un examen ou un « normal » absent de la conversation est renvoyé pour correction. Ce qui reste vous est montré.</p></li>
+        <li><strong>Un mot dit, mais oublié ?</strong><p>Un poids, une dose ou un acte prononcé et absent du texte est redemandé, puis signalé.</p></li>
+        <li><strong>Un nom de médicament écorché ?</strong><p>« Ronaxant » devient Ronaxan. Il compare ce qu'il entend à la liste officielle des médicaments vétérinaires autorisés en France.</p></li>
+        <li><strong>Qui parle ?</strong><p>Vous lisez un court texte une fois. Ensuite, seules vos paroles vont dans « Clinique ». Celles du propriétaire servent au motif et à l'histoire.</p></li>
       </ul>
     </section>
 
@@ -156,12 +156,12 @@
           <h2 id="pratiqueTitre">Ce qu'il vous faut</h2>
         </header>
         <ul class="options">
-          <li><strong>Sur quel ordinateur ?</strong><span>Un PC sous Windows 10 ou 11. L'installation se fait en quelques clics, sans droits d'administrateur.</span></li>
-          <li><strong>Quel logiciel vétérinaire ?</strong><span>VetoPartner : la fiche est remplie toute seule. Avec un autre logiciel, l'assistant vous guide pour coller le texte au bon endroit.</span></li>
-          <li><strong>Quelle IA ?</strong><span>Celle que vous utilisez déjà, avec votre propre compte : ChatGPT, Claude, Gemini, Mistral, Copilot, Grok, ou une IA installée sur le PC. Le compte d'IA n'est pas compris dans le prix.</span></li>
-          <li><strong>Quel micro ?</strong><span>Celui du PC, un micro-cravate, ou votre téléphone : vous scannez un QR code, rien à installer. Le son passe par le Wi-Fi de la clinique, pas par Internet.</span></li>
-          <li><strong>Et les noms des clients ?</strong><span>La transcription se fait sur le PC. Les noms, numéros, téléphones et prix connus sont retirés avant l'envoi à l'IA.</span></li>
-          <li><strong>Sans Internet ?</strong><span>L'écoute et la transcription continuent. La rédaction attend le retour de la connexion, sauf avec une IA installée sur le PC.</span></li>
+          <li><strong>Sur quel ordinateur ?</strong><span>Un PC sous Windows 10 ou 11. L'installation se fait en quelques clics, sans droits d'administrateur.</span></li>
+          <li><strong>Quel logiciel vétérinaire ?</strong><span>VetoPartner : la fiche est remplie toute seule. Avec un autre logiciel, l'assistant vous guide pour coller le texte au bon endroit.</span></li>
+          <li><strong>Quelle IA ?</strong><span>Celle que vous utilisez déjà, avec votre propre compte : ChatGPT, Claude, Gemini, Mistral, Copilot, Grok, ou une IA installée sur le PC. Le compte d'IA n'est pas compris dans le prix.</span></li>
+          <li><strong>Quel micro ?</strong><span>Celui du PC, un micro-cravate, ou votre téléphone : vous scannez un QR code, rien à installer. Le son passe par le Wi-Fi de la clinique, pas par Internet.</span></li>
+          <li><strong>Et les noms des clients ?</strong><span>La transcription se fait sur le PC. Les noms, numéros, téléphones et prix connus sont retirés avant l'envoi à l'IA.</span></li>
+          <li><strong>Sans Internet ?</strong><span>L'écoute et la transcription continuent. La rédaction attend le retour de la connexion, sauf avec une IA installée sur le PC.</span></li>
         </ul>
       </div>
     </section>
@@ -174,7 +174,7 @@
         <form class="calcul" data-calcul="assistant">
           <div class="calcul-choix">
             <div>
-              <label class="calcul-question" for="nbPostes">Combien de postes ?</label>
+              <label class="calcul-question" for="nbPostes">Combien de postes ?</label>
               <div class="compteur">
                 <button type="button" data-pas="-1" aria-label="Un poste de moins">−</button>
                 <input id="nbPostes" name="nombre" type="number" inputmode="numeric" min="1" max="20" value="2">
@@ -183,18 +183,18 @@
               <p class="calcul-aide">Une licence, un PC. Plusieurs vétérinaires peuvent se partager le même.</p>
             </div>
             <fieldset>
-              <legend>Comment payer ?</legend>
+              <legend>Comment payer ?</legend>
               <div class="calcul-options">
-                <label><input type="radio" name="rythme" value="mois"><strong>Au mois, 29 €</strong><small>Par poste. Vous arrêtez quand vous voulez.</small></label>
-                <label><input type="radio" name="rythme" value="an" checked><strong>À l'année, 249 €</strong><small>Par poste, en un paiement.</small></label>
+                <label><input type="radio" name="rythme" value="mois"><strong>Au mois, 29 €</strong><small>Par poste. Vous arrêtez quand vous voulez.</small></label>
+                <label><input type="radio" name="rythme" value="an" checked><strong>À l'année, 249 €</strong><small>Par poste, en un paiement.</small></label>
               </div>
             </fieldset>
           </div>
           <div class="calcul-total" aria-live="polite">
-            <p class="calcul-somme" data-somme>498 €</p>
+            <p class="calcul-somme" data-somme>498 €</p>
             <p class="calcul-unite" data-unite>TTC par an</p>
-            <ul class="calcul-lignes" data-lignes><li><span>2 postes × 249 €</span><b>498 €</b></li></ul>
-            <p class="calcul-note" data-note>Au mois, la même année coûterait 696 € : vous gardez 198 €.</p>
+            <ul class="calcul-lignes" data-lignes><li><span>2 postes × 249 €</span><b>498 €</b></li></ul>
+            <p class="calcul-note" data-note>Au mois, la même année coûterait 696 € : vous gardez 198 €.</p>
             <a class="button button-primary" href="contact.html?sujet=assistant">Demander l'assistant</a>
           </div>
         </form>
@@ -202,7 +202,7 @@
         <p class="sablier-heure" aria-hidden="true">60:00</p>
         <div>
           <h3>Essayez-le une heure, gratuitement</h3>
-          <p>Une licence spéciale, sur votre PC et avec votre logiciel. Au bout d'une heure, elle se désactive seule : rien à résilier.</p>
+          <p>Une licence spéciale, sur votre PC et avec votre logiciel. Au bout d'une heure, elle se désactive seule : rien à résilier.</p>
         </div>
         <a class="button button-secondary" href="contact.html?sujet=essai-assistant" data-lien="essai-assistant">Demander mon essai</a>
       </div>
@@ -212,19 +212,19 @@
       <div class="faq faq-produit">
         <h2 id="questionsTitre">Questions fréquentes</h2>
         <details>
-          <summary>Faut-il prévenir les propriétaires ?</summary>
+          <summary>Faut-il prévenir les propriétaires ?</summary>
           <div><p>Oui. Avant d'utiliser l'assistant pour de vrai, prévenez les propriétaires que la consultation est écoutée pour rédiger le compte rendu, faites valider cet usage par votre référent RGPD, et refusez, dans les réglages de votre IA, que vos échanges servent à l'entraîner.</p></div>
         </details>
         <details>
-          <summary>Est-ce que Meranto Studio voit mes consultations ?</summary>
-          <div><p>Non. Le son et la transcription restent sur le PC. Le texte, sans les noms connus, part vers l'IA que vous avez choisie, avec votre compte : l'assistant ne voit ni votre mot de passe ni votre clé.</p></div>
+          <summary>Est-ce que Meranto Studio voit mes consultations ?</summary>
+          <div><p>Non. Le son et la transcription restent sur le PC. Le texte, sans les noms connus, part vers l'IA que vous avez choisie, avec votre compte : l'assistant ne voit ni votre mot de passe ni votre clé.</p></div>
         </details>
         <details>
-          <summary>Une licence pour plusieurs vétérinaires ?</summary>
-          <div><p>Oui, si vous travaillez sur le même PC. La licence suit le poste, pas la personne : chaque vétérinaire enregistre sa voix une fois sur ce PC.</p></div>
+          <summary>Une licence pour plusieurs vétérinaires ?</summary>
+          <div><p>Oui, si vous travaillez sur le même PC. La licence suit le poste, pas la personne : chaque vétérinaire enregistre sa voix une fois sur ce PC.</p></div>
         </details>
         <details>
-          <summary>Mon compte d'IA gratuit suffit-il ?</summary>
+          <summary>Mon compte d'IA gratuit suffit-il ?</summary>
           <div><p>Avec Gemini, Mistral ou Copilot, un compte gratuit permet de commencer, avec des limites fixées par chaque éditeur. ChatGPT, Claude et Grok demandent un abonnement. Sans compte compatible, le copier-coller marche avec n'importe quelle IA, même gratuite.</p></div>
         </details>
       </div>
@@ -232,7 +232,7 @@
 
     <section class="fin" aria-labelledby="appelTitre">
       <div class="container">
-        <h2 id="appelTitre">Et si vous partiez à l'heure ce soir ?</h2>
+        <h2 id="appelTitre">Et si vous partiez à l'heure ce soir ?</h2>
         <p>Dites-nous quel logiciel vous utilisez et combien de salles vous équipez. Réponse écrite sous 24 heures ouvrées.</p>
         <a class="button button-primary" href="contact.html?sujet=assistant">Nous écrire</a>
       </div>
