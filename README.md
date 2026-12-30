@@ -40,6 +40,7 @@ Parti pris (détail dans `DESIGN.md`) : **un écran, une phrase**. L'accueil est
 - `site/assets/js/consultation.js` : la consultation de Rose, page de l'assistant (dialogue écrit pour nos essais).
 - `outils/image-partage.html` : le modèle de l'image de partage par défaut. L'ouvrir dans une fenêtre de 1200 × 630, faire une capture, remplacer `site/assets/img/og-image.png`.
 - `site/assets/js/calendrier.js` : les jours ouvrés (mêmes règles que l'application). **Vos congés** se notent dans `site/assets/js/config.js` (`MERANTO_CONGES`) : les dates annoncées sur les pages Contact et Sites web les sautent.
+- `outils/publier.sh` : l'envoi chez OVH, par SFTP.
 - `index.html` (racine) : simple redirection vers `site/` pour l'aperçu GitHub Pages ; ne pas l'envoyer chez OVH.
 - `assets/logos/` : la banque de logos complète (SVG, PNG, favicons, image de partage). Seuls les fichiers utiles sont copiés dans `site/` ; ce dossier-là ne s'envoie pas chez l'hébergeur.
 
@@ -47,7 +48,10 @@ Parti pris (détail dans `DESIGN.md`) : **un écran, une phrase**. L'accueil est
 1. Modifier une page dans `src/pages/` (ou le style dans `site/assets/css/`).
 2. `npm run construire` (ou `node outils/assembler.mjs`) : régénère les pages de `site/`.
 3. Aperçu local : `npm run apercu` puis ouvrir http://localhost:8000.
-4. Publication chez OVH : envoyer **le contenu du dossier `site/`** (y compris le fichier caché `.htaccess`) à la racine de l'hébergement (dossier `www`), par FTP ou SFTP. Tant que ce n'est pas fait, meranto-studio.com affiche la page « Site en construction » d'OVH.
+4. Enregistrer sur la branche `main` : **GitHub publie tout seul** le contenu de `site/` chez OVH (`.github/workflows/publier.yml`, puis `outils/publier.sh`), et vérifie que meranto-studio.com a bien changé. Pour relancer : onglet « Actions », « Publier le site chez OVH », « Run workflow ».
+   - Il lui faut le mot de passe FTP de l'hébergement, une seule fois : « Settings », « Secrets and variables », « Actions », secret `OVH_MOT_DE_PASSE`. Si vous le changez chez OVH, changez-le aussi là. Il n'est écrit nulle part ailleurs, et GitHub ne le remontre jamais.
+   - Rien n'est supprimé chez OVH : une page retirée du dépôt se retire là-bas à la main.
+   - L'identité du serveur (`outils/ovh-serveur.txt`) est vérifiée avant de donner le mot de passe.
 5. Une fois en ligne : déclarer le site dans Google Search Console et y envoyer le plan du site (`https://meranto-studio.com/sitemap.xml`).
 
 ## Formulaire de contact

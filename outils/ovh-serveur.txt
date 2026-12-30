@@ -1,0 +1,2 @@
+# Identité du serveur SFTP d'OVH, relevée le 30/12/2026 (ssh-keyscan). Si OVH la change, la publication s'arrête : la relever de nouveau.
+ftp.cluster129.hosting.ovh.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBqbsprCrB0xwoOJWpFc+bVz02UeE1nZYRABtfGh2Znz

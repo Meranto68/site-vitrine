@@ -1,0 +1,26 @@
+# Publie meranto-studio.com chez OVH à chaque changement du dossier « site » sur la branche principale, ou d'un clic (« Run workflow »).
+# Il lui faut un secret du dépôt : OVH_MOT_DE_PASSE, le mot de passe FTP de l'hébergement.
+name: Publier le site chez OVH
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publier
+  cancel-in-progress: false
+jobs:
+  publier:
+    if: github.repository == 'Meranto68/site-vitrine' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -q && sudo apt-get install -yq lftp
+      - run: outils/publier.sh
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_MOT_DE_PASSE }}
