@@ -57,7 +57,13 @@ Il envoie la demande à l'application Meranto (fonction `contactSite`) : un doss
 - Si l'application ne répond pas, la demande n'est pas perdue : le visiteur peut la copier et l'envoyer par e-mail.
 - **Code de parrainage** : champ facultatif. Le lien envoyé au parrain le remplit tout seul (`contact.html#parrain=P-AB3CD4`). La remise de 10 % est écrite dans `src/pages/contact.html`, `src/pages/faq.html` et `site/assets/js/contact.js` : si vous la changez dans l'application (`config/croissance.json`), changez-la aussi ici. Elle porte sur la création d'un site seulement, hors suivi mensuel (article 17 des CGV ; pas les outils sur mesure, confirmé le 27 décembre 2026).
 - En local (`localhost`), il utilise les émulateurs de l'application.
-- Les pages légales suivent : dès que l'adresse est renseignée, `npm run construire` y remet les paragraphes sur l'application et la mesure d'audience (blocs `<!--si-appli-->…<!--sinon-->…<!--fin-->`). D'autres points sont alors à compléter.
+- Les pages légales suivent : dès que l'adresse est renseignée, `npm run construire` y remet les paragraphes sur l'application (blocs `<!--si-appli-->…<!--sinon-->…<!--fin-->`). D'autres points sont alors à compléter.
+
+## Comptage des visites
+Branché depuis le 30 décembre 2026, sans le formulaire : `MESURE_REELLE`, dans `site/assets/js/config.js`. Chaque page vue envoie un petit message anonyme à l'application (fonction `visiteSite`) : la page, le domaine d'où vient le visiteur, le type d'écran. Ni cookie, ni identifiant. Les chiffres se lisent dans le panneau : « Agence web › Prospection › Visites de votre site vitrine ».
+- Seul meranto-studio.com est compté : ni l'aperçu GitHub Pages, ni `localhost`, ni les robots, ni un navigateur réglé pour ne pas être suivi.
+- Pour l'arrêter : vider `MESURE_REELLE`, puis `npm run construire`. La page Confidentialité suit toute seule (blocs `<!--si-mesure-->`).
+- Une page ajoutée au site se range dans « Autres adresses » tant qu'elle n'est pas dans la liste de l'application (`devweb`, `functions/src/serveur/mesure.ts`).
 
 ## Référencement (Google et assistants IA)
 Fait automatiquement par `outils/assembler.mjs`, à chaque `npm run construire` : titre et description propres à chaque page, adresse canonique, image et titre de partage, plan du site, `robots.txt` (tous les robots admis, ceux des IA compris), `llms.txt` (résumé du site en texte simple ; Google n'en tient pas compte, d'autres outils peuvent le lire) et données structurées : organisation, fil d'Ariane, logiciels avec leurs prix, services, questions fréquentes.
@@ -70,7 +76,7 @@ Fait automatiquement par `outils/assembler.mjs`, à chaque `npm run construire` 
 
 ## Avant publication
 - Prix confirmés par Nicolas le 27 décembre 2026. Pas de numéro de TVA (confirmé par Nicolas le même jour) : les pages Tarifs, HarmoVet et Assistant précisent « TVA non applicable ». Si vous passez un jour à la TVA, retirez cette phrase (`tarifs.html`, `harmovet.html`, `assistant-compte-rendu.html`) et ajoutez votre numéro dans les Mentions légales.
-- Faire relire les pages Mentions légales et Confidentialité (À VALIDER PAR UN PROFESSIONNEL). Identité : Kbis du 22 décembre 2026. Obligations de l'éditeur : article 1-1 de la loi n° 2004-575, créé par l'[article 48 de la loi du 21 mai 2024](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049563632). Quand l'application est branchée, deux passages surlignés apparaissent dans Confidentialité : les compléter.
+- Faire relire les pages Mentions légales et Confidentialité (À VALIDER PAR UN PROFESSIONNEL). Identité : Kbis du 22 décembre 2026. Obligations de l'éditeur : article 1-1 de la loi n° 2004-575, créé par l'[article 48 de la loi du 21 mai 2024](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049563632). Quand le formulaire est branché, un passage surligné apparaît dans Confidentialité : le compléter.
 - Faire relire la partie « Les huit points que nous relisons » de la page vétérinaires (À VALIDER PAR UN PROFESSIONNEL). Elle résume les articles R. 242-35 et R. 242-72 du code rural, lus sur Légifrance le 21 décembre 2026, et l'arrêté du 30 juillet 2026 sur les conditions générales de fonctionnement ; à revérifier si les textes changent.
 - Vérifier que l'accord écrit de la Clinique Maison Bleue est archivé (page Réalisation : captures du site, photos de l'équipe floutées).
 

@@ -3,7 +3,7 @@
 // de la page précédente, une éventuelle campagne (?utm_source=…) et le type d'écran.
 // Rien n'est envoyé si le visiteur a demandé à ne pas être suivi (réglage « Do Not Track » ou « Global Privacy Control »).
 (() => {
-  const api = window.MERANTO_API;
+  const api = window.MERANTO_MESURE;
   if (!api || !navigator.sendBeacon) return;
   if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
   let ref = "";

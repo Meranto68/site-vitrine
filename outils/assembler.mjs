@@ -9,10 +9,11 @@ import { fileURLToPath } from "node:url";
 const racine = join(dirname(fileURLToPath(import.meta.url)), "..");
 const URL_SITE = "https://meranto-studio.com";
 const lire = (chemin) => readFileSync(join(racine, chemin), "utf8");
-// <!--si-appli-->A<!--sinon-->B<!--fin--> : A quand l'application Meranto est branchée (adresse dans site/assets/js/config.js), B sinon.
-// Les pages légales disent ainsi toujours ce que le site fait vraiment.
-const appliBranchee = /ADRESSE_REELLE = "[^"]+"/.test(lire("site/assets/js/config.js"));
-const selonAppli = (html) => html.replace(/<!--si-appli-->([\s\S]*?)<!--sinon-->([\s\S]*?)<!--fin-->/g, (_, avec, sans) => (appliBranchee ? avec : sans));
+// <!--si-appli-->A<!--sinon-->B<!--fin--> : A quand le formulaire est relié à l'application Meranto, B sinon. <!--si-mesure--> : pareil pour
+// le comptage des visites. Les deux adresses sont dans site/assets/js/config.js. Les pages légales disent ainsi toujours ce que le site fait vraiment.
+const branche = (nom) => new RegExp(`${nom} = "[^"]+"`).test(lire("site/assets/js/config.js"));
+const BRANCHES = { appli: branche("ADRESSE_REELLE"), mesure: branche("MESURE_REELLE") };
+const selonAppli = (html) => html.replace(/<!--si-(appli|mesure)-->([\s\S]*?)<!--sinon-->([\s\S]*?)<!--fin-->/g, (_, quoi, avec, sans) => (BRANCHES[quoi] ? avec : sans));
 const gabarit = lire("src/gabarit.html");
 const entete = lire("src/partials/entete.html");
 // Démo d'HarmoVet, la même sur deux pages : {{demo}}. "tuto": true dans le bloc meta (page HarmoVet) : la présentation de l'appli
