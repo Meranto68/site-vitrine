@@ -50,21 +50,22 @@ Parti pris (détail dans `DESIGN.md`) : **un écran, une phrase**. L'accueil est
 3. Aperçu local : `npm run apercu` puis ouvrir http://localhost:8000.
 4. Enregistrer sur la branche `main` : **GitHub publie tout seul** le contenu de `site/` chez OVH (`.github/workflows/publier.yml`, puis `outils/publier.sh`), et vérifie que meranto-studio.com a bien changé. Pour relancer : onglet « Actions », « Publier le site chez OVH », « Run workflow ».
    - Il lui faut le mot de passe FTP de l'hébergement, une seule fois : « Settings », « Secrets and variables », « Actions », secret `OVH_MOT_DE_PASSE`. Si vous le changez chez OVH, changez-le aussi là. Il n'est écrit nulle part ailleurs, et GitHub ne le remontre jamais.
+   - Minutes gratuites de GitHub épuisées (elles reviennent le 1er du mois) : dans un Codespace, à la racine de ce dépôt, `read -rs LFTP_PASSWORD && export LFTP_PASSWORD && outils/publier.sh`, en tapant le mot de passe FTP (il faut `lftp` : `sudo apt-get install lftp`).
    - Rien n'est supprimé chez OVH : une page retirée du dépôt se retire là-bas à la main.
    - L'identité du serveur (`outils/ovh-serveur.txt`) est vérifiée avant de donner le mot de passe.
 5. Une fois en ligne : déclarer le site dans Google Search Console et y envoyer le plan du site (`https://meranto-studio.com/sitemap.xml`).
 
 ## Formulaire de contact
 Il envoie la demande à l'application Meranto (fonction `contactSite`) : un dossier est créé, avec l'activité, la formule choisie et le code de parrainage. L'accusé de réception suit la règle des e-mails de l'application : vous validez les premiers, puis ils partent seuls si vous avez activé l'autonomie. Le formulaire est fait pour la version de l'application qui contient la branche `options-vendues`.
-- Après le déploiement de l'application, renseigner son adresse dans `site/assets/js/config.js` (`ADRESSE_REELLE`).
-- Tant qu'elle est vide, le formulaire ouvre un e-mail prérempli vers contact@meranto-studio.com, avec un bouton « Copier le message » si aucune messagerie ne s'ouvre. Ne la remplissez qu'une fois l'application passée en réel : en mode test, le visiteur ne recevrait aucune réponse.
+- **Branché depuis le 30 décembre 2026** : `ADRESSE_REELLE`, dans `site/assets/js/config.js`. La demande arrive aussi en entier dans contact@meranto-studio.com.
+- Pour le débrancher : vider `ADRESSE_REELLE`, puis `npm run construire`. Le formulaire ouvre alors un e-mail prérempli, avec un bouton « Copier le message ».
 - Si l'application ne répond pas, la demande n'est pas perdue : le visiteur peut la copier et l'envoyer par e-mail.
 - **Code de parrainage** : champ facultatif. Le lien envoyé au parrain le remplit tout seul (`contact.html#parrain=P-AB3CD4`). La remise de 10 % est écrite dans `src/pages/contact.html`, `src/pages/faq.html` et `site/assets/js/contact.js` : si vous la changez dans l'application (`config/croissance.json`), changez-la aussi ici. Elle porte sur la création d'un site seulement, hors suivi mensuel (article 17 des CGV ; pas les outils sur mesure, confirmé le 27 décembre 2026).
 - En local (`localhost`), il utilise les émulateurs de l'application.
 - Les pages légales suivent : dès que l'adresse est renseignée, `npm run construire` y remet les paragraphes sur l'application (blocs `<!--si-appli-->…<!--sinon-->…<!--fin-->`). D'autres points sont alors à compléter.
 
 ## Comptage des visites
-Branché depuis le 30 décembre 2026, sans le formulaire : `MESURE_REELLE`, dans `site/assets/js/config.js`. Chaque page vue envoie un petit message anonyme à l'application (fonction `visiteSite`) : la page, le domaine d'où vient le visiteur, le type d'écran. Ni cookie, ni identifiant. Les chiffres se lisent dans le panneau : « Agence web › Prospection › Visites de votre site vitrine ».
+Branché depuis le 30 décembre 2026 : `MESURE_REELLE`, dans `site/assets/js/config.js`. Chaque page vue envoie un petit message anonyme à l'application (fonction `visiteSite`) : la page, le domaine d'où vient le visiteur, le type d'écran. Ni cookie, ni identifiant. Les chiffres se lisent dans le panneau : « Agence web › Prospection › Visites de votre site vitrine ».
 - Seul meranto-studio.com est compté : ni l'aperçu GitHub Pages, ni `localhost`, ni les robots, ni un navigateur réglé pour ne pas être suivi.
 - Pour l'arrêter : vider `MESURE_REELLE`, puis `npm run construire`. La page Confidentialité suit toute seule (blocs `<!--si-mesure-->`).
 - Une page ajoutée au site se range dans « Autres adresses » tant qu'elle n'est pas dans la liste de l'application (`devweb`, `functions/src/serveur/mesure.ts`).
